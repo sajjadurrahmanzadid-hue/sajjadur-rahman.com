@@ -19,7 +19,7 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <meta name="description" content="Ahmed Zewail found a way to watch chemical bonds break at one quadrillionth of a second. The life and science of the Nobel laureate behind femtochemistry."/>
-  <title>Ahmed Zewail: The Man Who Filmed a Chemical Reaction | Sajjadur Rahman</title>
+  <title>Ahmed Zewail: The Man Who Filmed a Chemical Reaction</title>
   <link rel="canonical" href="https://sajjadur-rahman.com/blog-ahmed-zewail-femtochemistry.html"/>
 
   <!-- Open Graph -->
@@ -155,7 +155,7 @@
     /* ── Article layout ── */
     .post-layout {
       display: grid;
-      grid-template-columns: 1fr 260px;
+      grid-template-columns: minmax(0,1fr) 260px;
       gap: 56px;
       align-items: start;
       padding: 60px 0 80px;
@@ -539,7 +539,7 @@
     /* ── Responsive ── */
     @media (max-width: 900px) {
       .post-layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0,1fr);
         gap: 40px;
         padding: 40px 0 60px;
       }
@@ -941,7 +941,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p>© 2026 Sajjadur Rahman · sajjadur-rahman.com</p>
+        <p>© <span class="js-year">2026</span> Sajjadur Rahman · sajjadur-rahman.com</p>
         <p data-en>University of Dhaka · BCSIR · DUNTC</p>
         <p data-bn class="bn">ঢাকা বিশ্ববিদ্যালয় · বিসিএসআইআর · ডিইউএনটিসি</p>
       </div>

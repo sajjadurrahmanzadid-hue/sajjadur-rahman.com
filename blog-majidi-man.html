@@ -154,7 +154,7 @@
     /* ── Article layout ── */
     .post-layout {
       display: grid;
-      grid-template-columns: 1fr 260px;
+      grid-template-columns: minmax(0,1fr) 260px;
       gap: 56px;
       align-items: start;
       padding: 60px 0 80px;
@@ -468,7 +468,7 @@
     /* ── Responsive ── */
     @media (max-width: 900px) {
       .post-layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0,1fr);
         gap: 40px;
         padding: 40px 0 60px;
       }
@@ -832,7 +832,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p>© 2026 Sajjadur Rahman · sajjadur-rahman.com</p>
+        <p>© <span class="js-year">2026</span> Sajjadur Rahman · sajjadur-rahman.com</p>
         <p data-en>University of Dhaka · BCSIR · DUNTC</p>
         <p data-bn class="bn">ঢাকা বিশ্ববিদ্যালয় · বিসিএসআইআর · ডিইউএনটিসি</p>
       </div>
