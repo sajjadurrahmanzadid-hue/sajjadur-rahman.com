@@ -1,38 +1,39 @@
 /* ═══════════════════════════════════════════════════
    SAJJADUR RAHMAN — Personal Brand & Services Site
    sajjadur-rahman.com
-   Design: Literary Academic · Bilingual EN/BN
+   Design: Field & Forest · Bilingual EN/BN
    ═══════════════════════════════════════════════════ */
 
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&family=Raleway:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+Bengali:wght@300;400;500;600;700&display=swap');
 
 /* ── VARIABLES ── */
 :root {
-  --ink:         #1e1c18;
-  --ink-soft:    #2c2a24;
-  --ink-muted:   #4a4232;
-  --gold:        #8b7e5a;
-  --gold-light:  #c8bfa0;
-  --gold-pale:   #e6dfc8;
-  --gold-text:   #6e6038;
-  --parchment:   #faf8f3;
-  --parchment2:  #f2ede0;
-  --parchment3:  #e8e0cc;
-  --text-muted:  #6a5e42;
-  --text-light:  #9a8e72;
+  --ink:         #13251a;
+  --ink-soft:    #1b3325;
+  --ink-muted:   #34473b;
+  --gold:        #8f4f10;
+  --gold-light:  #d9b77e;
+  --gold-pale:   #d5dfd1;
+  --gold-text:   #7f450c;
+  --parchment:   #f4f6f1;
+  --parchment2:  #e7ede3;
+  --parchment3:  #d9e3d4;
+  --text-muted:  #4f6355;
+  --text-light:  #5c6f62;
   --white:       #ffffff;
-  --accent:      #5a7a4a;
-  --accent-light:#8aaa7a;
+  --accent:      #1f4d33;
+  --accent-light:#6f9a5b;
+  --on-gold:     #ffffff;
 
-  --font-head:   'Playfair Display', Georgia, serif;
-  --font-body:   'Source Serif 4', Georgia, serif;
-  --font-ui:     'Raleway', sans-serif;
-  --font-bn:     'Noto Serif Bengali', Georgia, serif;
+  --font-head:   'Fraunces', Georgia, serif;
+  --font-body:   'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-ui:     'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-bn:     'Noto Sans Bengali', 'Inter', sans-serif;
 
-  --shadow-sm:   0 1px 4px rgba(30,28,24,0.06);
-  --shadow-md:   0 4px 20px rgba(30,28,24,0.10);
-  --shadow-lg:   0 8px 40px rgba(30,28,24,0.14);
-  --radius:      3px;
+  --shadow-sm:   0 1px 4px rgba(19,37,26,0.06);
+  --shadow-md:   0 4px 20px rgba(19,37,26,0.10);
+  --shadow-lg:   0 8px 40px rgba(19,37,26,0.14);
+  --radius:      8px;
   --ease:        cubic-bezier(0.25,0.1,0.25,1);
   --nav-h:       56px;
 }
@@ -304,7 +305,7 @@ button, input, textarea, select { font-family: inherit; }
 .btn-outline:hover { background: var(--ink-soft); color: var(--gold-light); }
 .btn-gold {
   background: var(--gold);
-  color: var(--parchment);
+  color: var(--on-gold);
 }
 .btn-gold:hover { background: var(--ink-soft); }
 .btn-white {
@@ -570,7 +571,7 @@ button, input, textarea, select { font-family: inherit; }
   letter-spacing: 2.5px;
   text-transform: uppercase;
   color: var(--gold);
-  border-bottom: 1px solid rgba(200,191,160,0.2);
+  border-bottom: 1px solid rgba(217,183,126,0.2);
   padding-bottom: 8px;
   margin-bottom: 14px;
 }
@@ -583,7 +584,7 @@ button, input, textarea, select { font-family: inherit; }
 }
 .footer-col a:hover { color: var(--gold-light); }
 .footer-bottom {
-  border-top: 1px solid rgba(200,191,160,0.15);
+  border-top: 1px solid rgba(217,183,126,0.15);
   padding: 18px 0;
   display: flex;
   justify-content: space-between;
@@ -602,7 +603,7 @@ button, input, textarea, select { font-family: inherit; }
 .footer-social a {
   width: 30px; height: 30px;
   border-radius: 50%;
-  border: 1px solid rgba(200,191,160,0.25);
+  border: 1px solid rgba(217,183,126,0.25);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -696,7 +697,7 @@ button, input, textarea, select { font-family: inherit; }
   letter-spacing: 1px;
   text-transform: uppercase;
   color: var(--accent);
-  background: rgba(90,122,74,0.1);
+  background: rgba(31,77,51,0.1);
   border: 0.5px solid var(--accent-light);
   padding: 2px 8px;
   border-radius: 20px;
@@ -728,12 +729,41 @@ button, input, textarea, select { font-family: inherit; }
 }
 
 /* ── A11y enhancements (added by polish script) ── */
-:focus-visible { outline: 2px solid #5a7a4a; outline-offset: 2px; }
-a:focus-visible, button:focus-visible { outline: 2px solid #5a7a4a; outline-offset: 2px; }
+:focus-visible { outline: 2px solid #1f4d33; outline-offset: 2px; }
+a:focus-visible, button:focus-visible { outline: 2px solid #1f4d33; outline-offset: 2px; }
 .skip-link {
   position: absolute; left: -9999px; top: 0;
-  background: #1e1c18; color: #faf8f3; padding: 10px 16px;
+  background: #13251a; color: #f4f6f1; padding: 10px 16px;
   z-index: 99999; border-radius: 0 0 8px 0; text-decoration: none;
-  font-family: 'Raleway', sans-serif; font-size: 14px;
+  font-family: 'Inter', sans-serif; font-size: 14px;
 }
 .skip-link:focus { left: 0; }
+
+/* ═══════════════════════════════════════════════════
+   DARK SECTIONS — lighter accent and muted-text tones
+   so gold labels and secondary text stay readable on
+   deep forest backgrounds (WCAG AA). Page-specific dark
+   blocks opt in with the same variables in each page.
+   ═══════════════════════════════════════════════════ */
+#top-bar, #footer, .on-dark,
+.pkg-card.featured .pkg-card-head, .post-card.featured .post-date-col {
+  --on-gold:     #13251a;
+  --gold:        #e0bd84;
+  --gold-light:  #ead4a8;
+  --gold-text:   #e0bd84;
+  --text-light:  #a9bcad;
+  --text-muted:  #b8c7bb;
+  --ink-muted:   #c9d6cc;
+  --accent:      #8fbf7a;
+  --accent-light:#a9d095;
+}
+
+/* Post-header category labels: readable on light and dark headers */
+.post-hero .eyebrow, .article-hero .eyebrow { color: var(--gold); }
+
+/* Buttons inside article text keep their own colours
+   (the article link colour was hiding the "next post" button label) */
+.article-body .btn, .article-prose .btn { text-decoration: none; }
+.article-body .btn-gold, .article-prose .btn-gold { color: var(--on-gold); }
+.article-body .btn-outline, .article-prose .btn-outline { color: var(--ink-soft); }
+.article-body .btn-outline:hover, .article-prose .btn-outline:hover { color: var(--parchment); }
