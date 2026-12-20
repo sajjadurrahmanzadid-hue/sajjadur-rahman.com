@@ -223,3 +223,9 @@ document.addEventListener('DOMContentLoaded', () => {
   en  && en.addEventListener('click',  () => setTimeout(applyLangA11y, 0));
   bnb && bnb.addEventListener('click', () => setTimeout(applyLangA11y, 0));
 });
+
+/* Keep the footer copyright year current */
+document.addEventListener('DOMContentLoaded', () => {
+  const y = String(new Date().getFullYear());
+  document.querySelectorAll('.js-year').forEach(el => { el.textContent = y; });
+});

@@ -19,9 +19,9 @@
   <meta name="twitter:title" content="One-Way ANOVA in R for Agricultural Research — Sajjadur Rahman"/>
   <meta name="twitter:description" content="A complete ANOVA tutorial in R: data entry, assumption checks, Tukey HSD with compact letter display, and a publication-ready bar chart. Realistic agricultural dataset included."/>
   <meta name="twitter:image" content="https://sajjadur-rahman.com/assets/img/og-cover.jpg"/>
-  <meta property="article:published_time" content="2026-06-01"/>
+  <meta property="article:published_time" content="2026-06-02"/>
   <meta property="article:author" content="Sajjadur Rahman"/>
-  <title>One-Way ANOVA in R for Agricultural Research — A Practical Tutorial — Sajjadur Rahman</title>
+  <title>One-Way ANOVA in R for Agricultural Research: A Tutorial</title>
   <link rel="canonical" href="https://sajjadur-rahman.com/blog-anova-r-tutorial.html"/>
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-TFCD42G87F"></script>
@@ -112,7 +112,7 @@
     /* ── Layout ── */
     .article-wrap { padding: 60px 0 80px; }
     .article-layout {
-      display: grid; grid-template-columns: 1fr 288px;
+      display: grid; grid-template-columns: minmax(0,1fr) 288px;
       gap: 60px; align-items: start;
       max-width: 1080px; margin: 0 auto; padding: 0 28px;
     }
@@ -439,7 +439,7 @@
 
     /* ── Responsive ── */
     @media (max-width: 960px) {
-      .article-layout { grid-template-columns: 1fr; gap: 44px; padding: 0 20px; }
+      .article-layout { grid-template-columns: minmax(0,1fr); gap: 44px; padding: 0 20px; }
       .article-sidebar { position: static; }
     }
     @media (max-width: 680px) {
@@ -457,8 +457,8 @@
   "headline": "One-Way ANOVA in R for Agricultural Research",
   "description": "A complete one-way ANOVA tutorial in R for agricultural researchers — data entry, assumption checks, Tukey HSD, compact letter display, and a publication-ready figure. Realistic dataset included.",
   "url": "https://sajjadur-rahman.com/blog-anova-r-tutorial.html",
-  "datePublished": "2026-06-01",
-  "dateModified": "2026-06-01",
+  "datePublished": "2026-06-02",
+  "dateModified": "2026-06-02",
   "author": {
     "@type": "Person",
     "name": "Sajjadur Rahman",
@@ -1150,7 +1150,7 @@ sum_df$cld &lt;- <span class="kw">c</span>(<span class="st">"c"</span>, <span cl
         </div>
       </div>
       <div class="footer-bottom">
-        <p>© 2026 Sajjadur Rahman · sajjadur-rahman.com</p>
+        <p>© <span class="js-year">2026</span> Sajjadur Rahman · sajjadur-rahman.com</p>
         <p data-en>University of Dhaka · BCSIR · DUNTC</p>
       </div>
     </div>

@@ -1,24 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!--
-    ╔══════════════════════════════════════════════╗
-    ║  sajjadur-rahman.com — index.html  v3        ║
-    ║  STATUS TRACKER                              ║
-    ║  style.css     ✅ Done                       ║
-    ║  main.js       ✅ Done                       ║
-    ║  index.html    ✅ Done                       ║
-    ║  about.html    ✅ Done                       ║
-    ║  services.html 🔲 Queued                     ║
-    ║  research.html 🔲 Queued                     ║
-    ║  blog.html     🔲 Queued                     ║
-    ║  contact.html  🔲 Queued                     ║
-    ╚══════════════════════════════════════════════╝
-  -->
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <meta name="description" content="Sajjadur Rahman, MSc researcher at the University of Dhaka and NST Fellow. Manuscript editing, data analysis, thesis help, IELTS tutoring and CV writing."/>
-  <title>Academic Editing &amp; Research Consulting in Bangladesh | Sajjadur Rahman</title>
+  <title>Academic Editing &amp; Research Consulting, Dhaka | Sajjadur Rahman</title>
   <link rel="canonical" href="https://sajjadur-rahman.com/"/>
   <!-- Open Graph -->
   <meta property="og:type" content="website"/>
@@ -266,6 +252,7 @@
        SERVICES
        ══════════════════════════════════ */
     .svc-card-link { display: block; text-decoration: none; color: inherit; height: 100%; }
+    @media (min-width: 681px) { .svc-grid > :last-child:nth-child(3n+1) { grid-column: 2; } }
     .svc-card-link .card { height: 100%; display: flex; flex-direction: column; }
     .svc-card-link:hover .card {
       transform: translateY(-3px);
@@ -1036,7 +1023,7 @@
           <p>Every service draws on active research experience across soil science, environmental chemistry, and data analysis. I work with your ideas — not instead of them.</p>
         </div>
 
-        <div class="grid-3">
+        <div class="grid-3 svc-grid">
 
           <a href="services.html" class="svc-card-link">
             <div class="card">
@@ -1093,6 +1080,18 @@
               <p>Academic CVs for graduate school and professional CVs for jobs. Add-ons: cover letter, Statement of Purpose, and LinkedIn summary.</p>
               <div class="card-footer">
                 <span class="card-price">From $20</span>
+                <div class="card-cta" style="margin-top:10px;">Learn more</div>
+              </div>
+            </div>
+          </a>
+
+          <a href="services.html#proposal" class="svc-card-link">
+            <div class="card">
+              <div class="card-icon">📋</div>
+              <h3>Research Proposal Writing</h3>
+              <p>Guided support for thesis proposals, small grants, and international funding applications (NST, DAAD, USAID). Structure, research questions, and methodology.</p>
+              <div class="card-footer">
+                <span class="card-price">From $30</span>
                 <div class="card-cta" style="margin-top:10px;">Learn more</div>
               </div>
             </div>
@@ -1392,7 +1391,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p>© 2026 Sajjadur Rahman · sajjadur-rahman.com</p>
+        <p>© <span class="js-year">2026</span> Sajjadur Rahman · sajjadur-rahman.com</p>
         <p>University of Dhaka · BCSIR · DUNTC</p>
       </div>
     </div>

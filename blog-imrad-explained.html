@@ -21,7 +21,7 @@
   <meta name="twitter:image" content="https://sajjadur-rahman.com/assets/img/og-cover.jpg"/>
   <meta property="article:published_time" content="2026-06-01"/>
   <meta property="article:author" content="Sajjadur Rahman"/>
-  <title>IMRaD Explained: How to Structure a Scientific Research Paper — Sajjadur Rahman</title>
+  <title>IMRaD Explained: How to Structure a Research Paper</title>
   <link rel="canonical" href="https://sajjadur-rahman.com/blog-imrad-explained.html"/>
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-TFCD42G87F"></script>
@@ -115,7 +115,7 @@
     /* ── Layout ── */
     .article-wrap { padding: 60px 0 80px; }
     .article-layout {
-      display: grid; grid-template-columns: 1fr 288px;
+      display: grid; grid-template-columns: minmax(0,1fr) 288px;
       gap: 60px; align-items: start;
       max-width: 1080px; margin: 0 auto; padding: 0 28px;
     }
@@ -401,7 +401,7 @@
 
     /* ── Responsive ── */
     @media (max-width: 960px) {
-      .article-layout { grid-template-columns: 1fr; gap: 44px; padding: 0 20px; }
+      .article-layout { grid-template-columns: minmax(0,1fr); gap: 44px; padding: 0 20px; }
       .article-sidebar { position: static; }
       .compare-wrap { grid-template-columns: 1fr; }
     }
@@ -902,7 +902,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p>© 2026 Sajjadur Rahman · sajjadur-rahman.com</p>
+        <p>© <span class="js-year">2026</span> Sajjadur Rahman · sajjadur-rahman.com</p>
         <p data-en>University of Dhaka · BCSIR · DUNTC</p>
       </div>
     </div>
