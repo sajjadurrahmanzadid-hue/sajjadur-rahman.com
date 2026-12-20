@@ -11,8 +11,8 @@
   <meta property="og:type" content="article"/>
   <meta property="og:url" content="https://sajjadur-rahman.com/blog-pca-r-environmental-data.html"/>
   <meta property="og:image" content="https://sajjadur-rahman.com/assets/img/og-cover.jpg"/>
-  <meta property="og:image:width" content="1165"/>
-  <meta property="og:image:height" content="632"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
   <meta property="og:image:alt" content="Sajjadur Rahman: research, writing and data analysis"/>
   <meta property="og:site_name" content="Sajjadur Rahman"/>
   <meta name="twitter:card" content="summary_large_image"/>
@@ -35,7 +35,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&family=Raleway:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&amp;family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;family=Noto+Sans+Bengali:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="assets/css/style.css"/>
 
   <style>
@@ -58,7 +58,7 @@
       content: '';
       position: absolute; top: -60px; right: -80px;
       width: 440px; height: 440px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(139,126,90,0.06) 0%, transparent 68%);
+      background: radial-gradient(circle, rgba(154,85,18,0.06) 0%, transparent 68%);
       pointer-events: none;
     }
     .article-hero .container { max-width: 860px; position: relative; }
@@ -152,10 +152,10 @@
       margin: 1.8em 0;
       border-radius: var(--radius);
       overflow: hidden;
-      border: 0.5px solid rgba(139,126,90,0.2);
+      border: 0.5px solid rgba(154,85,18,0.2);
     }
     .code-header {
-      background: #151310;
+      background: #0c1a12;
       padding: 9px 18px;
       display: flex; align-items: center; justify-content: space-between;
     }
@@ -168,52 +168,52 @@
       font-family: var(--font-ui); font-size: 9px;
       font-weight: 700; letter-spacing: 1.5px;
       text-transform: uppercase; color: var(--text-light);
-      background: none; border: 0.5px solid rgba(139,126,90,0.3);
+      background: none; border: 0.5px solid rgba(154,85,18,0.3);
       border-radius: 4px; padding: 4px 10px; cursor: pointer;
       transition: color .2s, border-color .2s;
     }
     .code-copy-btn:hover { color: var(--gold); border-color: var(--gold); }
-    .code-copy-btn.copied { color: #5a7a4a; border-color: #5a7a4a; }
+    .code-copy-btn.copied { color: #8fbf7a; border-color: #8fbf7a; }
     .code-pre {
-      background: #1a1714;
+      background: #10211a;
       margin: 0; padding: 20px 22px;
       overflow-x: auto;
       font-family: 'Courier New', 'Lucida Console', monospace;
       font-size: 13.5px; line-height: 1.75;
-      color: #e8dfc8; white-space: pre;
+      color: #d5dfd1; white-space: pre;
     }
-    .code-pre .cm { color: #7a7060; }
-    .code-pre .kw { color: #c8a86e; }
+    .code-pre .cm { color: #93a698; }
+    .code-pre .kw { color: #d9b77e; }
     .code-pre .st { color: #a8c480; }
-    .code-pre .nu { color: #d4a47c; }
+    .code-pre .nu { color: #d9b77e; }
 
     .output-wrap {
       margin: -0.8em 0 1.8em;
       border-radius: 0 0 var(--radius) var(--radius);
       overflow: hidden;
-      border: 0.5px solid rgba(139,126,90,0.15);
+      border: 0.5px solid rgba(154,85,18,0.15);
       border-top: none;
     }
     .output-header {
-      background: #242018;
+      background: #1b3325;
       padding: 7px 18px;
-      border-bottom: 0.5px solid rgba(139,126,90,0.15);
+      border-bottom: 0.5px solid rgba(154,85,18,0.15);
     }
     .output-header span {
       font-family: var(--font-ui); font-size: 8.5px;
       font-weight: 700; letter-spacing: 2px;
-      text-transform: uppercase; color: #6a6052;
+      text-transform: uppercase; color: #93a698;
     }
     .output-pre {
-      background: #201d19;
+      background: #16291e;
       margin: 0; padding: 16px 22px;
       overflow-x: auto;
       font-family: 'Courier New', 'Lucida Console', monospace;
       font-size: 13px; line-height: 1.8;
-      color: #b8af98; white-space: pre;
+      color: #a9bcad; white-space: pre;
     }
     .output-pre .hi { color: var(--gold-light); font-weight: bold; }
-    .output-pre .sig { color: #5a7a4a; }
+    .output-pre .sig { color: #8fbf7a; }
 
     /* ── Data table ── */
     .data-table-wrap { margin: 2em 0; overflow-x: auto; }
@@ -244,10 +244,10 @@
       font-family: var(--font-ui); font-size: 9px;
       font-weight: 700; letter-spacing: 1px;
       text-transform: uppercase;
-      background: rgba(139,126,90,0.1);
+      background: rgba(154,85,18,0.1);
       color: var(--gold); padding: 2px 7px; border-radius: 10px;
     }
-    .data-table .season-post { color: #5a7a4a; font-weight: 600; }
+    .data-table .season-post { color: #1f4d33; font-weight: 600; }
     .data-table .season-pre { color: var(--text-muted); }
 
     /* Loading table (PC loadings) */
@@ -416,7 +416,7 @@
   <link rel="icon" href="/favicon.ico" sizes="any"/>
   <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
   <link rel="manifest" href="/site.webmanifest"/>
-  <meta name="theme-color" content="#1e1c18"/>  <script type="application/ld+json">
+  <meta name="theme-color" content="#13251a"/>  <script type="application/ld+json">
 {
     "@context":  "https://schema.org",
     "@type":  "BreadcrumbList",
@@ -442,6 +442,9 @@
                         ]
 }
   </script>
+  <style id="dark-contrast">/* Lighter accent tones inside this page's dark blocks (WCAG AA) */
+    .data-table thead > tr, span.step-badge, div.code-header, pre.code-pre, div.output-header, pre.output-pre, div.sb-cta {--on-gold:#13251a;--gold:#e0bd84;--gold-light:#ead4a8;--gold-text:#e0bd84;--text-light:#a9bcad;--text-muted:#b8c7bb;--ink-muted:#c9d6cc;--accent:#8fbf7a;--accent-light:#a9d095}
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -764,9 +767,9 @@ scree_df &lt;- <span class="kw">data.frame</span>(PC = <span class="kw">paste0</
 scree_df$PC &lt;- <span class="kw">factor</span>(scree_df$PC, levels = scree_df$PC)
 
 <span class="kw">ggplot</span>(scree_df, <span class="kw">aes</span>(x = PC, y = Variance, group = <span class="nu">1</span>)) +
-  <span class="kw">geom_col</span>(fill = <span class="st">"#8b7e5a"</span>, alpha = <span class="nu">0.8</span>, width = <span class="nu">0.6</span>) +
-  <span class="kw">geom_line</span>(colour = <span class="st">"#1e1c18"</span>, linewidth = <span class="nu">0.8</span>) +
-  <span class="kw">geom_point</span>(colour = <span class="st">"#1e1c18"</span>, size = <span class="nu">3</span>) +
+  <span class="kw">geom_col</span>(fill = <span class="st">"#9a5512"</span>, alpha = <span class="nu">0.8</span>, width = <span class="nu">0.6</span>) +
+  <span class="kw">geom_line</span>(colour = <span class="st">"#13251a"</span>, linewidth = <span class="nu">0.8</span>) +
+  <span class="kw">geom_point</span>(colour = <span class="st">"#13251a"</span>, size = <span class="nu">3</span>) +
   <span class="kw">geom_hline</span>(yintercept = <span class="nu">10</span>, linetype = <span class="st">"dashed"</span>, colour = <span class="st">"red"</span>) +
   <span class="kw">labs</span>(x = <span class="st">"Principal Component"</span>,
        y = <span class="st">"Variance Explained (%)"</span>,
@@ -932,11 +935,11 @@ loadings_plot$var &lt;- <span class="kw">rownames</span>(loadings_plot)
   <span class="kw">geom_segment</span>(data = loadings_plot,
                <span class="kw">aes</span>(x = <span class="nu">0</span>, y = <span class="nu">0</span>, xend = PC1, yend = PC2),
                arrow = <span class="kw">arrow</span>(length = <span class="kw">unit</span>(<span class="nu">0.2</span>, <span class="st">"cm"</span>)),
-               colour = <span class="st">"#8b7e5a"</span>, linewidth = <span class="nu">0.7</span>) +
+               colour = <span class="st">"#9a5512"</span>, linewidth = <span class="nu">0.7</span>) +
   <span class="kw">geom_text</span>(data = loadings_plot,
             <span class="kw">aes</span>(x = PC1 * <span class="nu">1.12</span>, y = PC2 * <span class="nu">1.12</span>, label = var),
-            colour = <span class="st">"#8b7e5a"</span>, size = <span class="nu">3.2</span>, fontface = <span class="st">"bold"</span>) +
-  <span class="kw">scale_colour_manual</span>(values = <span class="kw">c</span>(<span class="st">"Pre"</span> = <span class="st">"#1e1c18"</span>, <span class="st">"Post"</span> = <span class="st">"#b44028"</span>)) +
+            colour = <span class="st">"#9a5512"</span>, size = <span class="nu">3.2</span>, fontface = <span class="st">"bold"</span>) +
+  <span class="kw">scale_colour_manual</span>(values = <span class="kw">c</span>(<span class="st">"Pre"</span> = <span class="st">"#13251a"</span>, <span class="st">"Post"</span> = <span class="st">"#b44028"</span>)) +
   <span class="kw">labs</span>(x = <span class="kw">paste0</span>(<span class="st">"PC1 ("</span>, <span class="kw">round</span>(var_exp[<span class="nu">1</span>], <span class="nu">1</span>), <span class="st">"% variance)"</span>),
        y = <span class="kw">paste0</span>(<span class="st">"PC2 ("</span>, <span class="kw">round</span>(var_exp[<span class="nu">2</span>], <span class="nu">1</span>), <span class="st">"% variance)"</span>),
        colour = <span class="st">"Season"</span>,

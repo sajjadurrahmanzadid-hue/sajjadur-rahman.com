@@ -294,8 +294,8 @@
     }
     .target-label {
       padding: 12px 22px;
-      background: rgba(90,122,74,0.06);
-      border-top: 0.5px solid rgba(90,122,74,0.15);
+      background: rgba(31,77,51,0.06);
+      border-top: 0.5px solid rgba(31,77,51,0.15);
     }
     .target-label span {
       font-family: var(--font-ui);
@@ -416,7 +416,7 @@
       letter-spacing: 1px;
       text-transform: uppercase;
       color: var(--accent);
-      background: rgba(90,122,74,0.1);
+      background: rgba(31,77,51,0.1);
       border: 0.5px solid var(--accent-light);
       padding: 2px 8px;
       border-radius: 20px;
@@ -526,7 +526,7 @@
     .booking-options { display: flex; flex-direction: column; gap: 12px; }
     .booking-option {
       background: rgba(255,255,255,0.04);
-      border: 0.5px solid rgba(200,191,160,0.2);
+      border: 0.5px solid rgba(217,183,126,0.2);
       border-radius: var(--radius);
       padding: 16px 20px;
       display: flex;
@@ -534,7 +534,7 @@
       gap: 14px;
       transition: border-color .2s, background .2s;
     }
-    .booking-option:hover { border-color: var(--gold); background: rgba(139,126,90,0.08); }
+    .booking-option:hover { border-color: var(--gold); background: rgba(154,85,18,0.08); }
     .bo-icon { font-size: 20px; flex-shrink: 0; }
     .bo-label {
       font-family: var(--font-ui);
@@ -570,7 +570,10 @@
   <link rel="icon" href="/favicon.ico" sizes="any"/>
   <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
   <link rel="manifest" href="/site.webmanifest"/>
-  <meta name="theme-color" content="#1e1c18"/></head>
+  <meta name="theme-color" content="#13251a"/>  <style id="dark-contrast">/* Lighter accent tones inside this page's dark blocks (WCAG AA) */
+    div.pricing-panel-head, div.booking-band {--on-gold:#13251a;--gold:#e0bd84;--gold-light:#ead4a8;--gold-text:#e0bd84;--text-light:#a9bcad;--text-muted:#b8c7bb;--ink-muted:#c9d6cc;--accent:#8fbf7a;--accent-light:#a9d095}
+  </style>
+</head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 

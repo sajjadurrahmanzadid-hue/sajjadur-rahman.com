@@ -248,7 +248,7 @@
 
     /* Availability badge */
     .avail-card {
-      background: rgba(90,122,74,0.07);
+      background: rgba(31,77,51,0.07);
       border: 0.5px solid var(--accent-light);
       border-radius: var(--radius);
       padding: 14px 18px;
@@ -261,12 +261,12 @@
       border-radius: 50%;
       background: var(--accent);
       flex-shrink: 0;
-      box-shadow: 0 0 0 3px rgba(90,122,74,0.2);
+      box-shadow: 0 0 0 3px rgba(31,77,51,0.2);
       animation: pulse 2s infinite;
     }
     @keyframes pulse {
-      0%, 100% { box-shadow: 0 0 0 3px rgba(90,122,74,0.2); }
-      50% { box-shadow: 0 0 0 6px rgba(90,122,74,0.1); }
+      0%, 100% { box-shadow: 0 0 0 3px rgba(31,77,51,0.2); }
+      50% { box-shadow: 0 0 0 6px rgba(31,77,51,0.1); }
     }
     .avail-text {
       font-family: var(--font-ui);
@@ -412,7 +412,10 @@
   <link rel="icon" href="/favicon.ico" sizes="any"/>
   <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
   <link rel="manifest" href="/site.webmanifest"/>
-  <meta name="theme-color" content="#1e1c18"/></head>
+  <meta name="theme-color" content="#13251a"/>  <style id="dark-contrast">/* Lighter accent tones inside this page's dark blocks (WCAG AA) */
+    div.wa-card {--on-gold:#13251a;--gold:#e0bd84;--gold-light:#ead4a8;--gold-text:#e0bd84;--text-light:#a9bcad;--text-muted:#b8c7bb;--ink-muted:#c9d6cc;--accent:#8fbf7a;--accent-light:#a9d095}
+  </style>
+</head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
@@ -732,7 +735,7 @@
     <!-- ════════════════════════
          CLOSING BAND
          ════════════════════════ -->
-    <div style="background:var(--ink-soft);padding:56px 0;" class="reveal">
+    <div style="background:var(--ink-soft);padding:56px 0;" class="reveal on-dark">
       <div class="container">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;">
           <div>
@@ -745,21 +748,21 @@
             </div>
           </div>
           <div style="display:flex;flex-direction:column;gap:12px;">
-            <div style="background:rgba(255,255,255,0.04);border:0.5px solid rgba(200,191,160,0.18);border-radius:3px;padding:16px 20px;display:flex;align-items:center;gap:14px;">
+            <div style="background:rgba(255,255,255,0.04);border:0.5px solid rgba(217,183,126,0.18);border-radius:3px;padding:16px 20px;display:flex;align-items:center;gap:14px;">
               <span style="font-size:20px;">📝</span>
               <div>
                 <span style="font-family:var(--font-ui);font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold-light);display:block;margin-bottom:2px;">Manuscript Editing</span>
                 <span style="font-size:13px;color:var(--text-light);">From $35 · 5–7 working days</span>
               </div>
             </div>
-            <div style="background:rgba(255,255,255,0.04);border:0.5px solid rgba(200,191,160,0.18);border-radius:3px;padding:16px 20px;display:flex;align-items:center;gap:14px;">
+            <div style="background:rgba(255,255,255,0.04);border:0.5px solid rgba(217,183,126,0.18);border-radius:3px;padding:16px 20px;display:flex;align-items:center;gap:14px;">
               <span style="font-size:20px;">📊</span>
               <div>
                 <span style="font-family:var(--font-ui);font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold-light);display:block;margin-bottom:2px;">Data Analysis</span>
                 <span style="font-size:13px;color:var(--text-light);">From $25 · 3–5 working days</span>
               </div>
             </div>
-            <div style="background:rgba(255,255,255,0.04);border:0.5px solid rgba(200,191,160,0.18);border-radius:3px;padding:16px 20px;display:flex;align-items:center;gap:14px;">
+            <div style="background:rgba(255,255,255,0.04);border:0.5px solid rgba(217,183,126,0.18);border-radius:3px;padding:16px 20px;display:flex;align-items:center;gap:14px;">
               <span style="font-size:20px;">⚡</span>
               <div>
                 <span style="font-family:var(--font-ui);font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold-light);display:block;margin-bottom:2px;">Quick Turnaround Pack</span>

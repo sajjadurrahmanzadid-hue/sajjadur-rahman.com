@@ -80,7 +80,7 @@
       top: -80px; right: -100px;
       width: 560px; height: 560px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(139,126,90,0.07) 0%, transparent 68%);
+      background: radial-gradient(circle, rgba(154,85,18,0.07) 0%, transparent 68%);
       pointer-events: none;
     }
     .hero-inner {
@@ -101,7 +101,7 @@
       letter-spacing: 2px;
       text-transform: uppercase;
       color: var(--accent);
-      background: rgba(90,122,74,0.09);
+      background: rgba(31,77,51,0.09);
       border: 0.5px solid var(--accent-light);
       padding: 5px 13px;
       border-radius: 20px;
@@ -308,7 +308,7 @@
       letter-spacing: 1px;
       text-transform: uppercase;
       color: var(--accent);
-      background: rgba(90,122,74,0.08);
+      background: rgba(31,77,51,0.08);
       border: 0.5px solid var(--accent-light);
       padding: 3px 9px;
       border-radius: 20px;
@@ -657,7 +657,7 @@
     .newsletter-strip {
       background: var(--ink-soft);
       padding: 60px 0;
-      border-top: 1px solid rgba(139,126,90,0.15);
+      border-top: 1px solid rgba(154,85,18,0.15);
     }
     .newsletter-inner {
       max-width: 580px;
@@ -702,7 +702,7 @@
       font-family: var(--font-body);
       font-size: 14px;
       background: rgba(255,255,255,0.07);
-      border: 1px solid rgba(139,126,90,0.35);
+      border: 1px solid rgba(154,85,18,0.35);
       border-radius: var(--radius);
       color: var(--parchment);
       outline: none;
@@ -735,7 +735,7 @@
     .nl-wa a {
       color: var(--gold-light);
       text-decoration: none;
-      border-bottom: 1px solid rgba(200,191,160,0.25);
+      border-bottom: 1px solid rgba(217,183,126,0.25);
       transition: border-color 0.2s;
     }
     .nl-wa a:hover { border-color: var(--gold-light); }
@@ -807,7 +807,10 @@
   <link rel="icon" href="/favicon.ico" sizes="any"/>
   <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
   <link rel="manifest" href="/site.webmanifest"/>
-  <meta name="theme-color" content="#1e1c18"/></head>
+  <meta name="theme-color" content="#13251a"/>  <style id="dark-contrast">/* Lighter accent tones inside this page's dark blocks (WCAG AA) */
+    div.hero-affil-tag, div.stats-bar, div.award-strip, div.research-feature, div.quote-section, section.newsletter-strip {--on-gold:#13251a;--gold:#e0bd84;--gold-light:#ead4a8;--gold-text:#e0bd84;--text-light:#a9bcad;--text-muted:#b8c7bb;--ink-muted:#c9d6cc;--accent:#8fbf7a;--accent-light:#a9d095}
+  </style>
+</head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 

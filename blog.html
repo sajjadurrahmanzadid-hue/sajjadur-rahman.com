@@ -118,7 +118,7 @@
       align-items: center;
       gap: 8px;
       padding: 8px 22px;
-      border-right: 1px solid rgba(200,191,160,0.15);
+      border-right: 1px solid rgba(217,183,126,0.15);
       font-family: var(--font-ui);
       font-size: 9.5px;
       font-weight: 700;
@@ -490,8 +490,8 @@
       gap: 12px;
     }
     .bci-link {
-      background: rgba(139,126,90,0.12);
-      border: 1px solid rgba(200,191,160,0.35);
+      background: rgba(154,85,18,0.12);
+      border: 1px solid rgba(217,183,126,0.35);
       border-radius: var(--radius);
       padding: 13px 18px;
       display: flex;
@@ -500,7 +500,7 @@
       text-decoration: none;
       transition: border-color .2s, background .2s;
     }
-    .bci-link:hover { border-color: var(--gold); background: rgba(139,126,90,0.20); }
+    .bci-link:hover { border-color: var(--gold); background: rgba(154,85,18,0.20); }
     .bci-link .bl-icon { font-size: 18px; flex-shrink: 0; }
     .bci-link .bl-label {
       font-family: var(--font-ui);
@@ -533,7 +533,7 @@
       .sidebar { position: static; }
       .popular-grid { grid-template-columns: 1fr 1fr; }
       .blog-cta-inner { grid-template-columns: 1fr; gap: 28px; }
-      .bhs-item { border-right: none; border-bottom: 1px solid rgba(200,191,160,0.15); width: 100%; justify-content: center; }
+      .bhs-item { border-right: none; border-bottom: 1px solid rgba(217,183,126,0.15); width: 100%; justify-content: center; }
       .bhs-item:last-child { border-bottom: none; }
     }
     @media (max-width: 680px) {
@@ -552,7 +552,10 @@
   <link rel="icon" href="/favicon.ico" sizes="any"/>
   <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
   <link rel="manifest" href="/site.webmanifest"/>
-  <meta name="theme-color" content="#1e1c18"/></head>
+  <meta name="theme-color" content="#13251a"/>  <style id="dark-contrast">/* Lighter accent tones inside this page's dark blocks (WCAG AA) */
+    div.blog-hero, div.sidebar-block.sb-visit, div.blog-cta {--on-gold:#13251a;--gold:#e0bd84;--gold-light:#ead4a8;--gold-text:#e0bd84;--text-light:#a9bcad;--text-muted:#b8c7bb;--ink-muted:#c9d6cc;--accent:#8fbf7a;--accent-light:#a9d095}
+  </style>
+</head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
