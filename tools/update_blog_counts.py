@@ -1,18 +1,23 @@
 #!/usr/bin/env python3
 """Refresh the Bengali blog's view and post counts on the website.
 
-Runs weekly from .github/workflows/blog-counts.yml. It changes only the
+Runs daily from .github/workflows/blog-counts.yml. It changes only the
 numbers inside elements marked data-blog-views or data-blog-posts in
 index.html and blog.html. If Blogger gives an odd answer, it stops and
-changes nothing.
+changes nothing. Google often turns away GitHub's shared machines
+with "too many requests"; then it waits, retries, and leaves it to the
+next day's run.
 """
 import html
 import json
 import re
 import sys
+import time
+import urllib.error
 import urllib.request
 
 BLOG = "https://bangla.sajjadur-rahman.com"
+WAITS = (60, 180)  # seconds between tries
 
 
 def get(url):
@@ -34,7 +39,18 @@ def fetch_counts():
 
 
 def main():
-    views, posts = fetch_counts()
+    for wait in (*WAITS, None):
+        try:
+            views, posts = fetch_counts()
+            break
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 503):
+                raise
+            if wait is None:
+                print("::notice::Blogger is busy. The numbers stay as they are until the next run.")
+                return
+            print(f"Blogger is busy, trying again in {wait} seconds")
+            time.sleep(wait)
     print(f"Blogger reports {views} views and {posts} posts")
 
     with open("index.html", encoding="utf-8", newline="") as f:
