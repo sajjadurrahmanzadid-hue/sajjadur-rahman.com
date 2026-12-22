@@ -86,7 +86,7 @@
       color: var(--gold);
       margin-bottom: 22px;
     }
-    .article-breadcrumb a { color: var(--gold); text-decoration: none; opacity: 0.7; }
+    .article-breadcrumb a { color: var(--gold); text-decoration: none; opacity: 1; }
     .article-breadcrumb a:hover { opacity: 1; }
     .article-breadcrumb .sep { opacity: 0.35; font-size: 11px; }
 
@@ -654,8 +654,7 @@
         <div class="article-breadcrumb">
           <a href="blog.html">Blog</a>
           <span class="sep">›</span>
-          <span data-en>Soil &amp; Environment</span>
-          <span data-bn class="bn">মৃত্তিকা ও পরিবেশ</span>
+          <a href="blog.html#soil"><span data-en>Soil &amp; Environment</span><span data-bn class="bn">মৃত্তিকা ও পরিবেশ</span></a>
         </div>
 
         <h1 class="article-h1">
@@ -718,7 +717,7 @@
           <p data-en>Urea is the world's most widely used synthetic nitrogen fertilizer. It contains 46% nitrogen by weight, the highest concentration of any solid fertilizer, and it is cheap enough to manufacture and distribute at national scale. Bangladesh imports millions of tonnes every year and subsidises it heavily to keep rice production viable. The economics make it an obvious choice. The chemistry is where the problems begin.</p>
           <p data-bn class="bn">ইউরিয়া বিশ্বের সর্বাধিক ব্যবহৃত সিন্থেটিক নাইট্রোজেন সার। ওজনে ৪৬% নাইট্রোজেন রয়েছে এতে — যেকোনো কঠিন সারের মধ্যে সর্বোচ্চ ঘনত্ব — এবং জাতীয় পর্যায়ে উৎপাদন ও বিতরণ করা সস্তা। অর্থনীতি এটিকে স্পষ্ট পছন্দ করে। সমস্যা শুরু হয় রসায়নে।</p>
 
-          <p data-en>When urea hits moist soil, it dissolves almost immediately. Within 24 to 48 hours, an enzyme called urease (produced by soil bacteria and present in most agricultural soils) breaks it down into ammonium (NH₄⁺). Ammonium is the form of nitrogen that plants absorb most readily. But the window for uptake is short, and the conditions in Bangladeshi paddy fields are particularly hostile to keeping ammonium in the root zone:</p>
+          <p data-en>When urea hits moist soil, it dissolves almost immediately. Within 24 to 48 hours, an enzyme called urease (produced by soil bacteria and present in most agricultural soils) breaks it down into ammonium (NH₄⁺). Ammonium is the form of nitrogen that plants absorb most readily. But the window for uptake is short, and the conditions in Bangladeshi paddy fields are particularly hostile to keeping ammonium in the root zone: I follow the chemistry step by step in <a href="blog-ammonia-volatilisation-paddy-urea.html">how urea escapes paddy soil as ammonia</a>.</p>
           <p data-bn class="bn">ইউরিয়া আর্দ্র মাটিতে পড়লে প্রায় তাৎক্ষণিকভাবে দ্রবীভূত হয়। ২৪ থেকে ৪৮ ঘণ্টার মধ্যে, ইউরিয়েজ নামক একটি এনজাইম — মাটির ব্যাকটেরিয়া দ্বারা উৎপাদিত — এটিকে অ্যামোনিয়াম (NH₄⁺)-এ ভেঙে দেয়। কিন্তু শিকড়ের এলাকায় অ্যামোনিয়াম ধরে রাখার সুযোগ স্বল্প।</p>
 
           <div class="fact-box">
@@ -761,7 +760,7 @@
             </table>
           </div>
 
-          <p data-en>Add these three pathways together under Bangladesh's specific conditions: monsoonal flooding, high temperatures, prolonged waterlogging in paddy. It becomes clear why Nitrogen Use Efficiency (NUE) in Bangladeshi rice systems often sits between 30 and 40%. The rational farmer's response is to apply <em>more</em> urea to compensate. The losses compound. The costs rise. The soil acidifies from repeated high applications. And the groundwater beneath the rice bowl of Bengal carries the remainder.</p>
+          <p data-en>Add these three pathways together under Bangladesh's specific conditions: monsoonal flooding, high temperatures, prolonged waterlogging in paddy. It becomes clear why <a href="blog-nue-indices-explained.html">Nitrogen Use Efficiency (NUE)</a> in Bangladeshi rice systems often sits between 30 and 40%. The rational farmer's response is to apply <em>more</em> urea to compensate. The losses compound. The costs rise. The soil acidifies from repeated high applications. And the groundwater beneath the rice bowl of Bengal carries the remainder.</p>
           <p data-bn class="bn">বাংলাদেশের নির্দিষ্ট পরিস্থিতিতে এই তিনটি পথ যোগ করলে — মৌসুমী বন্যা, উচ্চ তাপমাত্রা, ধানে দীর্ঘস্থায়ী জলাবদ্ধতা — স্পষ্ট হয় কেন নাইট্রোজেন ব্যবহার দক্ষতা প্রায়ই ৩০-৪০%-এর মধ্যে থাকে। যুক্তিসঙ্গত কৃষকের প্রতিক্রিয়া হলো আরও বেশি ইউরিয়া প্রয়োগ করা। ক্ষতি বাড়ে। খরচ বাড়ে। মাটি অম্লীয় হয়।</p>
 
           <!-- ── Section 2 ── -->
@@ -1024,17 +1023,17 @@
               <span data-bn class="bn">সংশ্লিষ্ট পোস্ট</span>
             </div>
             <div class="sb-body">
-              <a href="blog.html" class="related-link">
+              <a href="blog-biochar-rice-husk-soil-chemistry.html" class="related-link">
                 <span class="rel-icon">🌾</span>
-                <span class="rel-title" data-en>My thesis explained: BBCU and nitrogen use efficiency in rice systems</span>
-                <span class="rel-title" data-bn class="bn">আমার থিসিস ব্যাখ্যা — ধান চাষে BBCU ও নাইট্রোজেন দক্ষতা</span>
+                <span class="rel-title">Rice husk biochar: what it does to soil chemistry</span>
+              
               </a>
-              <a href="blog.html" class="related-link">
+              <a href="blog-nue-indices-explained.html" class="related-link">
                 <span class="rel-icon">📊</span>
                 <span class="rel-title" data-en>Understanding NUE indices: AE, RE, PE, and NHI explained</span>
                 <span class="rel-title" data-bn class="bn">NUE সূচক বোঝা — AE, RE, PE এবং NHI ব্যাখ্যা</span>
               </a>
-              <a href="blog.html" class="related-link">
+              <a href="blog-heavy-metals-dhaka.html" class="related-link">
                 <span class="rel-icon">🏭</span>
                 <span class="rel-title" data-en>Heavy metal contamination around Dhaka's industrial zones</span>
                 <span class="rel-title" data-bn class="bn">ঢাকার শিল্প এলাকায় ভারী ধাতু দূষণ</span>

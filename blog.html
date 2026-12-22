@@ -135,6 +135,60 @@
       line-height: 1;
     }
 
+    /* ── Topic chooser (hero) ── */
+    .blog-hero { padding: 48px 0 40px; }
+    .topic-prompt {
+      font-family: var(--font-head); font-size: 21px; font-weight: 600;
+      color: var(--parchment); margin-bottom: 16px;
+    }
+    .topic-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+      max-width: 940px; margin: 0 auto 18px; text-align: left;
+    }
+    .topic-tile {
+      display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: baseline;
+      padding: 15px 17px; border-radius: var(--radius);
+      border: 1px solid rgba(224,189,132,0.32); background: rgba(255,255,255,0.045);
+      transition: background .2s var(--ease), border-color .2s var(--ease);
+    }
+    .topic-tile:hover { background: rgba(255,255,255,0.1); border-color: var(--gold); }
+    .topic-tile[aria-current] { background: var(--gold); border-color: var(--gold); }
+    .tt-name { font-family: var(--font-head); font-size: 17px; font-weight: 600; color: var(--parchment); line-height: 1.3; }
+    .tt-count { grid-column: 2; grid-row: 1; font-family: var(--font-ui); font-size: 11px; font-weight: 700; color: var(--gold); white-space: nowrap; }
+    .tt-subs { grid-column: 1 / -1; font-family: var(--font-ui); font-size: 12px; line-height: 1.5; color: var(--text-muted); }
+    .topic-tile[aria-current] span { color: var(--on-gold); }
+    .topic-more { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 22px; margin-bottom: 20px; }
+    .topic-link {
+      font-family: var(--font-ui); font-size: 13px; font-weight: 600; color: var(--gold-light);
+      padding: 6px 2px; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px;
+    }
+    .topic-link:hover, .topic-link[aria-current] { color: var(--parchment); }
+    .topic-link[aria-current] { text-decoration-thickness: 2px; }
+    .topic-tile:focus-visible, .topic-link:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+
+    /* ── Sub-topics (above the list) ── */
+    .posts-head { scroll-margin-top: 84px; margin-bottom: 22px; }
+    .posts-head .posts-label { margin-bottom: 0; font-family: var(--font-head); font-size: 22px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink); }
+    .sub-row { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 14px; }
+    .sub-row[hidden], .post-card[hidden] { display: none; }
+    .sub-chip {
+      font-family: var(--font-ui); font-size: 13px; font-weight: 600; color: var(--ink);
+      padding: 8px 14px; border: 1px solid var(--gold-pale); border-radius: 999px; background: var(--white);
+    }
+    .sub-chip:hover { border-color: var(--gold); }
+    .sub-chip[aria-current] { background: var(--gold); border-color: var(--gold); color: var(--on-gold); }
+    .chip-n { opacity: .75; font-weight: 500; margin-left: 3px; }
+    @media (max-width: 900px) { .topic-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 680px) {
+      .blog-hero { padding: 32px 0 24px; }
+      .topic-grid { gap: 9px; }
+      .topic-tile { grid-template-columns: 1fr; padding: 13px 14px; align-content: start; }
+      .topic-tile .tt-count { grid-column: 1; grid-row: auto; }
+      .tt-name { font-size: 15.5px; }
+      .tt-subs { display: none; }
+      .blog-hero-stats { display: none; }
+    }
+
     /* ══════════════════════════════════
        MAIN LAYOUT — posts + sidebar
        ══════════════════════════════════ */
@@ -543,6 +597,7 @@
       .blog-hero h1 { font-size: 32px; }
     }
     @media (max-width: 420px) {
+      .post-card.featured .post-card-inner,
       .post-card-inner { grid-template-columns: 1fr; }
       .post-date-col { flex-direction: row; gap: 8px; padding: 10px 16px; border-right: none; border-bottom: 0.5px solid var(--gold-pale); justify-content: flex-start; }
     }
@@ -605,10 +660,47 @@
         <span class="eyebrow">Sajjadur Rahman's Thoughts...</span>
         <h1>চিন্তা, গল্প, ইতিহাস,<br/>বিজ্ঞান ও ধারণা</h1>
         <span class="blog-tagline">লেখালেখির জগতে স্বাগতম</span>
-        <p class="blog-hero-desc">Writing in Bengali on history, science, ideas, poetry, current affairs, and everything in between — since 2020, read by 13,000+ readers on Blogger.</p>
-        <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:28px;">
-          <a href="https://sajjadur-rahman.blogspot.com" class="btn btn-gold btn-arrow" target="_blank" rel="noopener">Visit Full Blog on Blogger</a>
-        </div>
+        <p class="blog-hero-desc">Guides in English on soil science, research writing, data analysis, IELTS, and scholarships. Essays, stories, and poems in Bengali since 2020.</p>
+        <nav class="topic-nav" aria-labelledby="topicPrompt">
+          <p class="topic-prompt" id="topicPrompt"><span data-en>What would you like to read?</span><span data-bn>কী পড়তে চান?</span></p>
+          <div class="topic-grid">
+          <a href="#soil" class="topic-tile" data-pick="soil">
+            <span class="tt-name"><span data-en>Soil &amp; Environment</span><span data-bn>মাটি ও পরিবেশ</span></span>
+            <span class="tt-subs"><span data-en>Nitrogen &amp; fertilizer · Soil health · Pollution &amp; climate</span><span data-bn>নাইট্রোজেন ও সার · মাটির স্বাস্থ্য · দূষণ ও জলবায়ু</span></span>
+            <span class="tt-count"><span data-en>10 posts</span><span data-bn>১০টি লেখা</span></span>
+          </a>
+          <a href="#writing" class="topic-tile" data-pick="writing">
+            <span class="tt-name"><span data-en>Scientific Writing</span><span data-bn>বৈজ্ঞানিক লেখা</span></span>
+            <span class="tt-subs"><span data-en>Writing a paper · Thesis &amp; proposals · Reading &amp; publishing</span><span data-bn>পেপার লেখা · থিসিস ও প্রপোজাল · পড়া ও প্রকাশনা</span></span>
+            <span class="tt-count"><span data-en>9 posts</span><span data-bn>৯টি লেখা</span></span>
+          </a>
+          <a href="#data" class="topic-tile" data-pick="data">
+            <span class="tt-name"><span data-en>Data Analysis</span><span data-bn>ডেটা বিশ্লেষণ</span></span>
+            <span class="tt-subs"><span data-en>R tutorials · Tests &amp; design · Understanding results</span><span data-bn>R টিউটোরিয়াল · টেস্ট ও ডিজাইন · ফলাফল বোঝা</span></span>
+            <span class="tt-count"><span data-en>8 posts</span><span data-bn>৮টি লেখা</span></span>
+          </a>
+          <a href="#ielts" class="topic-tile" data-pick="ielts">
+            <span class="tt-name"><span data-en>IELTS Prep</span><span data-bn>IELTS প্রস্তুতি</span></span>
+            <span class="tt-subs"><span data-en>Start here · Writing · Listening, reading, speaking</span><span data-bn>এখান থেকে শুরু · রাইটিং · লিসেনিং, রিডিং, স্পিকিং</span></span>
+            <span class="tt-count"><span data-en>9 posts</span><span data-bn>৯টি লেখা</span></span>
+          </a>
+          <a href="#career" class="topic-tile" data-pick="career">
+            <span class="tt-name"><span data-en>Scholarships &amp; Career</span><span data-bn>বৃত্তি ও ক্যারিয়ার</span></span>
+            <span class="tt-subs"><span data-en>Scholarships · CV &amp; statement · Jobs in Bangladesh</span><span data-bn>বৃত্তি · সিভি ও SOP · দেশের চাকরি</span></span>
+            <span class="tt-count"><span data-en>6 posts</span><span data-bn>৬টি লেখা</span></span>
+          </a>
+          <a href="#people" class="topic-tile" data-pick="people">
+            <span class="tt-name"><span data-en>People, Film &amp; Opinion</span><span data-bn>মানুষ, চলচ্চিত্র ও মতামত</span></span>
+            <span class="tt-subs"><span data-en>Scientists · Film · Opinion</span><span data-bn>বিজ্ঞানী · চলচ্চিত্র · মতামত</span></span>
+            <span class="tt-count"><span data-en>6 posts</span><span data-bn>৬টি লেখা</span></span>
+          </a>
+          </div>
+          <div class="topic-more">
+            <a href="#all" class="topic-link" data-pick="all"><span data-en>Show all posts</span><span data-bn>সব লেখা দেখুন</span></a>
+            <a href="#bangla" class="topic-link" data-pick="bangla"><span data-en>Bengali writing</span><span data-bn>বাংলা লেখা</span></a>
+            <a href="https://sajjadur-rahman.blogspot.com" class="topic-link" target="_blank" rel="noopener"><span data-en>Full Bengali blog on Blogger ↗</span><span data-bn>ব্লগারে পুরো বাংলা ব্লগ ↗</span></a>
+          </div>
+        </nav>
         <div class="blog-hero-stats">
           <div class="bhs-item"><strong>13K+</strong> Readers</div>
           <div class="bhs-item"><strong>180+</strong> Posts</div>
@@ -627,9 +719,47 @@
 
           <!-- POSTS COLUMN -->
           <div class="posts-col">
-            <span class="posts-label">Recent Posts</span>
+            <div class="posts-head" id="postsTop">
+              <h2 class="posts-label" id="postsLabel" aria-live="polite">Recent Posts</h2>
+              <div class="sub-row" data-for="soil" hidden>
+                <a href="#soil" class="sub-chip" data-pick="soil"><span data-en>All</span><span data-bn>সব</span></a>
+                <a href="#soil-nitrogen" class="sub-chip" data-pick="soil-nitrogen"><span data-en>Nitrogen &amp; fertilizer</span><span data-bn>নাইট্রোজেন ও সার</span> <span class="chip-n">5</span></a>
+                <a href="#soil-health" class="sub-chip" data-pick="soil-health"><span data-en>Soil health</span><span data-bn>মাটির স্বাস্থ্য</span> <span class="chip-n">2</span></a>
+                <a href="#soil-pollution" class="sub-chip" data-pick="soil-pollution"><span data-en>Pollution &amp; climate</span><span data-bn>দূষণ ও জলবায়ু</span> <span class="chip-n">3</span></a>
+              </div>
+              <div class="sub-row" data-for="writing" hidden>
+                <a href="#writing" class="sub-chip" data-pick="writing"><span data-en>All</span><span data-bn>সব</span></a>
+                <a href="#writing-paper" class="sub-chip" data-pick="writing-paper"><span data-en>Writing a paper</span><span data-bn>পেপার লেখা</span> <span class="chip-n">5</span></a>
+                <a href="#writing-thesis" class="sub-chip" data-pick="writing-thesis"><span data-en>Thesis &amp; proposals</span><span data-bn>থিসিস ও প্রপোজাল</span> <span class="chip-n">2</span></a>
+                <a href="#writing-publishing" class="sub-chip" data-pick="writing-publishing"><span data-en>Reading &amp; publishing</span><span data-bn>পড়া ও প্রকাশনা</span> <span class="chip-n">2</span></a>
+              </div>
+              <div class="sub-row" data-for="data" hidden>
+                <a href="#data" class="sub-chip" data-pick="data"><span data-en>All</span><span data-bn>সব</span></a>
+                <a href="#data-r" class="sub-chip" data-pick="data-r"><span data-en>R tutorials</span><span data-bn>R টিউটোরিয়াল</span> <span class="chip-n">3</span></a>
+                <a href="#data-design" class="sub-chip" data-pick="data-design"><span data-en>Tests &amp; design</span><span data-bn>টেস্ট ও ডিজাইন</span> <span class="chip-n">2</span></a>
+                <a href="#data-results" class="sub-chip" data-pick="data-results"><span data-en>Understanding results</span><span data-bn>ফলাফল বোঝা</span> <span class="chip-n">3</span></a>
+              </div>
+              <div class="sub-row" data-for="ielts" hidden>
+                <a href="#ielts" class="sub-chip" data-pick="ielts"><span data-en>All</span><span data-bn>সব</span></a>
+                <a href="#ielts-start" class="sub-chip" data-pick="ielts-start"><span data-en>Start here</span><span data-bn>এখান থেকে শুরু</span> <span class="chip-n">4</span></a>
+                <a href="#ielts-write" class="sub-chip" data-pick="ielts-write"><span data-en>Writing</span><span data-bn>রাইটিং</span> <span class="chip-n">2</span></a>
+                <a href="#ielts-skills" class="sub-chip" data-pick="ielts-skills"><span data-en>Listening, reading, speaking</span><span data-bn>লিসেনিং, রিডিং, স্পিকিং</span> <span class="chip-n">3</span></a>
+              </div>
+              <div class="sub-row" data-for="career" hidden>
+                <a href="#career" class="sub-chip" data-pick="career"><span data-en>All</span><span data-bn>সব</span></a>
+                <a href="#career-scholarships" class="sub-chip" data-pick="career-scholarships"><span data-en>Scholarships</span><span data-bn>বৃত্তি</span> <span class="chip-n">3</span></a>
+                <a href="#career-applications" class="sub-chip" data-pick="career-applications"><span data-en>CV &amp; statement</span><span data-bn>সিভি ও SOP</span> <span class="chip-n">2</span></a>
+                <a href="#career-jobs" class="sub-chip" data-pick="career-jobs"><span data-en>Jobs in Bangladesh</span><span data-bn>দেশের চাকরি</span> <span class="chip-n">1</span></a>
+              </div>
+              <div class="sub-row" data-for="people" hidden>
+                <a href="#people" class="sub-chip" data-pick="people"><span data-en>All</span><span data-bn>সব</span></a>
+                <a href="#people-scientists" class="sub-chip" data-pick="people-scientists"><span data-en>Scientists</span><span data-bn>বিজ্ঞানী</span> <span class="chip-n">3</span></a>
+                <a href="#people-film" class="sub-chip" data-pick="people-film"><span data-en>Film</span><span data-bn>চলচ্চিত্র</span> <span class="chip-n">2</span></a>
+                <a href="#people-opinion" class="sub-chip" data-pick="people-opinion"><span data-en>Opinion</span><span data-bn>মতামত</span> <span class="chip-n">1</span></a>
+              </div>
+            </div>
             <!-- Post — Featured (22 Dec 2026) -->
-            <a href="blog-ai-in-your-thesis.html" class="post-card featured">
+            <a data-topic="writing" data-sub="thesis" href="blog-ai-in-your-thesis.html" class="post-card featured">
               <div class="post-card-inner">
                 <div class="post-date-col">
                   <span class="post-day">22</span>
@@ -637,7 +767,7 @@
                   <span class="post-year">2026</span>
                 </div>
                 <div class="post-content">
-                  <span class="post-cat">Scientific Writing · On This Site</span>
+                  <span class="post-cat">Scientific Writing · Thesis &amp; proposals</span>
                   <div class="post-title" style="font-family:var(--font-head);">Using AI in Your Thesis: What Helps, What Crosses the Line, and How to Disclose It</div>
                   <p class="post-excerpt">A practical guide to AI in your thesis: safe uses, invented data and references, AI detectors, publisher rules, and disclosure statements you can copy.</p>
                   <span class="post-read">Read Post</span>
@@ -645,7 +775,7 @@
               </div>
             </a>
             <!-- Post — Featured (22 Dec 2026) -->
-            <a href="blog-predatory-journals-guide.html" class="post-card featured">
+            <a data-topic="writing" data-sub="publishing" href="blog-predatory-journals-guide.html" class="post-card featured">
               <div class="post-card-inner">
                 <div class="post-date-col">
                   <span class="post-day">22</span>
@@ -653,7 +783,7 @@
                   <span class="post-year">2026</span>
                 </div>
                 <div class="post-content">
-                  <span class="post-cat">Scientific Writing · On This Site</span>
+                  <span class="post-cat">Scientific Writing · Reading &amp; publishing</span>
                   <div class="post-title" style="font-family:var(--font-head);">How to Spot a Predatory Journal Before It Takes Your Paper</div>
                   <p class="post-excerpt">A fifteen-minute check for predatory journals: indexing, editors, fees, fake claims, reviewer invitations for students, and what to do if you already submitted.</p>
                   <span class="post-read">Read Post</span>
@@ -661,7 +791,7 @@
               </div>
             </a>
             <!-- Post — Featured (22 Dec 2026) -->
-            <a href="blog-beyond-bcs-environmental-science-careers.html" class="post-card featured">
+            <a data-topic="career" data-sub="jobs" href="blog-beyond-bcs-environmental-science-careers.html" class="post-card featured">
               <div class="post-card-inner">
                 <div class="post-date-col">
                   <span class="post-day">22</span>
@@ -669,7 +799,7 @@
                   <span class="post-year">2026</span>
                 </div>
                 <div class="post-content">
-                  <span class="post-cat">Scholarships &amp; Career · On This Site</span>
+                  <span class="post-cat">Scholarships &amp; Career · Jobs in Bangladesh</span>
                   <div class="post-title" style="font-family:var(--font-head);">Beyond BCS: Careers for Environmental, Soil, and Water Science Graduates in Bangladesh</div>
                   <p class="post-excerpt">Which jobs accept environmental, soil, and water science degrees in Bangladesh: SRDI, BCS Forest, factories, consulting, NGOs, and a final-year plan.</p>
                   <span class="post-read">Read Post</span>
@@ -677,7 +807,7 @@
               </div>
             </a>
             <!-- Post — Featured (30 Jun 2026) -->
-            <a href="blog-ielts-complete-guide-bangladesh.html" class="post-card featured">
+            <a data-topic="ielts" data-sub="start" href="blog-ielts-complete-guide-bangladesh.html" class="post-card featured">
               <div class="post-card-inner">
                 <div class="post-date-col">
                   <span class="post-day">30</span>
@@ -685,7 +815,7 @@
                   <span class="post-year">2026</span>
                 </div>
                 <div class="post-content">
-                  <span class="post-cat">IELTS Prep · On This Site</span>
+                  <span class="post-cat">IELTS Prep · Start here</span>
                   <div class="post-title" style="font-family:var(--font-head);">The Complete IELTS Guide for Bangladeshi Candidates (2026)</div>
                   <p class="post-excerpt">Everything in one place: what IELTS is, Academic vs General Training, how each skill is scored, band requirements for UK/Germany/Australia/Canada, booking and fees in Bangladesh, One Skill Retake, and a preparation timeline.</p>
                   <span class="post-read">Read Post</span>
@@ -693,7 +823,7 @@
               </div>
             </a>
             <!-- Post — Featured (29 Jun 2026) -->
-            <a href="blog-ielts-academic-vs-general-training.html" class="post-card featured">
+            <a data-topic="ielts" data-sub="start" href="blog-ielts-academic-vs-general-training.html" class="post-card featured">
               <div class="post-card-inner">
                 <div class="post-date-col">
                   <span class="post-day">29</span>
@@ -701,7 +831,7 @@
                   <span class="post-year">2026</span>
                 </div>
                 <div class="post-content">
-                  <span class="post-cat">IELTS Prep · On This Site</span>
+                  <span class="post-cat">IELTS Prep · Start here</span>
                   <div class="post-title" style="font-family:var(--font-head);">IELTS Academic vs General Training: Which One Should You Take?</div>
                   <p class="post-excerpt">The two test types share Listening and Speaking but differ in Reading and Writing Task 1. Taking the wrong type can invalidate an application. A clear decision framework for Bangladeshi candidates, including the UKVI variant.</p>
                   <span class="post-read">Read Post</span>
@@ -709,7 +839,7 @@
               </div>
             </a>
             <!-- Post — Featured (28 Jun 2026) -->
-            <a href="blog-ielts-listening-traps.html" class="post-card featured">
+            <a data-topic="ielts" data-sub="skills" href="blog-ielts-listening-traps.html" class="post-card featured">
               <div class="post-card-inner">
                 <div class="post-date-col">
                   <span class="post-day">28</span>
@@ -717,7 +847,7 @@
                   <span class="post-year">2026</span>
                 </div>
                 <div class="post-content">
-                  <span class="post-cat">IELTS Prep · On This Site</span>
+                  <span class="post-cat">IELTS Prep · Listening, reading, speaking</span>
                   <div class="post-title" style="font-family:var(--font-head);">IELTS Listening: The Traps That Cost Easy Marks</div>
                   <p class="post-excerpt">Computer-delivered format — no transfer window, answers typed directly. Distractor answers, spelling errors, singular/plural traps, word limit rules, and why Part 4 loses candidates the most marks.</p>
                   <span class="post-read">Read Post</span>
@@ -725,7 +855,7 @@
               </div>
             </a>
             <!-- Post — Featured (27 Jun 2026) -->
-            <a href="blog-ielts-reading-time-management.html" class="post-card featured">
+            <a data-topic="ielts" data-sub="skills" href="blog-ielts-reading-time-management.html" class="post-card featured">
               <div class="post-card-inner">
                 <div class="post-date-col">
                   <span class="post-day">27</span>
@@ -733,7 +863,7 @@
                   <span class="post-year">2026</span>
                 </div>
                 <div class="post-content">
-                  <span class="post-cat">IELTS Prep · On This Site</span>
+                  <span class="post-cat">IELTS Prep · Listening, reading, speaking</span>
                   <div class="post-title" style="font-family:var(--font-head);">IELTS Reading: A Time-Management Strategy for All Question Types</div>
                   <p class="post-excerpt">60 minutes, 40 questions, 3 passages. How to allocate time per passage, use skim and scan effectively, handle True/False/Not Given (the most common mark-loss question type), and never run out of time.</p>
                   <span class="post-read">Read Post</span>
@@ -741,7 +871,7 @@
               </div>
             </a>
             <!-- Post — Featured (26 Jun 2026) -->
-            <a href="blog-ielts-mistakes-bangladeshi-candidates.html" class="post-card featured">
+            <a data-topic="ielts" data-sub="start" href="blog-ielts-mistakes-bangladeshi-candidates.html" class="post-card featured">
               <div class="post-card-inner">
                 <div class="post-date-col">
                   <span class="post-day">26</span>
@@ -749,7 +879,7 @@
                   <span class="post-year">2026</span>
                 </div>
                 <div class="post-content">
-                  <span class="post-cat">IELTS Prep · On This Site</span>
+                  <span class="post-cat">IELTS Prep · Start here</span>
                   <div class="post-title" style="font-family:var(--font-head);">Five Mistakes Bangladeshi IELTS Candidates Make (and How to Fix Them)</div>
                   <p class="post-excerpt">Template essays, Bengali-influenced article and preposition errors, reading every word, preparing for a paper-based test that no longer exists, and underweighting Writing — each with a specific fix.</p>
                   <span class="post-read">Read Post</span>
@@ -757,7 +887,7 @@
               </div>
             </a>
             <!-- Post — Featured (25 Jun 2026) -->
-            <a href="blog-ielts-writing-task-1-data-description.html" class="post-card featured">
+            <a data-topic="ielts" data-sub="write" href="blog-ielts-writing-task-1-data-description.html" class="post-card featured">
               <div class="post-card-inner">
                 <div class="post-date-col">
                   <span class="post-day">25</span>
@@ -765,7 +895,7 @@
                   <span class="post-year">2026</span>
                 </div>
                 <div class="post-content">
-                  <span class="post-cat">IELTS Prep · On This Site</span>
+                  <span class="post-cat">IELTS Prep · Writing</span>
                   <div class="post-title" style="font-family:var(--font-head);">IELTS Academic Writing Task 1: How to Describe Data Without Running Out of Words</div>
                   <p class="post-excerpt">The overview paragraph that separates Band 6 from Band 7, selecting key features rather than cataloguing every data point, vocabulary for trends and static data, and what each visual type requires.</p>
                   <span class="post-read">Read Post</span>
@@ -773,7 +903,7 @@
               </div>
             </a>
             <!-- Post — Featured (24 Jun 2026) -->
-            <a href="blog-ielts-speaking-mark-losses.html" class="post-card featured">
+            <a data-topic="ielts" data-sub="skills" href="blog-ielts-speaking-mark-losses.html" class="post-card featured">
               <div class="post-card-inner">
                 <div class="post-date-col">
                   <span class="post-day">24</span>
@@ -781,7 +911,7 @@
                   <span class="post-year">2026</span>
                 </div>
                 <div class="post-content">
-                  <span class="post-cat">IELTS Prep · On This Site</span>
+                  <span class="post-cat">IELTS Prep · Listening, reading, speaking</span>
                   <div class="post-title" style="font-family:var(--font-head);">IELTS Speaking: What Actually Loses You Marks in Parts 1, 2, and 3</div>
                   <p class="post-excerpt">The four Speaking criteria, part-specific errors that pull scores below Band 7, the memorised-answer penalty, and why pronunciation is about intelligibility — not accent elimination.</p>
                   <span class="post-read">Read Post</span>
@@ -789,7 +919,7 @@
               </div>
             </a>
             <!-- Post — Featured (23 Jun 2026) -->
-            <a href="blog-ielts-band-score-guide-bangladesh.html" class="post-card featured">
+            <a data-topic="ielts" data-sub="start" href="blog-ielts-band-score-guide-bangladesh.html" class="post-card featured">
               <div class="post-card-inner">
                 <div class="post-date-col">
                   <span class="post-day">23</span>
@@ -797,7 +927,7 @@
                   <span class="post-year">2026</span>
                 </div>
                 <div class="post-content">
-                  <span class="post-cat">IELTS Prep · On This Site</span>
+                  <span class="post-cat">IELTS Prep · Start here</span>
                   <div class="post-title" style="font-family:var(--font-head);">What IELTS Band Score Do You Actually Need? A Guide for Bangladeshi Applicants</div>
                   <p class="post-excerpt">Minimum vs target scores, how the overall band rounds from individual skills, requirements by destination (UK, Germany, Australia, Canada), the Writing sub-score trap, UKVI, and the One Skill Retake.</p>
                   <span class="post-read">Read Post</span>
@@ -805,7 +935,7 @@
               </div>
             </a>
             <!-- Post — Featured (22 Jun 2026) -->
-            <a href="blog-ielts-writing-task-2-band-7.html" class="post-card featured">
+            <a data-topic="ielts" data-sub="write" href="blog-ielts-writing-task-2-band-7.html" class="post-card featured">
               <div class="post-card-inner">
                 <div class="post-date-col">
                   <span class="post-day">22</span>
@@ -813,7 +943,7 @@
                   <span class="post-year">2026</span>
                 </div>
                 <div class="post-content">
-                  <span class="post-cat">IELTS Prep · On This Site</span>
+                  <span class="post-cat">IELTS Prep · Writing</span>
                   <div class="post-title" style="font-family:var(--font-head);">IELTS Writing Task 2: The Structure That Gets You Band 7</div>
                   <p class="post-excerpt">The four scoring criteria, a five-part essay structure, how to write Band 7 introductions and body paragraphs, the Band 6 vs Band 7 comparison, and why template essays hit a ceiling.</p>
                   <span class="post-read">Read Post</span>
@@ -821,7 +951,7 @@
               </div>
             </a>
             <!-- Post — Featured (21 Jun 2026) -->
-            <a href="blog-pot-experiment-replicates.html" class="post-card featured">
+            <a data-topic="data" data-sub="design" href="blog-pot-experiment-replicates.html" class="post-card featured">
               <div class="post-card-inner">
                 <div class="post-date-col">
                   <span class="post-day">21</span>
@@ -829,7 +959,7 @@
                   <span class="post-year">2026</span>
                 </div>
                 <div class="post-content">
-                  <span class="post-cat">Data Analysis · On This Site</span>
+                  <span class="post-cat">Data Analysis · Tests &amp; design</span>
                   <div class="post-title" style="font-family:var(--font-head);">How Many Replicates Do You Actually Need for a Pot Experiment?</div>
                   <p class="post-excerpt">The four levers — effect size, variability, α, and power — that determine your replicate count, a step-by-step power analysis in R using pwr.anova.test(), a reverse calculation for fixed pot counts, and a pre-planting checklist.</p>
                   <span class="post-read">Read Post</span>
@@ -837,7 +967,7 @@
               </div>
             </a>
             <!-- Post — Featured (20 Jun 2026) -->
-            <a href="blog-p-value-meaning.html" class="post-card featured">
+            <a data-topic="data" data-sub="results" href="blog-p-value-meaning.html" class="post-card featured">
               <div class="post-card-inner">
                 <div class="post-date-col">
                   <span class="post-day">20</span>
@@ -845,7 +975,7 @@
                   <span class="post-year">2026</span>
                 </div>
                 <div class="post-content">
-                  <span class="post-cat">Data Analysis · On This Site</span>
+                  <span class="post-cat">Data Analysis · Understanding results</span>
                   <div class="post-title" style="font-family:var(--font-head);">What a P-Value Actually Means (and Five Things It Doesn't)</div>
                   <p class="post-excerpt">The correct definition, five specific misconceptions — each with the wrong sentence, the correction, and why the mistake is tempting — and what to actually report alongside your p-value.</p>
                   <span class="post-read">Read Post</span>
@@ -853,7 +983,7 @@
               </div>
             </a>
             <!-- Post — Featured (19 Jun 2026) -->
-            <a href="blog-statistical-test-decision-guide.html" class="post-card featured">
+            <a data-topic="data" data-sub="design" href="blog-statistical-test-decision-guide.html" class="post-card featured">
               <div class="post-card-inner">
                 <div class="post-date-col">
                   <span class="post-day">19</span>
@@ -861,7 +991,7 @@
                   <span class="post-year">2026</span>
                 </div>
                 <div class="post-content">
-                  <span class="post-cat">Data Analysis · On This Site</span>
+                  <span class="post-cat">Data Analysis · Tests &amp; design</span>
                   <div class="post-title" style="font-family:var(--font-head);">How to Choose the Right Statistical Test for Your Thesis — A Decision Guide</div>
                   <p class="post-excerpt">A decision-tree walkthrough: t-test, ANOVA, chi-square, Mann-Whitney, Pearson, Spearman, and regression — matched to your data type, distribution, and research question.</p>
                   <span class="post-read">Read Post</span>
@@ -869,7 +999,7 @@
               </div>
             </a>
             <!-- Post — Featured (19 Jun 2026) -->
-            <a href="blog-pca-r-environmental-data.html" class="post-card featured">
+            <a data-topic="data" data-sub="r" href="blog-pca-r-environmental-data.html" class="post-card featured">
               <div class="post-card-inner">
                 <div class="post-date-col">
                   <span class="post-day">19</span>
@@ -877,7 +1007,7 @@
                   <span class="post-year">2026</span>
                 </div>
                 <div class="post-content">
-                  <span class="post-cat">Data Analysis · On This Site</span>
+                  <span class="post-cat">Data Analysis · R tutorials</span>
                   <div class="post-title" style="font-family:var(--font-head);">Principal Component Analysis (PCA) in R for Environmental Data</div>
                   <p class="post-excerpt">PCA in six steps — data scaling, prcomp(), scree plot, loadings, biplot, and score extraction. Worked example: paddy soil chemistry from the Haor basin, Sylhet.</p>
                   <span class="post-read">Read Post</span>
@@ -885,7 +1015,7 @@
               </div>
             </a>
             <!-- Post — Featured (18 Jun 2026) -->
-            <a href="blog-abstract-writing-guide.html" class="post-card featured">
+            <a data-topic="writing" data-sub="paper" href="blog-abstract-writing-guide.html" class="post-card featured">
               <div class="post-card-inner">
                 <div class="post-date-col">
                   <span class="post-day">18</span>
@@ -893,7 +1023,7 @@
                   <span class="post-year">2026</span>
                 </div>
                 <div class="post-content">
-                  <span class="post-cat">Scientific Writing · On This Site</span>
+                  <span class="post-cat">Scientific Writing · Writing a paper</span>
                   <div class="post-title" style="font-family:var(--font-head);">How to Write an Abstract for a Research Paper — With a Template</div>
                   <p class="post-excerpt">A step-by-step guide to writing a scientific abstract: background, gap, objective, methods, results, conclusion — plus a reusable template and a worked example.</p>
                   <span class="post-read">Read Post</span>
@@ -902,7 +1032,7 @@
             </a>
 
             <!-- Post — Featured (newest, 18 Jun 2026) -->
-            <a href="blog-ammonia-volatilisation-paddy-urea.html" class="post-card featured">
+            <a data-topic="soil" data-sub="nitrogen" href="blog-ammonia-volatilisation-paddy-urea.html" class="post-card featured">
               <div class="post-card-inner">
                 <div class="post-date-col">
                   <span class="post-day">18</span>
@@ -910,7 +1040,7 @@
                   <span class="post-year">2026</span>
                 </div>
                 <div class="post-content">
-                  <span class="post-cat">Soil &amp; Environment · On This Site</span>
+                  <span class="post-cat">Soil &amp; Environment · Nitrogen &amp; fertilizer</span>
                   <div class="post-title" style="font-family:var(--font-head);">Ammonia Volatilisation from Urea in Paddy Soils — How Nitrogen Escapes Before Crops Can Use It</div>
                   <p class="post-excerpt">The chemistry of urea hydrolysis in flooded soils, why flooding accelerates ammonia loss, Bangladesh-specific loss rates from the literature, and three approaches to measuring it in the field.</p>
                   <span class="post-read">Read Post</span>
@@ -919,7 +1049,7 @@
             </a>
 
             <!-- Post — Featured (newest, 18 Jun 2026) -->
-            <a href="blog-heavy-metals-dhaka.html" class="post-card featured">
+            <a data-topic="soil" data-sub="pollution" href="blog-heavy-metals-dhaka.html" class="post-card featured">
               <div class="post-card-inner">
                 <div class="post-date-col">
                   <span class="post-day">18</span>
@@ -927,7 +1057,7 @@
                   <span class="post-year">2026</span>
                 </div>
                 <div class="post-content">
-                  <span class="post-cat">Soil &amp; Environment · On This Site</span>
+                  <span class="post-cat">Soil &amp; Environment · Pollution &amp; climate</span>
                   <div class="post-title" style="font-family:var(--font-head);">Heavy Metals in Dhaka's Urban Environment — What Active Research Shows</div>
                   <p class="post-excerpt">A researcher's account of heavy metal contamination in Dhaka — sources, key metals, what existing studies document about the Buriganga and urban soils, measurement methods, and public health implications.</p>
                   <span class="post-read">Read Post</span>
@@ -936,7 +1066,7 @@
             </a>
 
             <!-- Post — Featured (newest, 18 Jun 2026) -->
-            <a href="blog-erasmus-mundus-bangladeshi-guide.html" class="post-card featured">
+            <a data-topic="career" data-sub="scholarships" href="blog-erasmus-mundus-bangladeshi-guide.html" class="post-card featured">
               <div class="post-card-inner">
                 <div class="post-date-col">
                   <span class="post-day">18</span>
@@ -944,7 +1074,7 @@
                   <span class="post-year">2026</span>
                 </div>
                 <div class="post-content">
-                  <span class="post-cat">Scholarships &amp; Career · On This Site</span>
+                  <span class="post-cat">Scholarships &amp; Career · Scholarships</span>
                   <div class="post-title" style="font-family:var(--font-head);">Erasmus Mundus Scholarships for Bangladeshi Students — How to Find the Right Programme and Apply</div>
                   <p class="post-excerpt">A practical guide covering programme search via the EACEA catalogue, eligibility, SOP differences from DAAD, the application calendar, and what makes a Category A application competitive.</p>
                   <span class="post-read">Read Post</span>
@@ -952,7 +1082,7 @@
               </div>
             </a>
 
-            <a href="blog-correlation-vs-causation.html" class="post-card">
+            <a data-topic="data" data-sub="results" href="blog-correlation-vs-causation.html" class="post-card">
   <div class="post-card-inner">
     <div class="post-date-col">
       <span class="post-day">16</span>
@@ -960,7 +1090,7 @@
       <span class="post-year">2026</span>
     </div>
     <div class="post-content">
-      <span class="post-cat">Data Analysis · On This Site</span>
+      <span class="post-cat">Data Analysis · Understanding results</span>
       <div class="post-title" style="font-family:var(--font-head);">
         Correlation vs Causation in Environmental Research:
         A Practical Guide
@@ -975,7 +1105,7 @@
     </div>
   </div>
 </a>
-            <a href="blog-erasmus-mundus-environment-overview.html" class="post-card">
+            <a data-topic="career" data-sub="scholarships" href="blog-erasmus-mundus-environment-overview.html" class="post-card">
   <div class="post-card-inner">
     <div class="post-date-col">
       <span class="post-day">15</span>
@@ -983,7 +1113,7 @@
       <span class="post-year">2026</span>
     </div>
     <div class="post-content">
-      <span class="post-cat">Scholarships &amp; Career · On This Site</span>
+      <span class="post-cat">Scholarships &amp; Career · Scholarships</span>
       <div class="post-title" style="font-family:var(--font-head);">
         Erasmus Mundus for Environmental Researchers:
         8 Programmes Worth Knowing
@@ -998,7 +1128,7 @@
     </div>
   </div>
 </a>
-            <a class="post-card" href="blog-aq-khan.html">
+            <a data-topic="people" data-sub="scientists" class="post-card" href="blog-aq-khan.html">
   <div class="post-card-inner">
     <div class="post-date-col">
       <span class="post-day">14</span>
@@ -1006,14 +1136,14 @@
       <span class="post-year">2026</span>
     </div>
     <div class="post-content">
-      <span class="post-cat">Science Biography · On This Site</span>
+      <span class="post-cat">People, Film &amp; Opinion · Scientists</span>
       <div class="post-title">Abdul Qadir Khan: A Scientist, a Nation, and the Atom</div>
       <div class="post-excerpt">He built Pakistan's nuclear deterrent from stolen blueprints in under a decade. Then he sold the same knowledge to Iran, North Korea, and Libya. The life of A.Q. Khan — metallurgist, national hero, and the most consequential proliferator of the nuclear age.</div>
       <span class="post-read">Read essay</span>
     </div>
   </div>
 </a>
-            <a class="post-card" href="blog-jamal-nazrul-islam.html">
+            <a data-topic="people" data-sub="scientists" class="post-card" href="blog-jamal-nazrul-islam.html">
   <div class="post-card-inner">
     <div class="post-date-col">
       <span class="post-day">14</span>
@@ -1021,14 +1151,14 @@
       <span class="post-year">2026</span>
     </div>
     <div class="post-content">
-      <span class="post-cat">Science Biography · On This Site</span>
+      <span class="post-cat">People, Film &amp; Opinion · Scientists</span>
       <div class="post-title">Jamal Nazrul Islam: The Physicist Who Came Home</div>
       <div class="post-excerpt">He published about the fate of the universe before Hawking did. His research went through the Royal Society on Hawking's recommendation. Then he came home to Chittagong for 2,800 taka a month. The university refused him 3,000.</div>
       <span class="post-read">Read essay</span>
     </div>
   </div>
 </a>
-            <a class="post-card" href="blog-ahmed-zewail-femtochemistry.html">
+            <a data-topic="people" data-sub="scientists" class="post-card" href="blog-ahmed-zewail-femtochemistry.html">
   <div class="post-card-inner">
     <div class="post-date-col">
       <span class="post-day">14</span>
@@ -1036,14 +1166,14 @@
       <span class="post-year">2026</span>
     </div>
     <div class="post-content">
-      <span class="post-cat">Science Biography · On This Site</span>
+      <span class="post-cat">People, Film &amp; Opinion · Scientists</span>
       <div class="post-title">Ahmed Zewail: The Man Who Filmed a Chemical Reaction</div>
       <div class="post-excerpt">A boy dropped a cat off a roof trying to photograph the fall. Zewail solved the same problem for chemistry — at one quadrillionth of a second. The life and science of the Egyptian Nobel laureate who invented femtochemistry.</div>
       <span class="post-read">Read essay</span>
     </div>
   </div>
 </a>
-            <a class="post-card" href="blog-majidi-man.html">
+            <a data-topic="people" data-sub="film" class="post-card" href="blog-majidi-man.html">
   <div class="post-card-inner">
     <div class="post-date-col">
       <span class="post-day">13</span>
@@ -1051,14 +1181,14 @@
       <span class="post-year">2026</span>
     </div>
     <div class="post-content">
-      <span class="post-cat">Film &amp; Opinion · On This Site</span>
+      <span class="post-cat">People, Film &amp; Opinion · Film</span>
       <div class="post-title">Majid Majidi: The Man Behind the Camera</div>
       <div class="post-excerpt">Theatre at 14, a debut under Makhmalbaf, thirty viewings of Pather Panchali, a Denmark festival withdrawal, and a filmography built entirely on people other directors walk past.</div>
       <span class="post-read">Read essay</span>
     </div>
   </div>
 </a>
-            <a class="post-card" href="blog-majidi-films.html">
+            <a data-topic="people" data-sub="film" class="post-card" href="blog-majidi-films.html">
   <div class="post-card-inner">
     <div class="post-date-col">
       <span class="post-day">13</span>
@@ -1066,14 +1196,14 @@
       <span class="post-year">2026</span>
     </div>
     <div class="post-content">
-      <span class="post-cat">Film &amp; Opinion · On This Site</span>
+      <span class="post-cat">People, Film &amp; Opinion · Film</span>
       <div class="post-title">Majid Majidi's Cinema: Where Ordinary Life Is the Story</div>
       <div class="post-excerpt">Children of Heaven lost an Oscar by a whisker. Baran is a love story with no dialogue. Three consecutive films, three festival prizes — all built on people commercial cinema treats as background.</div>
       <span class="post-read">Read essay</span>
     </div>
   </div>
 </a>
-            <a href="blog-how-to-read-scientific-paper.html" class="post-card">
+            <a data-topic="writing" data-sub="publishing" href="blog-how-to-read-scientific-paper.html" class="post-card">
   <div class="post-card-inner">
     <div class="post-date-col">
       <span class="post-day">12</span>
@@ -1081,7 +1211,7 @@
       <span class="post-year">2026</span>
     </div>
     <div class="post-content">
-      <span class="post-cat">Scientific Writing · On This Site</span>
+      <span class="post-cat">Scientific Writing · Reading &amp; publishing</span>
       <div class="post-title" style="font-family:var(--font-head);">
         How to Read a Scientific Paper When You Have 20 Minutes
       </div>
@@ -1094,7 +1224,7 @@
     </div>
   </div>
 </a>
-            <a href="blog-spade-open-source.html" class="post-card">
+            <a data-topic="soil" data-sub="nitrogen" href="blog-spade-open-source.html" class="post-card">
   <div class="post-card-inner">
     <div class="post-date-col">
       <span class="post-day">10</span>
@@ -1102,7 +1232,7 @@
       <span class="post-year">2026</span>
     </div>
     <div class="post-content">
-      <span class="post-cat">Soil &amp; Environment · On This Site</span>
+      <span class="post-cat">Soil &amp; Environment · Nitrogen &amp; fertilizer</span>
       <div class="post-title" style="font-family:var(--font-head);">
         SPADE: Why I Built an Analytics Dashboard for My Wheat Experiment,
         and What It Does Differently
@@ -1116,7 +1246,7 @@
     </div>
   </div>
 </a>
-            <a href="blog-biochar-rice-husk-soil-chemistry.html" class="post-card">
+            <a data-topic="soil" data-sub="health" href="blog-biochar-rice-husk-soil-chemistry.html" class="post-card">
   <div class="post-card-inner">
     <div class="post-date-col">
       <span class="post-day">10</span>
@@ -1124,7 +1254,7 @@
       <span class="post-year">2026</span>
     </div>
     <div class="post-content">
-      <span class="post-cat">Soil &amp; Environment · On This Site</span>
+      <span class="post-cat">Soil &amp; Environment · Soil health</span>
       <div class="post-title" style="font-family:var(--font-head);">
         Biochar from Rice Husk: What It Does to Soil Chemistry
       </div>
@@ -1138,7 +1268,7 @@
     </div>
   </div>
 </a>
-            <a href="blog-linear-regression-r-tutorial.html" class="post-card">
+            <a data-topic="data" data-sub="r" href="blog-linear-regression-r-tutorial.html" class="post-card">
   <div class="post-card-inner">
     <div class="post-date-col">
       <span class="post-day">09</span>
@@ -1146,7 +1276,7 @@
       <span class="post-year">2026</span>
     </div>
     <div class="post-content">
-      <span class="post-cat">Data Analysis · On This Site</span>
+      <span class="post-cat">Data Analysis · R tutorials</span>
       <div class="post-title" style="font-family:var(--font-head);">
         Linear Regression in R for Environmental Data: A Step-by-Step Tutorial
       </div>
@@ -1159,7 +1289,7 @@
     </div>
   </div>
 </a>
-            <a href="blog-daad-epos-guide.html" class="post-card">
+            <a data-topic="career" data-sub="scholarships" href="blog-daad-epos-guide.html" class="post-card">
   <div class="post-card-inner">
     <div class="post-date-col">
       <span class="post-day">08</span>
@@ -1167,7 +1297,7 @@
       <span class="post-year">2026</span>
     </div>
     <div class="post-content">
-      <span class="post-cat">Scholarships &amp; Career · On This Site</span>
+      <span class="post-cat">Scholarships &amp; Career · Scholarships</span>
       <div class="post-title" style="font-family:var(--font-head);">
         DAAD EPOS Scholarship: A Complete Guide for Bangladeshi Applicants
       </div>
@@ -1182,7 +1312,7 @@
   </div>
 </a>
             <!-- Discussion section guide — on-site English post -->
-<a href="blog-discussion-section-guide.html" class="post-card featured">
+<a data-topic="writing" data-sub="paper" href="blog-discussion-section-guide.html" class="post-card featured">
   <div class="post-card-inner">
     <div class="post-date-col">
       <span class="post-day">01</span>
@@ -1190,7 +1320,7 @@
       <span class="post-year">2026</span>
     </div>
     <div class="post-content">
-      <span class="post-cat">Scientific Writing · On This Site</span>
+      <span class="post-cat">Scientific Writing · Writing a paper</span>
       <div class="post-title" style="font-family:var(--font-head);">
         How to Write the Discussion Section — The Hardest Part of Any Research Paper
       </div>
@@ -1203,7 +1333,7 @@
     </div>
   </div>
 </a>
-            <a href="blog-literature-review-guide.html" class="post-card">
+            <a data-topic="writing" data-sub="paper" href="blog-literature-review-guide.html" class="post-card">
   <div class="post-card-inner">
     <div class="post-date-col">
       <span class="post-day">08</span>
@@ -1211,7 +1341,7 @@
       <span class="post-year">2026</span>
     </div>
     <div class="post-content">
-      <span class="post-cat">Scientific Writing · On This Site</span>
+      <span class="post-cat">Scientific Writing · Writing a paper</span>
       <div class="post-title" style="font-family:var(--font-head);">
         How to Write a Literature Review That Reviewers Won't Skip
       </div>
@@ -1224,7 +1354,7 @@
     </div>
   </div>
 </a>
-            <a href="blog-statement-of-purpose-guide.html" class="post-card">
+            <a data-topic="career" data-sub="applications" href="blog-statement-of-purpose-guide.html" class="post-card">
   <div class="post-card-inner">
     <div class="post-date-col">
       <span class="post-day">06</span>
@@ -1232,7 +1362,7 @@
       <span class="post-year">2026</span>
     </div>
     <div class="post-content">
-      <span class="post-cat">Scholarships &amp; Career · On This Site</span>
+      <span class="post-cat">Scholarships &amp; Career · CV &amp; statement</span>
       <div class="post-title" style="font-family:var(--font-head);">
         How to Write a Statement of Purpose for an Environmental Science MSc
       </div>
@@ -1246,7 +1376,7 @@
   </div>
 </a>
             <!-- WED 2026 — Research post -->
-<a href="blog-nitrogen-n2o-climate.html" class="post-card">
+<a data-topic="soil" data-sub="pollution" href="blog-nitrogen-n2o-climate.html" class="post-card">
   <div class="post-card-inner">
     <div class="post-date-col">
       <span class="post-day">05</span>
@@ -1254,7 +1384,7 @@
       <span class="post-year">2026</span>
     </div>
     <div class="post-content">
-      <span class="post-cat">Soil &amp; Environment · On This Site</span>
+      <span class="post-cat">Soil &amp; Environment · Pollution &amp; climate</span>
       <div class="post-title" style="font-family:var(--font-head);">
         Nitrogen Pollution is Bangladesh's Hidden Climate Problem
       </div>
@@ -1269,7 +1399,7 @@
 </a>
 
 <!-- WED 2026 — Opinion -->
-<a href="blog-bangladesh-climate-crisis.html" class="post-card">
+<a data-topic="people" data-sub="opinion" href="blog-bangladesh-climate-crisis.html" class="post-card">
   <div class="post-card-inner">
     <div class="post-date-col">
       <span class="post-day">05</span>
@@ -1277,7 +1407,7 @@
       <span class="post-year">2026</span>
     </div>
     <div class="post-content">
-      <span class="post-cat">Film &amp; Opinion · On This Site</span>
+      <span class="post-cat">People, Film &amp; Opinion · Opinion</span>
       <div class="post-title" style="font-family:var(--font-head);">
         Bangladesh Didn't Cause the Climate Crisis. It's Paying for It Anyway.
       </div>
@@ -1290,7 +1420,7 @@
     </div>
   </div>
 </a>
-            <a href="blog-soil-ph-bangladesh.html" class="post-card">
+            <a data-topic="soil" data-sub="health" href="blog-soil-ph-bangladesh.html" class="post-card">
   <div class="post-card-inner">
     <div class="post-date-col">
       <span class="post-day">04</span>
@@ -1298,7 +1428,7 @@
       <span class="post-year">2026</span>
     </div>
     <div class="post-content">
-      <span class="post-cat">Soil &amp; Environment · On This Site</span>
+      <span class="post-cat">Soil &amp; Environment · Soil health</span>
       <div class="post-title" style="font-family:var(--font-head);">
         Soil pH in Bangladesh: Why It Matters More Than Most Farmers Realize
       </div>
@@ -1311,7 +1441,7 @@
   </div>
 </a>
             <!-- Nitrogen cycling — on-site English post -->
-<a href="blog-nitrogen-cycling-urea.html" class="post-card featured">
+<a data-topic="soil" data-sub="nitrogen" href="blog-nitrogen-cycling-urea.html" class="post-card featured">
   <div class="post-card-inner">
     <div class="post-date-col">
       <span class="post-day">03</span>
@@ -1319,7 +1449,7 @@
       <span class="post-year">2026</span>
     </div>
     <div class="post-content">
-      <span class="post-cat">Soil &amp; Environment · On This Site</span>
+      <span class="post-cat">Soil &amp; Environment · Nitrogen &amp; fertilizer</span>
       <div class="post-title" style="font-family:var(--font-head);">
         What Happens to Urea After It's Applied: A Visual Explainer of Nitrogen Cycling
       </div>
@@ -1333,7 +1463,7 @@
   </div>
 </a>
             <!-- Air quality Bangladesh — on-site English post -->
-<a href="blog-air-quality-bangladesh-pm25.html" class="post-card featured">
+<a data-topic="soil" data-sub="pollution" href="blog-air-quality-bangladesh-pm25.html" class="post-card featured">
   <div class="post-card-inner">
     <div class="post-date-col">
       <span class="post-day">04</span>
@@ -1341,7 +1471,7 @@
       <span class="post-year">2026</span>
     </div>
     <div class="post-content">
-      <span class="post-cat">Soil &amp; Environment · On This Site</span>
+      <span class="post-cat">Soil &amp; Environment · Pollution &amp; climate</span>
       <div class="post-title" style="font-family:var(--font-head);">
         Air Quality in Bangladesh — PM2.5, Brick Kilns, and a Pollution That Crosses Borders
       </div>
@@ -1355,7 +1485,7 @@
   </div>
 </a>
             <!-- Research proposal guide — on-site English post -->
-<a href="blog-how-to-write-research-proposal.html" class="post-card featured">
+<a data-topic="writing" data-sub="thesis" href="blog-how-to-write-research-proposal.html" class="post-card featured">
   <div class="post-card-inner">
     <div class="post-date-col">
       <span class="post-day">01</span>
@@ -1363,7 +1493,7 @@
       <span class="post-year">2026</span>
     </div>
     <div class="post-content">
-      <span class="post-cat">Scientific Writing · On This Site</span>
+      <span class="post-cat">Scientific Writing · Thesis &amp; proposals</span>
       <div class="post-title" style="font-family:var(--font-head);">
         How to Write a Research Proposal That Actually Gets Funded
       </div>
@@ -1377,7 +1507,7 @@
   </div>
 </a>
             <!-- Grammar mistakes post — on-site English post -->
-<a href="blog-grammar-mistakes-south-asian.html" class="post-card featured">
+<a data-topic="writing" data-sub="paper" href="blog-grammar-mistakes-south-asian.html" class="post-card featured">
   <div class="post-card-inner">
     <div class="post-date-col">
       <span class="post-day">02</span>
@@ -1385,7 +1515,7 @@
       <span class="post-year">2026</span>
     </div>
     <div class="post-content">
-      <span class="post-cat">Scientific Writing · On This Site</span>
+      <span class="post-cat">Scientific Writing · Writing a paper</span>
       <div class="post-title" style="font-family:var(--font-head);">
         Common Grammar Mistakes in South Asian Academic Manuscripts — and How to Fix Them
       </div>
@@ -1399,7 +1529,7 @@
   </div>
 </a>
             <!-- ANOVA R tutorial — on-site English post -->
-<a href="blog-anova-r-tutorial.html" class="post-card featured">
+<a data-topic="data" data-sub="r" href="blog-anova-r-tutorial.html" class="post-card featured">
   <div class="post-card-inner">
     <div class="post-date-col">
       <span class="post-day">02</span>
@@ -1407,7 +1537,7 @@
       <span class="post-year">2026</span>
     </div>
     <div class="post-content">
-      <span class="post-cat">Data Analysis · On This Site</span>
+      <span class="post-cat">Data Analysis · R tutorials</span>
       <div class="post-title" style="font-family:var(--font-head);">
         One-Way ANOVA in R for Agricultural Research — A Practical Tutorial
       </div>
@@ -1421,7 +1551,7 @@
   </div>
 </a>
 <!-- Academic CV guide — on-site English post -->
-<a href="blog-academic-cv-guide.html" class="post-card featured">
+<a data-topic="career" data-sub="applications" href="blog-academic-cv-guide.html" class="post-card featured">
   <div class="post-card-inner">
     <div class="post-date-col">
       <span class="post-day">02</span>
@@ -1429,7 +1559,7 @@
       <span class="post-year">2026</span>
     </div>
     <div class="post-content">
-      <span class="post-cat">Scholarships &amp; Career · On This Site</span>
+      <span class="post-cat">Scholarships &amp; Career · CV &amp; statement</span>
       <div class="post-title" style="font-family:var(--font-head);">
         How to Write an Academic CV for Graduate School Applications — with a Template
       </div>
@@ -1443,7 +1573,7 @@
   </div>
 </a>
             <!-- Post — Featured (on this site) -->
-            <a href="blog-imrad-explained.html" class="post-card featured">
+            <a data-topic="writing" data-sub="paper" href="blog-imrad-explained.html" class="post-card featured">
               <div class="post-card-inner">
                 <div class="post-date-col">
                   <span class="post-day">01</span>
@@ -1451,7 +1581,7 @@
                   <span class="post-year">2026</span>
                 </div>
                 <div class="post-content">
-                  <span class="post-cat">Scientific Writing · On This Site</span>
+                  <span class="post-cat">Scientific Writing · Writing a paper</span>
                   <div class="post-title" style="font-family:var(--font-head);">IMRaD Explained: How to Structure a Scientific Research Paper</div>
                   <p class="post-excerpt">What each section of a scientific paper is actually doing, where most first papers go wrong, and how to fix the most common structural mistakes.</p>
                   <span class="post-read">Read Post</span>
@@ -1460,7 +1590,7 @@
             </a>
 
             <!-- Post — On this site -->
-            <a href="blog-nue-indices-explained.html" class="post-card">
+            <a data-topic="soil" data-sub="nitrogen" href="blog-nue-indices-explained.html" class="post-card">
               <div class="post-card-inner">
                 <div class="post-date-col">
                   <span class="post-day">01</span>
@@ -1468,7 +1598,7 @@
                   <span class="post-year">2026</span>
                 </div>
                 <div class="post-content">
-                  <span class="post-cat">Soil &amp; Environment · On This Site</span>
+                  <span class="post-cat">Soil &amp; Environment · Nitrogen &amp; fertilizer</span>
                   <div class="post-title" style="font-family:var(--font-head);">Understanding NUE Indices — AE, RE, PE, and NHI Explained</div>
                   <p class="post-excerpt">AE, RE, PE, NHI — the four nitrogen use efficiency indices every agricultural researcher needs to know. Formulas, a worked example, and the relationship between them.</p>
                   <span class="post-read">Read Post</span>
@@ -1477,7 +1607,7 @@
             </a>
 
             <!-- Post — On this site -->
-            <a href="blog-slow-release-fertilizer.html" class="post-card">
+            <a data-topic="soil" data-sub="nitrogen" href="blog-slow-release-fertilizer.html" class="post-card">
               <div class="post-card-inner">
                 <div class="post-date-col">
                   <span class="post-day">01</span>
@@ -1485,7 +1615,7 @@
                   <span class="post-year">2026</span>
                 </div>
                 <div class="post-content">
-                  <span class="post-cat">Soil &amp; Environment · On This Site</span>
+                  <span class="post-cat">Soil &amp; Environment · Nitrogen &amp; fertilizer</span>
                   <div class="post-title" style="font-family:var(--font-head);">What is Slow-Release Fertilizer and Why Does Bangladesh Need It?</div>
                   <p class="post-excerpt">Bangladesh loses up to 60% of applied urea nitrogen before crops can use it. Slow-release fertilizers change that equation — and local materials may hold the answer.</p>
                   <span class="post-read">Read Post</span>
@@ -1494,7 +1624,7 @@
             </a>
 
             <!-- Tukey HSD — on-site English post -->
-            <a href="blog-tukey-hsd-explained.html" class="post-card">
+            <a data-topic="data" data-sub="results" href="blog-tukey-hsd-explained.html" class="post-card">
               <div class="post-card-inner">
                 <div class="post-date-col">
                   <span class="post-day">01</span>
@@ -1502,7 +1632,7 @@
                   <span class="post-year">2026</span>
                 </div>
                 <div class="post-content">
-                  <span class="post-cat">Data Analysis · On This Site</span>
+                  <span class="post-cat">Data Analysis · Understanding results</span>
                   <div class="post-title" style="font-family:var(--font-head);">Tukey HSD Test Explained — When to Use It and How to Interpret the Results</div>
                   <p class="post-excerpt">The multiple comparisons problem it solves, when to use it vs Bonferroni/LSD/Duncan, a fully worked example, and how to read the compact letter display.</p>
                   <span class="post-read">Read Post</span>
@@ -1511,7 +1641,7 @@
             </a>
 
             <!-- Post — Blogger -->
-            <a href="https://sajjadur-rahman.blogspot.com/2026/04/--.html"
+            <a data-topic="bangla" href="https://sajjadur-rahman.blogspot.com/2026/04/--.html"
                target="_blank" rel="noopener" class="post-card">
               <div class="post-card-inner">
                 <div class="post-date-col">
@@ -1529,7 +1659,7 @@
             </a>
 
             <!-- Post 2 -->
-            <a href="https://sajjadur-rahman.blogspot.com/2025/08/36july.html"
+            <a data-topic="bangla" href="https://sajjadur-rahman.blogspot.com/2025/08/36july.html"
                target="_blank" rel="noopener" class="post-card">
               <div class="post-card-inner">
                 <div class="post-date-col">
@@ -1547,7 +1677,7 @@
             </a>
 
             <!-- Post 3 -->
-            <a href="https://sajjadur-rahman.blogspot.com/2025/07/Dr%20A%20Q%20Khan.html"
+            <a data-topic="bangla" href="https://sajjadur-rahman.blogspot.com/2025/07/Dr%20A%20Q%20Khan.html"
                target="_blank" rel="noopener" class="post-card">
               <div class="post-card-inner">
                 <div class="post-date-col">
@@ -1565,7 +1695,7 @@
             </a>
 
             <!-- Post 4 -->
-            <a href="https://sajjadur-rahman.blogspot.com/2025/04/blog-post_19.html"
+            <a data-topic="bangla" href="https://sajjadur-rahman.blogspot.com/2025/04/blog-post_19.html"
                target="_blank" rel="noopener" class="post-card">
               <div class="post-card-inner">
                 <div class="post-date-col">
@@ -1583,7 +1713,7 @@
             </a>
 
             <!-- Post 5 -->
-            <a href="https://sajjadur-rahman.blogspot.com/2025/04/the-palestine-question.html"
+            <a data-topic="bangla" href="https://sajjadur-rahman.blogspot.com/2025/04/the-palestine-question.html"
                target="_blank" rel="noopener" class="post-card">
               <div class="post-card-inner">
                 <div class="post-date-col">
@@ -1601,7 +1731,7 @@
             </a>
 
             <!-- Post 6 -->
-            <a href="https://sajjadur-rahman.blogspot.com/2025/03/blog-post.html"
+            <a data-topic="bangla" href="https://sajjadur-rahman.blogspot.com/2025/03/blog-post.html"
                target="_blank" rel="noopener" class="post-card">
               <div class="post-card-inner">
                 <div class="post-date-col">
@@ -1619,7 +1749,7 @@
             </a>
 
             <!-- Post 7 -->
-            <a href="https://sajjadur-rahman.blogspot.com/2025/01/blog-post_67.html"
+            <a data-topic="bangla" href="https://sajjadur-rahman.blogspot.com/2025/01/blog-post_67.html"
                target="_blank" rel="noopener" class="post-card">
               <div class="post-card-inner">
                 <div class="post-date-col">
@@ -1653,7 +1783,7 @@
 
             <!-- Categories -->
             <div class="sidebar-block">
-              <div class="sb-head">Categories</div>
+              <div class="sb-head"><span data-en>Bengali Blog Topics ↗</span><span data-bn>বাংলা ব্লগের বিষয় ↗</span></div>
               <div class="cat-list">
                 <a href="https://sajjadur-rahman.blogspot.com/search/label/%E0%A6%9A%E0%A6%BF%E0%A6%A8%E0%A7%8D%E0%A6%A4%E0%A6%BE-%E0%A6%96%E0%A7%8B%E0%A6%B0%E0%A6%BE%E0%A6%95" class="cat-row" target="_blank" rel="noopener">
                   <span class="cat-name">চিন্তা-খোরাক</span>
@@ -1871,5 +2001,47 @@
   <a href="https://wa.me/8801941582285" class="wa-float" title="Chat on WhatsApp" target="_blank" rel="noopener">💬</a>
   <script src="assets/js/main.js?v=20261220"></script>
 
+  <script>
+  /* Topic chooser: filters the post cards. The choice lives in the address (blog.html#ielts), so it can be linked and the Back button works. */
+  (function () {
+    const cards = [...document.querySelectorAll('.posts-col .post-card')];
+    const picks = [...document.querySelectorAll('[data-pick]')];
+    const rows  = [...document.querySelectorAll('.sub-row')];
+    const label = document.getElementById('postsLabel');
+    const head  = document.getElementById('postsTop');
+    const nameOf = el => el.querySelector('.tt-name') || el;
+
+    function show(scroll) {
+      const key = location.hash.slice(1);
+      const hit = picks.find(p => p.dataset.pick === key);
+      if (key && !hit) return;                       // some other anchor, e.g. skip link
+      const pick = hit ? key : 'all';
+      const cut = pick.indexOf('-');
+      const topic = cut < 0 ? pick : pick.slice(0, cut);
+      const sub = cut < 0 ? '' : pick.slice(cut + 1);
+      let n = 0;
+      cards.forEach(c => {
+        const on = topic === 'all' || (c.dataset.topic === topic && (!sub || c.dataset.sub === sub));
+        c.hidden = !on;
+        if (on) n++;
+      });
+      rows.forEach(r => { r.hidden = r.dataset.for !== topic; });
+      picks.forEach(p => {
+        const on = p.dataset.pick === pick || (p.classList.contains('topic-tile') && p.dataset.pick === topic);
+        on ? p.setAttribute('aria-current', 'true') : p.removeAttribute('aria-current');
+      });
+      if (topic === 'all') label.textContent = 'Recent Posts';
+      else {
+        const main = picks.find(p => p.dataset.pick === topic);
+        label.innerHTML = nameOf(main).innerHTML + ' · ' + n;
+      }
+      if (scroll) head.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
+    window.addEventListener('hashchange', () => show(true));
+    picks.forEach(p => p.addEventListener('click', () => { if (p.hash === location.hash) show(true); }));
+    show(false);
+    if (location.hash && picks.some(p => p.dataset.pick === location.hash.slice(1))) window.addEventListener('load', () => head.scrollIntoView());
+  })();
+  </script>
 </body>
 </html>

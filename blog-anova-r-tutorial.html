@@ -69,7 +69,7 @@
       text-transform: uppercase; color: var(--gold);
       margin-bottom: 22px;
     }
-    .article-breadcrumb a { color: var(--gold); text-decoration: none; opacity: 0.7; }
+    .article-breadcrumb a { color: var(--gold); text-decoration: none; opacity: 1; }
     .article-breadcrumb a:hover { opacity: 1; }
     .article-breadcrumb .sep { opacity: 0.35; font-size: 11px; }
 
@@ -560,7 +560,7 @@
         <div class="article-breadcrumb">
           <a href="blog.html">Blog</a>
           <span class="sep">›</span>
-          <span>Data Analysis</span>
+          <a href="blog.html#data">Data Analysis</a>
         </div>
         <h1 class="article-h1">
           One-Way ANOVA in R<br/>for <em>Agricultural Research</em>
@@ -592,7 +592,7 @@
 
           <p>I run ANOVA on every fertilizer experiment I do. The BBCU thesis data, the nano-urea pot experiment at DUNTC, the yield prediction work from 2023: all of it goes through ANOVA before anything gets reported. SPSS handles it fine, but R gives you more control, the output is reproducible from a script anyone can rerun, and the figures go straight into manuscripts without reformatting.</p>
 
-          <p>This tutorial walks through a complete one-way ANOVA in R using a realistic agricultural dataset: four fertilizer treatments, three replications each, grain yield as the outcome. By the end you will have run the test, verified the assumptions, done Tukey HSD with a compact letter display, and produced a bar chart with error bars ready for a journal submission.</p>
+          <p>This tutorial walks through a complete one-way ANOVA in R using a realistic agricultural dataset: four fertilizer treatments, three replications each, grain yield as the outcome. By the end you will have run the test, verified the assumptions, done <a href="blog-tukey-hsd-explained.html">Tukey HSD</a> with a compact letter display, and produced a bar chart with error bars ready for a journal submission.</p>
 
           <p>If you have never used R, install R from r-project.org and RStudio from posit.co. Both are free. Everything below runs in RStudio.</p>
 
@@ -739,7 +739,7 @@ T1_Control  T2_Urea120  T3_BBCU80  T4_BBCU120
 
           <h3>Normality</h3>
 
-          <p>With only three observations per group, running Shapiro-Wilk on each group separately has low power. The standard approach for small agricultural datasets is to fit the model first, then test normality on the residuals.</p>
+          <p>With only three observations per group, running Shapiro-Wilk on each group separately has low power. The standard approach for small agricultural datasets is to fit the model first, then test normality on the residuals. If you are still planning, see <a href="blog-pot-experiment-replicates.html">how many replicates a pot experiment needs</a>.</p>
 
           <div class="code-wrap" id="code5">
             <div class="code-header">
@@ -750,7 +750,7 @@ T1_Control  T2_Urea120  T3_BBCU80  T4_BBCU120
 <span class="kw">shapiro.test</span>(<span class="kw">residuals</span>(model))</pre>
           </div>
 
-          <p>You want p &gt; 0.05. A non-significant result means no evidence against normality. If p &lt; 0.05, switch to the non-parametric Kruskal-Wallis test: <code style="font-family:'Courier New',monospace;background:var(--parchment2);padding:1px 5px;border-radius:3px;font-size:13px;">kruskal.test(yield ~ treatment, data = df)</code>.</p>
+          <p>You want p &gt; 0.05. A non-significant result means no evidence against normality. If p &lt; 0.05, switch to the non-parametric Kruskal-Wallis test: <code style="font-family:'Courier New',monospace;background:var(--parchment2);padding:1px 5px;border-radius:3px;font-size:13px;">kruskal.test(yield ~ treatment, data = df)</code>. The guide to <a href="blog-statistical-test-decision-guide.html">choosing a statistical test</a> shows where each one fits.</p>
 
           <h3>Homogeneity of variance</h3>
 
@@ -1093,9 +1093,9 @@ sum_df$cld &lt;- <span class="kw">c</span>(<span class="st">"c"</span>, <span cl
                 <span class="rel-icon">📊</span>
                 <span class="rel-title">Understanding NUE indices: AE, RE, PE, and NHI explained</span>
               </a>
-              <a href="blog.html" class="related-link">
+              <a href="blog-linear-regression-r-tutorial.html" class="related-link">
                 <span class="rel-icon">🐍</span>
-                <span class="rel-title">SPSS vs R vs Python for agricultural data, which to use?</span>
+                <span class="rel-title">Linear regression in R for environmental data</span>
               </a>
               <a href="blog-imrad-explained.html" class="related-link">
                 <span class="rel-icon">📝</span>
