@@ -68,7 +68,7 @@
       font-weight: 700; letter-spacing: 2.5px;
       text-transform: uppercase; color: var(--gold); margin-bottom: 22px;
     }
-    .article-breadcrumb a { color: var(--gold); text-decoration: none; opacity: 0.7; }
+    .article-breadcrumb a { color: var(--gold); text-decoration: none; opacity: 1; }
     .article-breadcrumb a:hover { opacity: 1; }
     .article-breadcrumb .sep { opacity: 0.35; font-size: 11px; }
 
@@ -556,7 +556,7 @@
         <div class="article-breadcrumb">
           <a href="blog.html">Blog</a>
           <span class="sep">›</span>
-          <span>Scientific Writing</span>
+          <a href="blog.html#writing">Scientific Writing</a>
         </div>
         <h1 class="article-h1">
           How to Write a Research Proposal<br/><em>That Actually Gets Funded</em>
@@ -650,7 +650,7 @@
 
           <p>Start with the broad problem and make it concrete quickly. For a water quality study, this means moving from "water contamination is a global issue" to "the Buriganga receives over 1.5 million cubic metres of industrial effluent daily" within the first paragraph. Use numbers. Cite them.</p>
 
-          <p>Narrow to what is already known about your specific area or topic, and then to what is not known. This is the gap paragraph, and it requires you to have actually read the literature, not skimmed abstracts. A gap that says "despite extensive research, this topic requires further study" is not a gap. It is a placeholder. A gap that says "existing studies in this river system have characterised total dissolved solids and faecal coliforms; heavy metal speciation and source contribution at the spatial scale of individual industrial discharge points has not been done" is a gap.</p>
+          <p>Narrow to what is already known about your specific area or topic, and then to what is not known. This is the gap paragraph, and it requires you to have actually read the literature, not skimmed abstracts. A gap that says "despite extensive research, this topic requires further study" is not a gap. It is a placeholder. A gap that says "existing studies in this river system have characterised total dissolved solids and faecal coliforms; heavy metal speciation and source contribution at the spatial scale of individual industrial discharge points has not been done" is a gap. The <a href="blog-literature-review-guide.html">literature review guide</a> shows how to find one.</p>
 
           <p>End the section with a clear objective statement, not a continuation of the literature review.</p>
 
@@ -700,9 +700,9 @@
 
           <p>The specific version names the equipment, volume, preservation method, storage conditions, measurement instrument, and laboratory. A reviewer can evaluate whether this is realistic and whether the protocol is appropriate for the analytes being measured.</p>
 
-          <p>Do not write "appropriate statistical methods will be used." Name them: "Data will be analysed by one-way ANOVA with Tukey HSD post-hoc comparison using R version 4.3.1; significance set at p &lt; 0.05. Spatial distribution will be mapped by kriging interpolation in QGIS 3.34."</p>
+          <p>Do not write "appropriate statistical methods will be used." Name them: "Data will be analysed by one-way ANOVA with Tukey HSD post-hoc comparison using R version 4.3.1; significance set at p &lt; 0.05. Spatial distribution will be mapped by kriging interpolation in QGIS 3.34." If you are not sure which test to name, use the <a href="blog-statistical-test-decision-guide.html">statistical test decision guide</a>.</p>
 
-          <p>For computational work: name the software and version. For laboratory work: name the instrument and model. For field work: name the design and replication structure. Reviewers who work in your field can immediately tell whether a methodology is thought through or borrowed from a previous proposal. Specificity is the signal that separates the two.</p>
+          <p>For computational work: name the software and version. For laboratory work: name the instrument and model. For field work: name the design and replication structure. Reviewers who work in your field can immediately tell whether a methodology is thought through or borrowed from a previous proposal. Specificity is the signal that separates the two. For pot trials, <a href="blog-pot-experiment-replicates.html">justify the number of replicates</a> as well.</p>
 
           <!-- S7 -->
           <h2 id="s7"><span class="sec-badge">5</span>Timeline</h2>
