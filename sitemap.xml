@@ -40,7 +40,7 @@
   <!-- Blog index — update lastmod every time a new post is published -->
   <url>
     <loc>https://sajjadur-rahman.com/blog.html</loc>
-    <lastmod>2026-06-30</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -60,6 +60,30 @@
        Add one <url> block below for each new post
        file as it is published to this domain.
        ═══════════════════════════════════════════════ -->
+
+  <!-- Using AI in Your Thesis: What Helps, What Crosses the Line, and How to Disclose It -->
+  <url>
+    <loc>https://sajjadur-rahman.com/blog-ai-in-your-thesis.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- How to Spot a Predatory Journal Before It Takes Your Paper -->
+  <url>
+    <loc>https://sajjadur-rahman.com/blog-predatory-journals-guide.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Beyond BCS: Careers for Environmental, Soil, and Water Science Graduates in Bangladesh -->
+  <url>
+    <loc>https://sajjadur-rahman.com/blog-beyond-bcs-environmental-science-careers.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
 
   <!-- The Complete IELTS Guide for Bangladeshi Candidates (2026) -->
   <url>

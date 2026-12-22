@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en" id="htmlRoot">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="A practical guide to AI in your thesis: safe uses, invented data and references, AI detectors, publisher rules, and disclosure statements you can copy."/>
+  <meta name="author" content="Sajjadur Rahman"/>
+  <meta name="keywords" content="AI in Research, Thesis Writing, Research Ethics, AI Disclosure, ChatGPT, Bangladesh"/>
+  <meta property="og:title" content="Using AI in Your Thesis: What Helps, What Crosses the Line, and How to Disclose It — Sajjadur Rahman"/>
+  <meta property="og:description" content="AI will praise your work, fix your code, and sometimes invent your references. Here is where to set the bar, how to check what it gives you, and what to write in the disclosure."/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:url" content="https://sajjadur-rahman.com/blog-ai-in-your-thesis.html"/>
+  <meta property="og:image" content="https://sajjadur-rahman.com/assets/img/og-cover.jpg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="Sajjadur Rahman: research, writing and data analysis"/>
+  <meta property="og:site_name" content="Sajjadur Rahman"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Using AI in Your Thesis: What Helps, What Crosses the Line, and How to Disclose It — Sajjadur Rahman"/>
+  <meta name="twitter:description" content="AI will praise your work, fix your code, and sometimes invent your references. Here is where to set the bar, how to check what it gives you, and what to write in the disclosure."/>
+  <meta name="twitter:image" content="https://sajjadur-rahman.com/assets/img/og-cover.jpg"/>
+  <meta property="article:published_time" content="2026-12-22"/>
+  <meta property="article:author" content="Sajjadur Rahman"/>
+  <title>Using AI in Your Thesis: Rules, Risks, Disclosure</title>
+  <link rel="canonical" href="https://sajjadur-rahman.com/blog-ai-in-your-thesis.html"/>
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TFCD42G87F"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag("js", new Date());
+    gtag("config", "G-TFCD42G87F");
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&amp;family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;family=Noto+Sans+Bengali:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261220"/>
+
+  <style>
+    /* ── Progress bar ── */
+    .read-progress {
+      position: fixed; top: 0; left: 0;
+      height: 2px; width: 0%;
+      background: var(--gold); z-index: 9999;
+      transition: width .08s linear;
+    }
+
+    /* ── Hero ── */
+    .article-hero {
+      background: var(--parchment2);
+      border-bottom: 1px solid var(--gold-pale);
+      padding: 60px 0 54px;
+      position: relative; overflow: hidden;
+    }
+    .article-hero::before {
+      content: '';
+      position: absolute; top: -60px; right: -80px;
+      width: 440px; height: 440px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(154,85,18,0.06) 0%, transparent 68%);
+      pointer-events: none;
+    }
+    .article-hero .container { max-width: 860px; position: relative; }
+
+    .article-breadcrumb { display: flex; align-items: center; gap: 8px; font-family: var(--font-ui); font-size: 9.5px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 22px; }
+    .article-breadcrumb a { color: var(--gold); text-decoration: none; opacity: 0.7; }
+    .article-breadcrumb a:hover { opacity: 1; }
+    .article-breadcrumb .sep { opacity: 0.35; font-size: 11px; }
+
+    .article-h1 { font-family: var(--font-head); font-size: clamp(24px, 3.8vw, 42px); font-weight: 600; color: var(--ink); line-height: 1.16; letter-spacing: -0.4px; margin-bottom: 22px; }
+    .article-h1 em { font-style: italic; color: var(--gold); }
+
+    .article-deck { font-family: var(--font-body); font-size: 17.5px; color: var(--text-muted); line-height: 1.78; font-style: italic; margin-bottom: 28px; max-width: 680px; }
+
+    .article-meta-bar { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; padding-top: 20px; border-top: 1px solid var(--gold-pale); }
+    .meta-author-block { display: flex; align-items: center; gap: 11px; }
+    .meta-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--parchment3); border: 1.5px solid var(--gold-pale); display: flex; align-items: center; justify-content: center; font-family: var(--font-head); font-size: 14px; font-weight: 700; color: var(--gold); flex-shrink: 0; }
+    .meta-author-name { font-family: var(--font-ui); font-size: 11.5px; font-weight: 700; color: var(--ink); display: block; letter-spacing: 0.3px; }
+    .meta-author-role { font-family: var(--font-ui); font-size: 10px; color: var(--text-light); display: block; }
+    .meta-chip { font-family: var(--font-ui); font-size: 10px; color: var(--text-light); }
+    .meta-dot { color: var(--gold-pale); margin: 0 2px; }
+
+    /* ── Layout ── */
+    .article-wrap { padding: 60px 0 80px; }
+    .article-layout { display: grid; grid-template-columns: minmax(0,1fr) 288px; gap: 60px; align-items: start; max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+
+    /* ── Prose ── */
+    .article-prose { font-family: var(--font-body); font-size: 16.5px; color: var(--ink-soft); line-height: 1.92; }
+    .article-prose p { margin-bottom: 1.55em; }
+    .article-prose h2 { font-family: var(--font-head); font-size: 23px; font-weight: 600; color: var(--ink); line-height: 1.28; margin: 2.4em 0 0.75em; padding-bottom: 10px; border-bottom: 1px solid var(--gold-pale); }
+    .article-prose h3 { font-family: var(--font-head); font-size: 18px; font-weight: 600; color: var(--ink); font-style: italic; margin: 1.8em 0 0.5em; }
+    .article-prose strong { font-weight: 600; color: var(--ink); }
+    .article-prose a { color: var(--gold); text-underline-offset: 3px; }
+    .article-prose a:hover { color: var(--ink); }
+    .article-prose em { font-style: italic; }
+
+    /* ── Code blocks ── */
+    .code-wrap { margin: 1.8em 0; border-radius: var(--radius); overflow: hidden; border: 0.5px solid rgba(154,85,18,0.2); }
+    .code-header { background: #0c1a12; padding: 9px 18px; display: flex; align-items: center; justify-content: space-between; }
+    .code-lang { font-family: var(--font-ui); font-size: 9px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); }
+    .code-copy-btn { font-family: var(--font-ui); font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-light); background: none; border: 0.5px solid rgba(154,85,18,0.3); border-radius: 4px; padding: 4px 10px; cursor: pointer; transition: color .2s, border-color .2s; }
+    .code-copy-btn:hover { color: var(--gold); border-color: var(--gold); }
+    .code-copy-btn.copied { color: #8fbf7a; border-color: #8fbf7a; }
+    .code-pre { background: #10211a; margin: 0; padding: 20px 22px; overflow-x: auto; font-family: 'Courier New', 'Lucida Console', monospace; font-size: 13.5px; line-height: 1.75; color: #d5dfd1; white-space: pre; }
+    .code-pre .cm { color: #93a698; }
+    .code-pre .kw { color: #d9b77e; }
+    .code-pre .st { color: #a8c480; }
+    .code-pre .nu { color: #d9b77e; }
+    .output-wrap { margin: -0.8em 0 1.8em; border-radius: 0 0 var(--radius) var(--radius); overflow: hidden; border: 0.5px solid rgba(154,85,18,0.15); border-top: none; }
+    .output-header { background: #1b3325; padding: 7px 18px; border-bottom: 0.5px solid rgba(154,85,18,0.15); }
+    .output-header span { font-family: var(--font-ui); font-size: 8.5px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #93a698; }
+    .output-pre { background: #16291e; margin: 0; padding: 16px 22px; overflow-x: auto; font-family: 'Courier New', 'Lucida Console', monospace; font-size: 13px; line-height: 1.8; color: #a9bcad; white-space: pre; }
+    .output-pre .hi { color: var(--gold-light); font-weight: bold; }
+    .output-pre .sig { color: #8fbf7a; }
+    .output-pre .warn { color: #b44028; }
+
+    /* ── Data tables ── */
+    .data-table-wrap { margin: 2em 0; overflow-x: auto; }
+    .data-table { width: 100%; border-collapse: collapse; font-family: var(--font-body); font-size: 13.5px; }
+    .data-table thead tr { background: var(--ink); }
+    .data-table th { font-family: var(--font-ui); font-size: 8.5px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); padding: 11px 14px; text-align: left; }
+    .data-table td { padding: 10px 14px; border-bottom: 0.5px solid var(--gold-pale); color: var(--ink-soft); vertical-align: middle; }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table tr:nth-child(even) td { background: var(--parchment2); }
+    .data-table .num { font-family: 'Courier New', monospace; font-size: 13px; }
+    .impractical { color: #b44028; }
+    .challenging { color: #8b6a00; }
+    .feasible { color: #4a6a36; font-weight: 600; }
+
+    /* ── Callout / pull quote ── */
+    .callout-box { background: var(--white); border: 0.5px solid var(--gold-pale); border-left: 3px solid var(--gold); border-radius: 0 var(--radius) var(--radius) 0; padding: 18px 22px; margin: 1.8em 0; }
+    .callout-label { font-family: var(--font-ui); font-size: 9px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 8px; }
+    .callout-box p { font-size: 14.5px; color: var(--ink-soft); line-height: 1.75; margin-bottom: 0; font-family: var(--font-body); }
+    .pull-quote { border-left: 3px solid var(--gold); background: var(--parchment2); border-radius: 0 var(--radius) var(--radius) 0; padding: 20px 26px; margin: 2.2em 0; }
+    .pull-quote p { font-family: var(--font-head); font-size: 17.5px; font-style: italic; color: var(--ink-soft); line-height: 1.65; margin-bottom: 0 !important; }
+
+    /* ── Checklist ── */
+    .checklist { list-style: none; margin: 1.6em 0; padding: 0; }
+    .checklist li { display: flex; align-items: flex-start; gap: 12px; padding: 11px 0; border-bottom: 0.5px solid var(--gold-pale); font-size: 15px; color: var(--ink-soft); line-height: 1.6; font-family: var(--font-body); }
+    .checklist li:last-child { border-bottom: none; }
+    .ck-box { width: 20px; height: 20px; flex-shrink: 0; border: 1.5px solid var(--gold); border-radius: 4px; margin-top: 2px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--gold); }
+
+    .article-ornament { text-align: center; font-family: var(--font-head); color: var(--gold); font-size: 18px; letter-spacing: 6px; margin: 2.8em 0; opacity: 0.55; }
+    .article-tags { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 2.8em; padding-top: 1.6em; border-top: 1px solid var(--gold-pale); }
+    .a-tag { font-family: var(--font-ui); font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); border: 0.5px solid var(--gold-pale); padding: 5px 13px; border-radius: 20px; text-decoration: none; transition: color .2s, border-color .2s, background .2s; }
+    .a-tag:hover { color: var(--gold); border-color: var(--gold); background: var(--parchment2); }
+
+    /* ── Lists, inline code ── */
+    .plain-list { margin: 0 0 1.55em; padding-left: 1.4em; }
+    ul.plain-list { list-style: disc; }
+    ol.plain-list { list-style: decimal; }
+    .plain-list li { margin-bottom: 0.55em; padding-left: 0.25em; }
+    .plain-list li::marker { color: var(--gold); }
+    .article-prose a { text-decoration: underline; text-decoration-thickness: 1px; overflow-wrap: anywhere; }
+    .article-prose a.btn, .article-prose a.a-tag, .article-prose a.bio-lnk { text-decoration: none; }
+    .data-table { min-width: 560px; }
+    .article-prose h2 { scroll-margin-top: 96px; }
+
+    /* ── Author bio ── */
+    .article-bio { background: var(--parchment2); border: 0.5px solid var(--gold-pale); border-radius: var(--radius); padding: 26px 28px; margin-top: 3.2em; display: flex; gap: 22px; align-items: flex-start; }
+    .bio-avatar-lg { width: 58px; height: 58px; border-radius: 50%; background: var(--parchment3); border: 2px solid var(--gold-pale); display: flex; align-items: center; justify-content: center; font-family: var(--font-head); font-size: 20px; font-weight: 700; color: var(--gold); flex-shrink: 0; }
+    .bio-inner h4 { font-family: var(--font-head); font-size: 18px; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
+    .bio-role-lbl { font-family: var(--font-ui); font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 10px; }
+    .bio-inner p { font-size: 13.5px; color: var(--text-muted); line-height: 1.72; margin-bottom: 14px; }
+    .bio-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .bio-lnk { font-family: var(--font-ui); font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); border: 0.5px solid var(--gold-pale); padding: 5px 12px; border-radius: 20px; text-decoration: none; transition: background .2s, border-color .2s; }
+    .bio-lnk:hover { background: var(--parchment3); border-color: var(--gold); }
+
+    /* ── Sidebar ── */
+    .article-sidebar { position: sticky; top: 90px; }
+    .sb-card { background: var(--white); border: 0.5px solid var(--gold-pale); border-radius: var(--radius); overflow: hidden; margin-bottom: 18px; box-shadow: var(--shadow-sm); }
+    .sb-head { background: var(--parchment2); border-bottom: 0.5px solid var(--gold-pale); padding: 11px 16px; }
+    .sb-head span { font-family: var(--font-ui); font-size: 8.5px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); }
+    .sb-body { padding: 14px 16px; }
+    .toc-list { list-style: none; margin: 0; padding: 0; }
+    .toc-list li { border-bottom: 0.5px solid var(--gold-pale); }
+    .toc-list li:last-child { border-bottom: none; }
+    .toc-list a { display: flex; align-items: flex-start; gap: 8px; padding: 9px 2px; font-family: var(--font-ui); font-size: 10.5px; color: var(--text-muted); text-decoration: none; line-height: 1.45; transition: color .18s, padding-left .18s; }
+    .toc-list a:hover { color: var(--gold); padding-left: 4px; }
+    .toc-list a.active-toc { color: var(--gold); font-weight: 700; }
+    .toc-n { font-size: 9px; font-weight: 700; color: var(--gold); flex-shrink: 0; padding-top: 1px; }
+    .sb-cta { background: var(--ink-soft); border-radius: var(--radius); padding: 20px; margin-bottom: 18px; }
+    .sb-cta h4 { font-family: var(--font-head); font-size: 15.5px; font-weight: 600; color: var(--parchment); margin-bottom: 7px; line-height: 1.35; }
+    .sb-cta h4 em { font-style: italic; color: var(--gold); }
+    .sb-cta p { font-size: 12.5px; color: var(--text-light); line-height: 1.65; margin-bottom: 14px; }
+    .sb-cta .btn { display: block; text-align: center; }
+    .share-btns { display: flex; gap: 6px; }
+    .share-b { flex: 1; display: block; font-family: var(--font-ui); font-size: 9px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); border: 0.5px solid var(--gold-pale); border-radius: var(--radius); padding: 8px 4px; text-align: center; text-decoration: none; background: var(--white); transition: color .18s, border-color .18s, background .18s; }
+    .share-b:hover { color: var(--gold); border-color: var(--gold); background: var(--parchment2); }
+    .related-link { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 0.5px solid var(--gold-pale); text-decoration: none; color: inherit; transition: opacity .18s; }
+    .related-link:last-child { border-bottom: none; padding-bottom: 0; }
+    .related-link:hover { opacity: 0.72; }
+    .rel-icon { font-size: 18px; flex-shrink: 0; line-height: 1; }
+    .rel-title { font-family: var(--font-body); font-size: 13px; color: var(--ink-soft); line-height: 1.45; }
+    .post-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 2.8em; padding-top: 1.6em; border-top: 1px solid var(--gold-pale); flex-wrap: wrap; }
+
+    @media (max-width: 960px) {
+      .article-layout { grid-template-columns: minmax(0,1fr); gap: 44px; padding: 0 20px; }
+      .article-sidebar { position: static; }
+    }
+    @media (max-width: 680px) {
+      .article-h1 { font-size: 23px; }
+      .article-deck { font-size: 15.5px; }
+      .article-prose { font-size: 15.5px; }
+      .article-bio { flex-direction: column; gap: 14px; }
+    }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Using AI in Your Thesis: What Helps, What Crosses the Line, and How to Disclose It",
+  "description": "AI will praise your work, fix your code, and sometimes invent your references. Here is where to set the bar, how to check what it gives you, and what to write in the disclosure.",
+  "url": "https://sajjadur-rahman.com/blog-ai-in-your-thesis.html",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "author": {
+    "@type": "Person",
+    "name": "Sajjadur Rahman",
+    "url": "https://sajjadur-rahman.com/about.html"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Sajjadur Rahman",
+    "url": "https://sajjadur-rahman.com"
+  },
+  "image": "https://sajjadur-rahman.com/assets/img/og-cover.jpg"
+}
+  </script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"/>
+  <link rel="icon" href="/favicon.ico" sizes="any"/>
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+  <link rel="manifest" href="/site.webmanifest"/>
+  <meta name="theme-color" content="#13251a"/>  <script type="application/ld+json">
+{
+    "@context":  "https://schema.org",
+    "@type":  "BreadcrumbList",
+    "itemListElement":  [
+                            {
+                                "@type":  "ListItem",
+                                "position":  1,
+                                "name":  "Home",
+                                "item":  "https://sajjadur-rahman.com/"
+                            },
+                            {
+                                "@type":  "ListItem",
+                                "position":  2,
+                                "name":  "Blog",
+                                "item":  "https://sajjadur-rahman.com/blog.html"
+                            },
+                            {
+                                "@type":  "ListItem",
+                                "position":  3,
+                                "name":  "Using AI in Your Thesis: What Helps, What Crosses the Line, and How to Disclose It",
+                                "item":  "https://sajjadur-rahman.com/blog-ai-in-your-thesis.html"
+                            }
+                        ]
+}
+  </script>
+  <style id="dark-contrast">/* Lighter accent tones inside this page's dark blocks (WCAG AA) */
+    div.code-header, pre.code-pre, div.output-header, pre.output-pre, .data-table thead > tr, div.sb-cta {--on-gold:#13251a;--gold:#e0bd84;--gold-light:#ead4a8;--gold-text:#e0bd84;--text-light:#a9bcad;--text-muted:#b8c7bb;--ink-muted:#c9d6cc;--accent:#8fbf7a;--accent-light:#a9d095}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="read-progress" id="readProgress"></div>
+
+  <div id="top-bar">
+    <span data-en>Researcher · Writer · Consultant · Dhaka, Bangladesh</span>
+    <span data-bn class="bn">গবেষক · লেখক · পরামর্শদাতা · ঢাকা, বাংলাদেশ</span>
+  </div>
+
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Sajjadur <span>Rahman</span></a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="research.html">Research</a>
+        <a href="blog.html" class="active">Blog</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="nav-right">
+        <div class="lang-toggle">
+          <button class="lang-btn active" id="langEN">EN</button>
+          <button class="lang-btn" id="langBN">বাং</button>
+        </div>
+        <a href="services.html" class="btn-hire">Hire Me</a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="research.html">Research</a>
+    <a href="blog.html">Blog</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <main id="main">
+
+    <header class="article-hero">
+      <div class="container">
+        <div class="article-breadcrumb">
+          <a href="blog.html">Blog</a>
+          <span class="sep">›</span>
+          <span>Scientific Writing</span>
+        </div>
+        <h1 class="article-h1">Using AI in Your Thesis: What Helps, <em>What Crosses the Line,</em> and How to Disclose It</h1>
+        <p class="article-deck">AI will praise your work, fix your code, and sometimes invent your references. Here is where to set the bar, how to check what it gives you, and what to write in the disclosure.</p>
+        <div class="article-meta-bar">
+          <div class="meta-author-block">
+            <div class="meta-avatar">SR</div>
+            <div>
+              <span class="meta-author-name">Sajjadur Rahman</span>
+              <span class="meta-author-role">Manuscript Editor · Stanford Writing in the Sciences · Wiley Researcher Academy</span>
+            </div>
+          </div>
+          <span class="meta-chip">December 2026</span>
+          <span class="meta-chip meta-dot">·</span>
+          <span class="meta-chip">11 min read</span>
+          <span class="meta-chip meta-dot">·</span>
+          <span class="meta-chip">Scientific Writing</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="article-wrap">
+      <div class="article-layout">
+
+        <article class="article-prose" id="articleBody">
+
+          <p>Paste your results chapter into a chatbot and ask what it thinks. It will tell you the work is strong. Ask whether you are ready for a good journal, or a funded PhD, and it will probably find a way to say yes. Give it a small dataset and it will talk about your findings as if a ministry were waiting for them.</p>
+
+          <p>AI hypes you. It rates you much higher than your value, and it rates your data the same way. That is pleasant at midnight, a week before submission, and it is the first reason you have to set the bar yourself: this far, and no further.</p>
+
+          <p>The habit has been measured. A 2026 study in <em>Science</em> tested 11 AI models on personal dilemmas and found that they <a href="https://www.science.org/doi/full/10.1126/science.aec8352" target="_blank" rel="noopener">endorsed the user's actions 49% more often than other people did</a>. People trusted the flattering models more and wanted to use them again. That study was about life advice, and your thesis is a different matter. But an <a href="https://arxiv.org/abs/2310.13548" target="_blank" rel="noopener">earlier test of five AI assistants</a> found the same bend in feedback on writing: the comments shifted with what the user seemed to think of the text.</p>
+
+          <p>So use it. Just know what sort of friend it is.</p>
+
+          <h2 id="s1">Where the rules stand in Bangladesh</h2>
+
+          <p>If you have looked for a national rule on AI in theses, you did not miss it. In November 2026, <a href="https://www.thedailystar.net/news/bangladesh/news/no-ai-guidelines-universities-4316876" target="_blank" rel="noopener">The Daily Star reported</a> that the University Grants Commission still had no guideline and hoped to have one by January. Dhaka University had formed a committee. Chittagong University had decided to write a policy. Daffodil International University had already approved a revised one.</p>
+
+          <p>The direction is clearer than the date. In September, the UGC chairman <a href="https://www.daily-sun.com/bangladesh/896857/ugc-chairman-advises-universities-to-formulate-ai-use-policy" target="_blank" rel="noopener">proposed an AI disclosure statement</a> in which a researcher says which tools were used, what for, and how the output was checked.</p>
+
+          <p>Until your university decides, three things apply to you:</p>
+
+          <ol class="plain-list">
+            <li><strong>Your department may already have a rule.</strong> Ask the office, and get the answer in writing.</li>
+            <li><strong>Your supervisor has a view.</strong> Ask before you write the chapter. After is a different conversation.</li>
+            <li><strong>Plagiarism rules still count.</strong> Dhaka University's rules, <a href="https://www.edcitation.com/newsletter/referencing-at-the-university-of-dhaka" target="_blank" rel="noopener">as summarised by one referencing guide</a>, accept similarity up to 20%, with no more than 2% from one source. The same guide says the Department of Marketing asks for AI scores below 20% in BBA and MBA reports. Do not rely on a summary, though. Read your own department's document.</li>
+          </ol>
+
+          <h2 id="s2">Where AI helps</h2>
+
+          <p>These uses leave the thinking with you.</p>
+
+          <p><strong>Coding.</strong> I think this is acceptable, because AI does it easily and sometimes does it very well. An R error that would eat your afternoon can be solved in a minute. Ask it to fix the script, to explain each line, or to turn your base R plot into a cleaner one. Then run the code yourself, on your own file, on your own machine. If you cannot say what a line does, do not keep the line.</p>
+
+          <p><strong>Grammar.</strong> If you think in Bengali and write in English, a language check is fair help. Give it your paragraph and ask it to mark the errors and explain them. That way you also stop making the same one. I have a separate list of <a href="blog-grammar-mistakes-south-asian.html">grammar mistakes common in South Asian manuscripts</a>.</p>
+
+          <p><strong>Explaining a method.</strong> Ask why ANOVA assumes equal variances, or what a random effect is. Then check the answer against a textbook, because the wrong answer arrives in the same confident voice as the right one.</p>
+
+          <p><strong>Arguing against you.</strong> This is a good cure for the flattery. Do not ask "Is my discussion good?" Try this:</p>
+
+          <div class="callout-box">
+            <span class="callout-label">A prompt to try</span>
+            <p>You are an examiner who wants to reject this chapter. List the five weakest claims. For each one, quote my sentence and say what evidence is missing. Do not praise anything.</p>
+          </div>
+
+          <p>It will still be wrong about some of them. But you will be reading objections, and objections are of use to you.</p>
+
+          <h2 id="s3">Where it crosses the line</h2>
+
+          <p><strong>It writes your results or discussion.</strong> The discussion is where you show that you understand what happened in your pots, your samples, your survey. If a machine wrote it, the first question in the viva will find that out. If you are stuck there, start with <a href="blog-discussion-section-guide.html">how to write a discussion section</a>.</p>
+
+          <p><strong>It invents a source.</strong> More on this below, because it happens even when you did not ask for it.</p>
+
+          <p><strong>It invents data.</strong> Sometimes AI will give you numbers that are not in your thesis. You ask for a test, or a table, or a plot, and the output looks tidy. The values may have been filled in or smoothed until they look normal, perhaps a neat normal distribution where your real data had a long tail and two ugly outliers. Nobody told you. You have to notice.</p>
+
+          <p>Making believable false data is not hard for these tools. In 2023, researchers <a href="https://jamanetwork.com/journals/jamaophthalmology/fullarticle/2811505" target="_blank" rel="noopener">asked GPT-4 to produce a fake clinical dataset</a>, and it made records for 300 eyes that showed one treatment beating another. When <a href="https://www.nature.com/articles/d41586-023-03635-w" target="_blank" rel="noopener"><em>Nature</em> had specialists look</a>, they found names that did not match the listed sex and eye measurements that bore no relation to each other before and after surgery. Those authors asked for the fake. You did not, which means you have less reason to be suspicious, and that is the danger.</p>
+
+          <p>Four rules keep your data yours:</p>
+
+          <ul class="plain-list">
+            <li><strong>Keep the raw file untouched.</strong> Save it with a date in the name and never let a tool write to it.</li>
+            <li><strong>Ask for code, never for numbers.</strong> "Write R code to run a one-way ANOVA on this file" is safe to check. "Run an ANOVA on this data and give me the table" is not.</li>
+            <li><strong>Order it strictly.</strong> Tell it: <em>Use only the values in the file. Do not fill, simulate, remove, or adjust any value. If something is missing, stop and tell me.</em> Then keep watching, because an order is not a guarantee.</li>
+            <li><strong>Count before you believe.</strong> Check the output against your own notebook.</li>
+          </ul>
+
+          <p>That last check takes ten lines of R:</p>
+
+          <div class="code-wrap" id="code1">
+            <div class="code-header"><span class="code-lang">R</span><button class="code-copy-btn" onclick="copyCode('code1')">Copy</button></div>
+<pre class="code-pre" tabindex="0">raw  &lt;- read.csv(<span class="st">"wheat_raw_2026-03-14.csv"</span>)   <span class="cm"># your untouched file</span>
+used &lt;- read.csv(<span class="st">"wheat_used_in_analysis.csv"</span>) <span class="cm"># what the analysis ran on</span>
+
+nrow(raw); nrow(used)          <span class="cm"># same number of rows?</span>
+summary(raw$yield)             <span class="cm"># same min, max, mean?</span>
+summary(used$yield)
+sum(is.na(raw$yield))          <span class="cm"># did missing values quietly disappear?</span>
+sum(is.na(used$yield))
+setdiff(used$yield, raw$yield) <span class="cm"># any value you never measured?</span></pre>
+          </div>
+
+          <p>If the last line returns anything, stop. Find out where that number came from before you do anything else.</p>
+
+          <p>Messy data is allowed. I lost four pots of wheat to a hailstorm in my own experiment, and <a href="blog-pot-experiment-replicates.html">the smaller sample was the sample</a>. A gap you explain is honest. A gap that has been filled for you is fabrication with your name on it.</p>
+
+          <h2 id="s4">The reference trap</h2>
+
+          <p>Ask a chatbot for ten references on urea and nitrous oxide and you will get ten. They will have authors, years, journals, even DOIs. Some of the papers will not exist.</p>
+
+          <p>How many? It depends on the model and the subject, but the figures are bad enough:</p>
+
+          <ul class="plain-list">
+            <li>In a <a href="https://www.nature.com/articles/s41598-023-41032-5" target="_blank" rel="noopener">2023 study in <em>Scientific Reports</em></a>, 55% of the citations from GPT-3.5 and 18% of those from GPT-4 were fabricated.</li>
+            <li>In a <a href="https://mental.jmir.org/2025/1/e80371" target="_blank" rel="noopener">2025 study on mental health topics</a>, GPT-4o fabricated about one in five, 35 of 176. Many of the fakes carried a DOI, and 64% of those DOIs worked. They opened a real paper about something else.</li>
+          </ul>
+
+          <p>So a DOI that opens proves nothing. You have to read where it lands.</p>
+
+          <p>These references are reaching print. A <a href="https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(26)00603-3/fulltext" target="_blank" rel="noopener">2026 audit in <em>The Lancet</em></a> checked 2.5 million biomedical papers and found 4,046 fabricated references. The rate was 1 paper in 2,828 in 2023. In the first seven weeks of 2026 it was 1 in 277.</p>
+
+          <p>For each reference in your list, do this:</p>
+
+          <ul class="checklist">
+            <li><span class="ck-box">✓</span><div>Search the exact title in Google Scholar or Crossref.</div></li>
+            <li><span class="ck-box">✓</span><div>Open the DOI and confirm that title, authors, year, and journal all match.</div></li>
+            <li><span class="ck-box">✓</span><div>Read at least the abstract, and the part you are citing.</div></li>
+            <li><span class="ck-box">✓</span><div>Confirm the paper says what your sentence says it says.</div></li>
+            <li><span class="ck-box">✓</span><div>If any step fails, delete the reference. Do not repair it.</div></li>
+          </ul>
+
+          <p>Better still, never collect references this way. Find papers in a database, read them, and let a reference manager build the list. The <a href="blog-literature-review-guide.html">literature review guide</a> covers how.</p>
+
+          <h2 id="s5">AI detectors, and how to protect yourself</h2>
+
+          <p>You may write every word yourself and still be flagged. In a <a href="https://www.cell.com/patterns/fulltext/S2666-3899(23)00130-7" target="_blank" rel="noopener">2023 Stanford study</a>, seven detectors were given English essays written by people for the TOEFL exam. On average they called 61.3% of them AI-written. Nearly all of the essays, 97.8%, were flagged by at least one detector. Plain vocabulary and simple sentences look like a machine to these tools, and that is how many of us write in a second language. Detectors have changed since then. Do not assume the problem has gone.</p>
+
+          <p>A score is a reason to ask questions. It is not proof. If someone asks, you need to be able to show the work:</p>
+
+          <ul class="plain-list">
+            <li>Write in Google Docs or in Word with version history on.</li>
+            <li>Keep dated drafts. Do not save over them.</li>
+            <li>Keep your lab notebook, raw files, and scripts together.</li>
+            <li>Keep the AI chats you used, with dates. They show how small the help was.</li>
+            <li>Be ready to explain any paragraph aloud.</li>
+          </ul>
+
+          <p>Do not run your chapter through a "humanizer" to push the score down. It changes your meaning, it can break your citations, and it turns a false suspicion into something worth suspecting.</p>
+
+          <h2 id="s6">What the publishers ask for</h2>
+
+          <p>If your thesis will become a paper, the journal's rule applies, and they are not all the same. This is where the large ones stood in December 2026. Read the page again on the day you submit.</p>
+
+          <div class="data-table-wrap" tabindex="0" role="region" aria-label="Table">
+            <table class="data-table">
+              <thead><tr><th>Publisher</th><th>Do you declare grammar help?</th><th>What must be declared</th></tr></thead>
+              <tbody>
+                <tr><td><a href="https://www.elsevier.com/about/policies-and-standards/generative-ai-policies-for-journals" target="_blank" rel="noopener">Elsevier</a></td><td>No, for basic grammar, spelling, and punctuation</td><td>Changes to sentences or organisation, and other use in preparing the manuscript</td></tr>
+                <tr><td><a href="https://www.springernature.com/gp/policies/editorial-policies/ai-manuscript-preparation" target="_blank" rel="noopener">Springer Nature</a></td><td>Its pages differ, so declare it</td><td>Describe the use clearly, including low-risk use</td></tr>
+                <tr><td><a href="https://authorservices.taylorandfrancis.com/editorial-policies/using-ai-in-your-research-and-manuscript-preparations" target="_blank" rel="noopener">Taylor &amp; Francis</a></td><td>Check the journal</td><td>Tool name and version, how and why you used it, and that you take responsibility, including for the references</td></tr>
+                <tr><td>Medical journals that follow <a href="https://www.icmje.org/recommendations/browse/artificial-intelligence/ai-use-by-authors.html" target="_blank" rel="noopener">ICMJE</a></td><td>Check the journal</td><td>Disclose at submission, in the cover letter and in the paper</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>On one point there is no argument. AI <a href="https://publicationethics.org/guidance/cope-position/authorship-and-ai-tools" target="_blank" rel="noopener">cannot be an author</a>, because it cannot answer for the work. You can.</p>
+
+          <h2 id="s7">Statements you can copy</h2>
+
+          <p>Change the words in brackets, and delete any sentence that is not true for you.</p>
+
+          <div class="callout-box">
+            <span class="callout-label">For a thesis, light use</span>
+            <p>I used [tool, version] between [month] and [month, year] to correct grammar and to find errors in R code. I checked every change. No text, data, result, or reference in this thesis was generated by AI. I am responsible for all of its contents.</p>
+          </div>
+
+          <div class="callout-box">
+            <span class="callout-label">For a thesis, wider use</span>
+            <p>I used [tool, version] for: (1) language editing of Chapters [x] and [y]; (2) writing and debugging the R scripts in Appendix [z]; and (3) explanations of [method], which I checked against [textbook]. I ran all scripts on the original data and compared the outputs with my records. I read every source I cite. The prompts I used are kept and can be shown on request.</p>
+          </div>
+
+          <div class="callout-box">
+            <span class="callout-label">For a journal article, Elsevier's wording</span>
+            <p>During the preparation of this work, the author(s) used [NAME OF TOOL / SERVICE] in order to [REASON]. After using this tool/service, the author(s) reviewed and edited the content as needed and take(s) full responsibility for the content of the published article.</p>
+          </div>
+
+          <p>If AI touched your analysis, say so in the Methods section too, with the version and the prompts.</p>
+
+          <p>When you are not sure whether a use needs declaring, declare it. Two lines cost you nothing. The same two lines, missing, are hard to explain a year later.</p>
+
+          <h2 id="s8">Before you submit</h2>
+
+          <ul class="checklist">
+            <li><span class="ck-box">✓</span><div>I know my department's rule, and my supervisor knows what I used.</div></li>
+            <li><span class="ck-box">✓</span><div>Every number in the thesis traces back to my raw file.</div></li>
+            <li><span class="ck-box">✓</span><div>I have opened and read every reference.</div></li>
+            <li><span class="ck-box">✓</span><div>I wrote the results and the discussion, and I can defend both without notes.</div></li>
+            <li><span class="ck-box">✓</span><div>My drafts, scripts, and chats are saved.</div></li>
+            <li><span class="ck-box">✓</span><div>My disclosure statement is in, and it is true.</div></li>
+          </ul>
+
+          <p>Then close the chatbot and give the chapter to one person who will not flatter you.</p>
+
+          <div class="article-ornament">— ❧ —</div>
+
+          <div class="article-tags">
+            <a href="blog.html" class="a-tag">AI in Research</a>
+            <a href="blog.html" class="a-tag">Thesis Writing</a>
+            <a href="blog.html" class="a-tag">Research Ethics</a>
+            <a href="blog.html" class="a-tag">AI Disclosure</a>
+            <a href="blog.html" class="a-tag">ChatGPT</a>
+            <a href="blog.html" class="a-tag">Bangladesh</a>
+          </div>
+
+          <div class="post-nav">
+            <a href="blog-literature-review-guide.html" class="btn btn-outline">← Literature Review Guide</a>
+            <a href="blog-predatory-journals-guide.html" class="btn btn-gold">Spot a Predatory Journal →</a>
+          </div>
+
+          <!-- Author bio -->
+          <div class="article-bio">
+            <div class="bio-avatar-lg">SR</div>
+            <div class="bio-inner">
+              <h4>Sajjadur Rahman</h4>
+              <span class="bio-role-lbl">Manuscript Editor · MSc Researcher · University of Dhaka</span>
+              <p>NST Fellow and active researcher certified in scientific communication through Stanford Writing in the Sciences and the Wiley Researcher Academy. Edits research papers across the natural and applied sciences for grammar, structure, tone, and journal formatting. Based in Dhaka, Bangladesh.</p>
+              <div class="bio-links">
+                <a href="services.html#manuscript" class="bio-lnk">Manuscript Editing</a>
+                <a href="blog-imrad-explained.html" class="bio-lnk">IMRaD Guide</a>
+                <a href="blog-grammar-mistakes-south-asian.html" class="bio-lnk">Grammar Guide</a>
+                <a href="contact.html" class="bio-lnk">Contact</a>
+              </div>
+            </div>
+          </div>
+
+        </article>
+
+        <!-- SIDEBAR -->
+        <aside class="article-sidebar">
+
+          <div class="sb-card">
+            <div class="sb-head"><span>In This Article</span></div>
+            <div class="sb-body">
+              <ol class="toc-list">
+                <li><a href="#s1" class="toc-link"><span class="toc-n">–</span>Where the rules stand</a></li>
+                <li><a href="#s2" class="toc-link"><span class="toc-n">–</span>Where AI helps</a></li>
+                <li><a href="#s3" class="toc-link"><span class="toc-n">–</span>Where it crosses the line</a></li>
+                <li><a href="#s4" class="toc-link"><span class="toc-n">–</span>The reference trap</a></li>
+                <li><a href="#s5" class="toc-link"><span class="toc-n">–</span>AI detectors</a></li>
+                <li><a href="#s6" class="toc-link"><span class="toc-n">–</span>What publishers ask</a></li>
+                <li><a href="#s7" class="toc-link"><span class="toc-n">–</span>Statements to copy</a></li>
+                <li><a href="#s8" class="toc-link"><span class="toc-n">–</span>Before you submit</a></li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="sb-cta">
+            <h4>Want a <em>human editor</em> on your thesis?</h4>
+            <p>I edit manuscripts for grammar, structure, and tone. You get tracked changes and one revision round.</p>
+            <a href="services.html#manuscript" class="btn btn-gold">Manuscript Editing →</a>
+          </div>
+
+          <!-- Share -->
+          <div class="sb-card">
+            <div class="sb-head"><span>Share This Post</span></div>
+            <div class="sb-body">
+              <div class="share-btns">
+                <a class="share-b" href="https://wa.me/?text=Using%20AI%20in%20Your%20Thesis%3A%20What%20Helps%2C%20What%20Crosses%20the%20Line%2C%20and%20How%20to%20Disclose%20It%20https%3A%2F%2Fsajjadur-rahman.com%2Fblog-ai-in-your-thesis.html" target="_blank" rel="noopener">WhatsApp</a>
+                <a class="share-b" href="https://twitter.com/intent/tweet?text=Using%20AI%20in%20Your%20Thesis%3A%20What%20Helps%2C%20What%20Crosses%20the%20Line%2C%20and%20How%20to%20Disclose%20It&amp;url=https%3A%2F%2Fsajjadur-rahman.com%2Fblog-ai-in-your-thesis.html" target="_blank" rel="noopener">X / Twitter</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Related posts -->
+          <div class="sb-card">
+            <div class="sb-head"><span>Related Posts</span></div>
+            <div class="sb-body">
+              <a href="blog-predatory-journals-guide.html" class="related-link">
+                <span class="rel-icon">🔍</span>
+                <span class="rel-title">How to spot a predatory journal before it takes your paper</span>
+              </a>
+              <a href="blog-discussion-section-guide.html" class="related-link">
+                <span class="rel-icon">💬</span>
+                <span class="rel-title">How to write the discussion section</span>
+              </a>
+              <a href="blog-literature-review-guide.html" class="related-link">
+                <span class="rel-icon">📚</span>
+                <span class="rel-title">How to write a literature review</span>
+              </a>
+              <a href="blog-grammar-mistakes-south-asian.html" class="related-link">
+                <span class="rel-icon">✍️</span>
+                <span class="rel-title">Common grammar mistakes in South Asian academic manuscripts</span>
+              </a>
+            </div>
+          </div>
+
+        </aside>
+
+      </div>
+    </div>
+
+  </main>
+
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="logo">Sajjadur <span>Rahman</span></div>
+          <p data-en>MSc Researcher · Soil, Water &amp; Environment · University of Dhaka. Offering scientific writing, data analysis, IELTS tutoring, and CV development services.</p>
+          <p data-bn class="bn">এমএস গবেষক · মৃত্তিকা, পানি ও পরিবেশ · ঢাকা বিশ্ববিদ্যালয়।</p>
+          <div class="footer-social">
+            <a href="https://wa.me/8801941582285" title="WhatsApp">💬</a>
+            <a href="mailto:info@sajjadur-rahman.com" title="Email">✉️</a>
+            <a href="https://www.researchgate.net/profile/Sajjadur-Rahman-6" title="ResearchGate" target="_blank" rel="noopener">🔬</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4 data-en>Pages</h4>
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="services.html">Services</a>
+          <a href="research.html">Research</a>
+          <a href="blog.html">Blog</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4 data-en>Services</h4>
+          <a href="services.html">Manuscript Editing</a>
+          <a href="services.html">Data Analysis</a>
+          <a href="services.html">Thesis Consultation</a>
+          <a href="services.html">IELTS Tutoring</a>
+          <a href="services.html">CV Development</a>
+          <a href="services.html">Research Proposals</a>
+          <a href="services.html">Soil Consulting</a>
+        </div>
+        <div class="footer-col">
+          <h4 data-en>Contact</h4>
+          <a href="mailto:info@sajjadur-rahman.com">info@sajjadur-rahman.com</a>
+          <a href="mailto:services@sajjadur-rahman.com">services@sajjadur-rahman.com</a>
+          <a href="https://wa.me/8801941582285">WhatsApp: +880 1941-582285</a>
+          <a href="#" data-en>Dhaka, Bangladesh</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span class="js-year">2026</span> Sajjadur Rahman · sajjadur-rahman.com</p>
+        <p data-en>University of Dhaka · BCSIR · DUNTC</p>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/8801941582285" class="wa-float" title="Chat on WhatsApp" target="_blank" rel="noopener">💬</a>
+  <script src="assets/js/main.js?v=20261220"></script>
+
+  <script>
+    const bar  = document.getElementById('readProgress');
+    const body = document.getElementById('articleBody');
+    window.addEventListener('scroll', () => {
+      if (!body) return;
+      const top = body.getBoundingClientRect().top + window.scrollY;
+      const pct = Math.min(100, Math.max(0, ((window.scrollY - top) / body.offsetHeight) * 100));
+      bar.style.width = pct + '%';
+    }, { passive: true });
+
+    const tocLinks = document.querySelectorAll('.toc-link');
+    tocLinks.forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) {
+          window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 96, behavior: 'smooth' });
+          history.pushState(null, '', link.getAttribute('href'));
+        }
+      });
+    });
+
+    const sectionIds = ['s1','s2','s3','s4','s5','s6','s7','s8'];
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          tocLinks.forEach(l => l.classList.remove('active-toc'));
+          const active = document.querySelector('.toc-link[href="#' + entry.target.id + '"]');
+          if (active) active.classList.add('active-toc');
+        }
+      });
+    }, { rootMargin: '-80px 0px -60% 0px' });
+    sectionIds.forEach(id => { const el = document.getElementById(id); if (el) observer.observe(el); });
+
+    function copyCode(wrapId) {
+      const wrap = document.getElementById(wrapId);
+      const pre  = wrap.querySelector('.code-pre');
+      const btn  = wrap.querySelector('.code-copy-btn');
+      const text = pre.innerText || pre.textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = 'Copied!'; btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000);
+      }).catch(() => {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select(); document.execCommand('copy');
+        document.body.removeChild(ta);
+        btn.textContent = 'Copied!'; btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000);
+      });
+    }
+  </script>
+
+</body>
+</html>
