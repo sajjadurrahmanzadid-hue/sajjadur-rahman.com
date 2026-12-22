@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en" id="htmlRoot">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="A fifteen-minute check for predatory journals: indexing, editors, fees, fake claims, reviewer invitations for students, and what to do if you already submitted."/>
+  <meta name="author" content="Sajjadur Rahman"/>
+  <meta name="keywords" content="Predatory Journals, Peer Review, Publishing, Research Ethics, Scopus, Bangladesh"/>
+  <meta property="og:title" content="How to Spot a Predatory Journal Before It Takes Your Paper — Sajjadur Rahman"/>
+  <meta property="og:description" content="They invite bachelor students to review. They promise publication in days. Here is a fifteen-minute check, and what to do if you have already submitted."/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:url" content="https://sajjadur-rahman.com/blog-predatory-journals-guide.html"/>
+  <meta property="og:image" content="https://sajjadur-rahman.com/assets/img/og-cover.jpg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="Sajjadur Rahman: research, writing and data analysis"/>
+  <meta property="og:site_name" content="Sajjadur Rahman"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="How to Spot a Predatory Journal Before It Takes Your Paper — Sajjadur Rahman"/>
+  <meta name="twitter:description" content="They invite bachelor students to review. They promise publication in days. Here is a fifteen-minute check, and what to do if you have already submitted."/>
+  <meta name="twitter:image" content="https://sajjadur-rahman.com/assets/img/og-cover.jpg"/>
+  <meta property="article:published_time" content="2026-12-22"/>
+  <meta property="article:author" content="Sajjadur Rahman"/>
+  <title>How to Spot a Predatory Journal Before You Submit</title>
+  <link rel="canonical" href="https://sajjadur-rahman.com/blog-predatory-journals-guide.html"/>
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TFCD42G87F"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag("js", new Date());
+    gtag("config", "G-TFCD42G87F");
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&amp;family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;family=Noto+Sans+Bengali:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261220"/>
+
+  <style>
+    /* ── Progress bar ── */
+    .read-progress {
+      position: fixed; top: 0; left: 0;
+      height: 2px; width: 0%;
+      background: var(--gold); z-index: 9999;
+      transition: width .08s linear;
+    }
+
+    /* ── Hero ── */
+    .article-hero {
+      background: var(--parchment2);
+      border-bottom: 1px solid var(--gold-pale);
+      padding: 60px 0 54px;
+      position: relative; overflow: hidden;
+    }
+    .article-hero::before {
+      content: '';
+      position: absolute; top: -60px; right: -80px;
+      width: 440px; height: 440px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(154,85,18,0.06) 0%, transparent 68%);
+      pointer-events: none;
+    }
+    .article-hero .container { max-width: 860px; position: relative; }
+
+    .article-breadcrumb { display: flex; align-items: center; gap: 8px; font-family: var(--font-ui); font-size: 9.5px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 22px; }
+    .article-breadcrumb a { color: var(--gold); text-decoration: none; opacity: 0.7; }
+    .article-breadcrumb a:hover { opacity: 1; }
+    .article-breadcrumb .sep { opacity: 0.35; font-size: 11px; }
+
+    .article-h1 { font-family: var(--font-head); font-size: clamp(24px, 3.8vw, 42px); font-weight: 600; color: var(--ink); line-height: 1.16; letter-spacing: -0.4px; margin-bottom: 22px; }
+    .article-h1 em { font-style: italic; color: var(--gold); }
+
+    .article-deck { font-family: var(--font-body); font-size: 17.5px; color: var(--text-muted); line-height: 1.78; font-style: italic; margin-bottom: 28px; max-width: 680px; }
+
+    .article-meta-bar { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; padding-top: 20px; border-top: 1px solid var(--gold-pale); }
+    .meta-author-block { display: flex; align-items: center; gap: 11px; }
+    .meta-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--parchment3); border: 1.5px solid var(--gold-pale); display: flex; align-items: center; justify-content: center; font-family: var(--font-head); font-size: 14px; font-weight: 700; color: var(--gold); flex-shrink: 0; }
+    .meta-author-name { font-family: var(--font-ui); font-size: 11.5px; font-weight: 700; color: var(--ink); display: block; letter-spacing: 0.3px; }
+    .meta-author-role { font-family: var(--font-ui); font-size: 10px; color: var(--text-light); display: block; }
+    .meta-chip { font-family: var(--font-ui); font-size: 10px; color: var(--text-light); }
+    .meta-dot { color: var(--gold-pale); margin: 0 2px; }
+
+    /* ── Layout ── */
+    .article-wrap { padding: 60px 0 80px; }
+    .article-layout { display: grid; grid-template-columns: minmax(0,1fr) 288px; gap: 60px; align-items: start; max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+
+    /* ── Prose ── */
+    .article-prose { font-family: var(--font-body); font-size: 16.5px; color: var(--ink-soft); line-height: 1.92; }
+    .article-prose p { margin-bottom: 1.55em; }
+    .article-prose h2 { font-family: var(--font-head); font-size: 23px; font-weight: 600; color: var(--ink); line-height: 1.28; margin: 2.4em 0 0.75em; padding-bottom: 10px; border-bottom: 1px solid var(--gold-pale); }
+    .article-prose h3 { font-family: var(--font-head); font-size: 18px; font-weight: 600; color: var(--ink); font-style: italic; margin: 1.8em 0 0.5em; }
+    .article-prose strong { font-weight: 600; color: var(--ink); }
+    .article-prose a { color: var(--gold); text-underline-offset: 3px; }
+    .article-prose a:hover { color: var(--ink); }
+    .article-prose em { font-style: italic; }
+
+    /* ── Code blocks ── */
+    .code-wrap { margin: 1.8em 0; border-radius: var(--radius); overflow: hidden; border: 0.5px solid rgba(154,85,18,0.2); }
+    .code-header { background: #0c1a12; padding: 9px 18px; display: flex; align-items: center; justify-content: space-between; }
+    .code-lang { font-family: var(--font-ui); font-size: 9px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); }
+    .code-copy-btn { font-family: var(--font-ui); font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-light); background: none; border: 0.5px solid rgba(154,85,18,0.3); border-radius: 4px; padding: 4px 10px; cursor: pointer; transition: color .2s, border-color .2s; }
+    .code-copy-btn:hover { color: var(--gold); border-color: var(--gold); }
+    .code-copy-btn.copied { color: #8fbf7a; border-color: #8fbf7a; }
+    .code-pre { background: #10211a; margin: 0; padding: 20px 22px; overflow-x: auto; font-family: 'Courier New', 'Lucida Console', monospace; font-size: 13.5px; line-height: 1.75; color: #d5dfd1; white-space: pre; }
+    .code-pre .cm { color: #93a698; }
+    .code-pre .kw { color: #d9b77e; }
+    .code-pre .st { color: #a8c480; }
+    .code-pre .nu { color: #d9b77e; }
+    .output-wrap { margin: -0.8em 0 1.8em; border-radius: 0 0 var(--radius) var(--radius); overflow: hidden; border: 0.5px solid rgba(154,85,18,0.15); border-top: none; }
+    .output-header { background: #1b3325; padding: 7px 18px; border-bottom: 0.5px solid rgba(154,85,18,0.15); }
+    .output-header span { font-family: var(--font-ui); font-size: 8.5px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #93a698; }
+    .output-pre { background: #16291e; margin: 0; padding: 16px 22px; overflow-x: auto; font-family: 'Courier New', 'Lucida Console', monospace; font-size: 13px; line-height: 1.8; color: #a9bcad; white-space: pre; }
+    .output-pre .hi { color: var(--gold-light); font-weight: bold; }
+    .output-pre .sig { color: #8fbf7a; }
+    .output-pre .warn { color: #b44028; }
+
+    /* ── Data tables ── */
+    .data-table-wrap { margin: 2em 0; overflow-x: auto; }
+    .data-table { width: 100%; border-collapse: collapse; font-family: var(--font-body); font-size: 13.5px; }
+    .data-table thead tr { background: var(--ink); }
+    .data-table th { font-family: var(--font-ui); font-size: 8.5px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); padding: 11px 14px; text-align: left; }
+    .data-table td { padding: 10px 14px; border-bottom: 0.5px solid var(--gold-pale); color: var(--ink-soft); vertical-align: middle; }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table tr:nth-child(even) td { background: var(--parchment2); }
+    .data-table .num { font-family: 'Courier New', monospace; font-size: 13px; }
+    .impractical { color: #b44028; }
+    .challenging { color: #8b6a00; }
+    .feasible { color: #4a6a36; font-weight: 600; }
+
+    /* ── Callout / pull quote ── */
+    .callout-box { background: var(--white); border: 0.5px solid var(--gold-pale); border-left: 3px solid var(--gold); border-radius: 0 var(--radius) var(--radius) 0; padding: 18px 22px; margin: 1.8em 0; }
+    .callout-label { font-family: var(--font-ui); font-size: 9px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 8px; }
+    .callout-box p { font-size: 14.5px; color: var(--ink-soft); line-height: 1.75; margin-bottom: 0; font-family: var(--font-body); }
+    .pull-quote { border-left: 3px solid var(--gold); background: var(--parchment2); border-radius: 0 var(--radius) var(--radius) 0; padding: 20px 26px; margin: 2.2em 0; }
+    .pull-quote p { font-family: var(--font-head); font-size: 17.5px; font-style: italic; color: var(--ink-soft); line-height: 1.65; margin-bottom: 0 !important; }
+
+    /* ── Checklist ── */
+    .checklist { list-style: none; margin: 1.6em 0; padding: 0; }
+    .checklist li { display: flex; align-items: flex-start; gap: 12px; padding: 11px 0; border-bottom: 0.5px solid var(--gold-pale); font-size: 15px; color: var(--ink-soft); line-height: 1.6; font-family: var(--font-body); }
+    .checklist li:last-child { border-bottom: none; }
+    .ck-box { width: 20px; height: 20px; flex-shrink: 0; border: 1.5px solid var(--gold); border-radius: 4px; margin-top: 2px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--gold); }
+
+    .article-ornament { text-align: center; font-family: var(--font-head); color: var(--gold); font-size: 18px; letter-spacing: 6px; margin: 2.8em 0; opacity: 0.55; }
+    .article-tags { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 2.8em; padding-top: 1.6em; border-top: 1px solid var(--gold-pale); }
+    .a-tag { font-family: var(--font-ui); font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); border: 0.5px solid var(--gold-pale); padding: 5px 13px; border-radius: 20px; text-decoration: none; transition: color .2s, border-color .2s, background .2s; }
+    .a-tag:hover { color: var(--gold); border-color: var(--gold); background: var(--parchment2); }
+
+    /* ── Lists, inline code ── */
+    .plain-list { margin: 0 0 1.55em; padding-left: 1.4em; }
+    ul.plain-list { list-style: disc; }
+    ol.plain-list { list-style: decimal; }
+    .plain-list li { margin-bottom: 0.55em; padding-left: 0.25em; }
+    .plain-list li::marker { color: var(--gold); }
+    .article-prose a { text-decoration: underline; text-decoration-thickness: 1px; overflow-wrap: anywhere; }
+    .article-prose a.btn, .article-prose a.a-tag, .article-prose a.bio-lnk { text-decoration: none; }
+    .data-table { min-width: 560px; }
+    .article-prose h2 { scroll-margin-top: 96px; }
+
+    /* ── Author bio ── */
+    .article-bio { background: var(--parchment2); border: 0.5px solid var(--gold-pale); border-radius: var(--radius); padding: 26px 28px; margin-top: 3.2em; display: flex; gap: 22px; align-items: flex-start; }
+    .bio-avatar-lg { width: 58px; height: 58px; border-radius: 50%; background: var(--parchment3); border: 2px solid var(--gold-pale); display: flex; align-items: center; justify-content: center; font-family: var(--font-head); font-size: 20px; font-weight: 700; color: var(--gold); flex-shrink: 0; }
+    .bio-inner h4 { font-family: var(--font-head); font-size: 18px; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
+    .bio-role-lbl { font-family: var(--font-ui); font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 10px; }
+    .bio-inner p { font-size: 13.5px; color: var(--text-muted); line-height: 1.72; margin-bottom: 14px; }
+    .bio-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .bio-lnk { font-family: var(--font-ui); font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); border: 0.5px solid var(--gold-pale); padding: 5px 12px; border-radius: 20px; text-decoration: none; transition: background .2s, border-color .2s; }
+    .bio-lnk:hover { background: var(--parchment3); border-color: var(--gold); }
+
+    /* ── Sidebar ── */
+    .article-sidebar { position: sticky; top: 90px; }
+    .sb-card { background: var(--white); border: 0.5px solid var(--gold-pale); border-radius: var(--radius); overflow: hidden; margin-bottom: 18px; box-shadow: var(--shadow-sm); }
+    .sb-head { background: var(--parchment2); border-bottom: 0.5px solid var(--gold-pale); padding: 11px 16px; }
+    .sb-head span { font-family: var(--font-ui); font-size: 8.5px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); }
+    .sb-body { padding: 14px 16px; }
+    .toc-list { list-style: none; margin: 0; padding: 0; }
+    .toc-list li { border-bottom: 0.5px solid var(--gold-pale); }
+    .toc-list li:last-child { border-bottom: none; }
+    .toc-list a { display: flex; align-items: flex-start; gap: 8px; padding: 9px 2px; font-family: var(--font-ui); font-size: 10.5px; color: var(--text-muted); text-decoration: none; line-height: 1.45; transition: color .18s, padding-left .18s; }
+    .toc-list a:hover { color: var(--gold); padding-left: 4px; }
+    .toc-list a.active-toc { color: var(--gold); font-weight: 700; }
+    .toc-n { font-size: 9px; font-weight: 700; color: var(--gold); flex-shrink: 0; padding-top: 1px; }
+    .sb-cta { background: var(--ink-soft); border-radius: var(--radius); padding: 20px; margin-bottom: 18px; }
+    .sb-cta h4 { font-family: var(--font-head); font-size: 15.5px; font-weight: 600; color: var(--parchment); margin-bottom: 7px; line-height: 1.35; }
+    .sb-cta h4 em { font-style: italic; color: var(--gold); }
+    .sb-cta p { font-size: 12.5px; color: var(--text-light); line-height: 1.65; margin-bottom: 14px; }
+    .sb-cta .btn { display: block; text-align: center; }
+    .share-btns { display: flex; gap: 6px; }
+    .share-b { flex: 1; display: block; font-family: var(--font-ui); font-size: 9px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); border: 0.5px solid var(--gold-pale); border-radius: var(--radius); padding: 8px 4px; text-align: center; text-decoration: none; background: var(--white); transition: color .18s, border-color .18s, background .18s; }
+    .share-b:hover { color: var(--gold); border-color: var(--gold); background: var(--parchment2); }
+    .related-link { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 0.5px solid var(--gold-pale); text-decoration: none; color: inherit; transition: opacity .18s; }
+    .related-link:last-child { border-bottom: none; padding-bottom: 0; }
+    .related-link:hover { opacity: 0.72; }
+    .rel-icon { font-size: 18px; flex-shrink: 0; line-height: 1; }
+    .rel-title { font-family: var(--font-body); font-size: 13px; color: var(--ink-soft); line-height: 1.45; }
+    .post-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 2.8em; padding-top: 1.6em; border-top: 1px solid var(--gold-pale); flex-wrap: wrap; }
+
+    @media (max-width: 960px) {
+      .article-layout { grid-template-columns: minmax(0,1fr); gap: 44px; padding: 0 20px; }
+      .article-sidebar { position: static; }
+    }
+    @media (max-width: 680px) {
+      .article-h1 { font-size: 23px; }
+      .article-deck { font-size: 15.5px; }
+      .article-prose { font-size: 15.5px; }
+      .article-bio { flex-direction: column; gap: 14px; }
+    }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to Spot a Predatory Journal Before It Takes Your Paper",
+  "description": "They invite bachelor students to review. They promise publication in days. Here is a fifteen-minute check, and what to do if you have already submitted.",
+  "url": "https://sajjadur-rahman.com/blog-predatory-journals-guide.html",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "author": {
+    "@type": "Person",
+    "name": "Sajjadur Rahman",
+    "url": "https://sajjadur-rahman.com/about.html"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Sajjadur Rahman",
+    "url": "https://sajjadur-rahman.com"
+  },
+  "image": "https://sajjadur-rahman.com/assets/img/og-cover.jpg"
+}
+  </script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"/>
+  <link rel="icon" href="/favicon.ico" sizes="any"/>
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+  <link rel="manifest" href="/site.webmanifest"/>
+  <meta name="theme-color" content="#13251a"/>  <script type="application/ld+json">
+{
+    "@context":  "https://schema.org",
+    "@type":  "BreadcrumbList",
+    "itemListElement":  [
+                            {
+                                "@type":  "ListItem",
+                                "position":  1,
+                                "name":  "Home",
+                                "item":  "https://sajjadur-rahman.com/"
+                            },
+                            {
+                                "@type":  "ListItem",
+                                "position":  2,
+                                "name":  "Blog",
+                                "item":  "https://sajjadur-rahman.com/blog.html"
+                            },
+                            {
+                                "@type":  "ListItem",
+                                "position":  3,
+                                "name":  "How to Spot a Predatory Journal Before It Takes Your Paper",
+                                "item":  "https://sajjadur-rahman.com/blog-predatory-journals-guide.html"
+                            }
+                        ]
+}
+  </script>
+  <style id="dark-contrast">/* Lighter accent tones inside this page's dark blocks (WCAG AA) */
+    div.code-header, pre.code-pre, div.output-header, pre.output-pre, .data-table thead > tr, div.sb-cta {--on-gold:#13251a;--gold:#e0bd84;--gold-light:#ead4a8;--gold-text:#e0bd84;--text-light:#a9bcad;--text-muted:#b8c7bb;--ink-muted:#c9d6cc;--accent:#8fbf7a;--accent-light:#a9d095}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="read-progress" id="readProgress"></div>
+
+  <div id="top-bar">
+    <span data-en>Researcher · Writer · Consultant · Dhaka, Bangladesh</span>
+    <span data-bn class="bn">গবেষক · লেখক · পরামর্শদাতা · ঢাকা, বাংলাদেশ</span>
+  </div>
+
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Sajjadur <span>Rahman</span></a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="research.html">Research</a>
+        <a href="blog.html" class="active">Blog</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="nav-right">
+        <div class="lang-toggle">
+          <button class="lang-btn active" id="langEN">EN</button>
+          <button class="lang-btn" id="langBN">বাং</button>
+        </div>
+        <a href="services.html" class="btn-hire">Hire Me</a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="research.html">Research</a>
+    <a href="blog.html">Blog</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <main id="main">
+
+    <header class="article-hero">
+      <div class="container">
+        <div class="article-breadcrumb">
+          <a href="blog.html">Blog</a>
+          <span class="sep">›</span>
+          <span>Scientific Writing</span>
+        </div>
+        <h1 class="article-h1">How to Spot a <em>Predatory Journal</em> Before It Takes Your Paper</h1>
+        <p class="article-deck">They invite bachelor students to review. They promise publication in days. Here is a fifteen-minute check, and what to do if you have already submitted.</p>
+        <div class="article-meta-bar">
+          <div class="meta-author-block">
+            <div class="meta-avatar">SR</div>
+            <div>
+              <span class="meta-author-name">Sajjadur Rahman</span>
+              <span class="meta-author-role">Manuscript Editor · Stanford Writing in the Sciences · Wiley Researcher Academy</span>
+            </div>
+          </div>
+          <span class="meta-chip">December 2026</span>
+          <span class="meta-chip meta-dot">·</span>
+          <span class="meta-chip">9 min read</span>
+          <span class="meta-chip meta-dot">·</span>
+          <span class="meta-chip">Scientific Writing</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="article-wrap">
+      <div class="article-layout">
+
+        <article class="article-prose" id="articleBody">
+
+          <p>I have received several emails from journals asking me to be a reviewer. If you have your name on anything academic, you have probably had one too. They greet you as an esteemed researcher. They have heard of your valuable contribution. They would be honoured.</p>
+
+          <p>Bachelor students get these emails. Read that again slowly. A journal that calls itself peer reviewed is asking someone who has not finished a first degree to judge whether a study is sound.</p>
+
+          <p>Now turn it around. If that is who reviews for them, who will review <em>your</em> paper?</p>
+
+          <h2 id="s1">How common this is here</h2>
+
+          <p>In November 2026, <a href="https://www.thedailystar.net/news/bangladesh/news/journals-where-anyone-can-publish-anything-almost-nothing-4335346" target="_blank" rel="noopener">The Daily Star published an investigation</a> into 53 journals it identified as predatory. It found at least 681 Bangladeshi authors in them since 2017, on 263 articles. Of those, 441 came from 74 universities, and 201 were teachers. Fees started at about Tk 6,000. Some journals listed editors who had never agreed to be there.</p>
+
+          <p>Most people do not walk in knowingly. In a <a href="https://link.springer.com/article/10.1007/s10805-024-09538-3" target="_blank" rel="noopener">survey of 391 researchers in Bangladesh</a>, only 7% showed a high understanding of predatory publishing. About 9% said they had been victims as authors, and 2% as reviewers.</p>
+
+          <p>So if you are unsure about a journal, you are in the majority. Being unsure is a good place to stop and check.</p>
+
+          <h2 id="s2">What "predatory" means</h2>
+
+          <p>In 2019 a group of scholars and publishers from ten countries <a href="https://www.nature.com/articles/d41586-019-03759-y" target="_blank" rel="noopener">agreed on a definition</a>:</p>
+
+          <div class="callout-box">
+            <span class="callout-label">The 2019 consensus definition</span>
+            <p>Predatory journals and publishers are entities that prioritize self-interest at the expense of scholarship and are characterized by false or misleading information, deviation from best editorial and publication practices, a lack of transparency, and/or the use of aggressive and indiscriminate solicitation practices.</p>
+          </div>
+
+          <p>The word <em>fee</em> is not in it. Many respected open access journals charge authors, and some charge a great deal. What separates them is what happens between your payment and publication. In a proper journal, your paper can be refused, and often is.</p>
+
+          <p>The predatory offer is simple: pay me, and I will publish your paper, whatever it is.</p>
+
+          <h2 id="s3">Check a journal in fifteen minutes</h2>
+
+          <p>Do this before you submit. Do it even if a senior recommended the journal, and even if a friend's paper came out there in a week. Especially then.</p>
+
+          <p><strong>1. Find the journal yourself.</strong> Do not click the link in the email. Search the title and compare the web address with the one in a trusted index. Some criminals copy a real journal's name and ISSN onto a false site. These are called hijacked journals, and <a href="https://retractionwatch.com/the-retraction-watch-hijacked-journal-checker/" target="_blank" rel="noopener">Retraction Watch keeps a list</a> that passed 400 entries in December 2025.</p>
+
+          <p><strong>2. Check the indexing at the source.</strong> The journal's website may say "Indexed in Scopus." Go to Scopus and look.</p>
+
+          <ul class="plain-list">
+            <li><a href="https://www.scopus.com/sources" target="_blank" rel="noopener">Scopus Sources</a>: search by ISSN. Check that coverage has not been discontinued.</li>
+            <li><a href="https://mjl.clarivate.com/" target="_blank" rel="noopener">Master Journal List</a>: for Web of Science.</li>
+            <li><a href="https://doaj.org/" target="_blank" rel="noopener">DOAJ</a>: for open access journals.</li>
+            <li><a href="https://portal.issn.org/" target="_blank" rel="noopener">ISSN Portal</a>: confirms that the title and number belong together. An ISSN says nothing about quality.</li>
+          </ul>
+
+          <p><strong>3. Read three papers from the latest issue.</strong> Use the skill you already have. Is the method explained? Do the tables add up? Is a journal of engineering also publishing on poetry and poultry? If the papers are bad, yours will be sitting beside them. If you want a quick way through, here is <a href="blog-how-to-read-scientific-paper.html">how to read a paper in 20 minutes</a>.</p>
+
+          <p><strong>4. Look up two editors.</strong> Find their own university pages. Do they mention the journal? If you cannot tell, send a short email and ask. Some editors on these lists do not know they are on them.</p>
+
+          <p><strong>5. Find the fee and the review process.</strong> Both should be on the website, in plain words, before you submit. A fee that appears only after acceptance is a trap.</p>
+
+          <p><strong>6. Look at the promised time.</strong> Peer review means finding experts, waiting for them, and answering them. It takes weeks at least, and often months. "Publication within 72 hours" means nobody read it.</p>
+
+          <p><strong>7. Ask someone who publishes.</strong> Show your supervisor or a librarian the journal's address, not only its name.</p>
+
+          <p>The free <a href="https://thinkchecksubmit.org/journals/" target="_blank" rel="noopener">Think. Check. Submit.</a> checklist covers the same ground, and it is a good page to send to a junior.</p>
+
+          <h2 id="s4">Claims that sound real</h2>
+
+          <div class="data-table-wrap" tabindex="0" role="region" aria-label="Table">
+            <table class="data-table">
+              <thead><tr><th>What the website says</th><th>What it is worth</th></tr></thead>
+              <tbody>
+                <tr><td>"Indexed in Google Scholar"</td><td>Google Scholar gathers what it finds online. Nobody there judged the journal.</td></tr>
+                <tr><td>"Listed on ResearchGate / Academia.edu"</td><td>These are sites where people upload papers. They do not index journals.</td></tr>
+                <tr><td>"Impact Factor 7.8" from a name you do not know</td><td>The Journal Impact Factor comes from Clarivate. Check there. Other companies sell similar-sounding numbers.</td></tr>
+                <tr><td>"We have an ISSN and DOIs"</td><td>Both identify things. Neither one checks quality.</td></tr>
+                <tr><td>"International journal"</td><td>A word anyone may put in a title.</td></tr>
+                <tr><td>"UGC approved"</td><td>Ask for the list, the date, and which country's UGC. India has one too.</td></tr>
+                <tr><td>"Rapid peer review, 3 days"</td><td>Believe the first word.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="s5">When they want you as a reviewer</h2>
+
+          <p>This part is about us, because students are used here in two ways. We are customers, and we are also the free labour.</p>
+
+          <p>The email offers a certificate. Your name goes on the website as a reviewer, sometimes as an editorial board member. It looks good on a CV, and so people agree for the name. Many MS students, and even bachelor students, end up reviewing articles that are then published as "peer reviewed."</p>
+
+          <p>This is not good practice, and I would ask you not to do it. Peer review needs a peer. The Committee on Publication Ethics <a href="https://publicationethics.org/guidance/guideline/ethical-guidelines-peer-reviewers" target="_blank" rel="noopener">tells reviewers</a> to accept only when they have the expertise to judge the work. If you have not yet defended your own thesis, you cannot reliably tell an editor that another person's method is wrong. Somebody will trust that paper because of you: a student writing a literature review, a policy officer, a doctor.</p>
+
+          <p>COPE has also <a href="https://publicationethics.org/guidance/discussion-document/predatory-publishing" target="_blank" rel="noopener">warned</a> that predatory publishers deceive academics into serving as reviewers and board members. Your name is what they are collecting.</p>
+
+          <p>Ask yourself these before you say yes:</p>
+
+          <ul class="plain-list">
+            <li>Is the article inside the subject of my own research?</li>
+            <li>Do they know my work, or only my email address?</li>
+            <li>Did they call me "Dr." or "Professor" when I am neither?</li>
+            <li>Would the journal pass the seven checks above?</li>
+            <li>Are they offering a certificate, a discount, or a board seat?</li>
+          </ul>
+
+          <p>If you want to learn reviewing, and you should, there is a proper door. Ask your supervisor to let you help with a review they have been invited to do. They must tell the editor, and your name should be given. <a href="https://www.nature.com/articles/d41586-026-03707-7" target="_blank" rel="noopener"><em>Nature</em> runs a scheme</a> for early-career co-reviewers, and other journals have their own rules for it. You will learn more from one review done beside someone experienced than from twenty certificates.</p>
+
+          <p>And when the email comes, you can answer in one line, or not at all:</p>
+
+          <div class="callout-box">
+            <span class="callout-label">A reply you can send</span>
+            <p>Thank you for the invitation. I do not have the expertise to review this manuscript.</p>
+          </div>
+
+          <h2 id="s6">The grey area</h2>
+
+          <p>No list will do this work for you. Beall's List, the most famous one, stopped being updated by its author in 2017, and copies of it are kept by others. Some journals on such lists have improved. Some bad ones are on no list at all. Now and then a journal that is properly indexed turns bad, and the index removes it a year after your paper appeared.</p>
+
+          <p>Nor is every small local journal predatory. A department journal with an old website, slow replies, and an honest editor may be perfectly good. Poor is different from false. Dhaka University, for one, is <a href="https://www.tbsnews.net/bangladesh/education/dhaka-university-plans-major-reforms-journal-policies-meet-global-standards" target="_blank" rel="noopener">planning to bring its 39 journals up to international standards</a>, with double-blind review and a deadline for DOIs.</p>
+
+          <p>When the signs are mixed, ask one question: <em>if my paper were wrong, would anyone at this journal tell me?</em></p>
+
+          <h2 id="s7">If you have already submitted</h2>
+
+          <p>Do not panic, and do not pay to get out.</p>
+
+          <p><strong>Not yet accepted, nothing signed.</strong> Write to the editor and withdraw. Keep a copy.</p>
+
+          <div class="callout-box">
+            <span class="callout-label">Withdrawal email</span>
+            <p>I am withdrawing my manuscript, "[title]", submitted on [date]. I do not give permission for it to be published. I have not signed a copyright transfer. Please confirm in writing.</p>
+          </div>
+
+          <p><strong>Accepted, but you have not paid or signed.</strong> Withdraw in the same way. Do not sign the copyright form. If they demand a withdrawal fee, do not pay it. Save every message.</p>
+
+          <p><strong>You signed, or it is already online.</strong> This is harder. <a href="https://publicationethics.org/guidance/cope-position/withdrawing-article-predatory-journal-resubmit-elsewhere" target="_blank" rel="noopener">COPE's position</a> is that an author can withdraw up to the point of transferring copyright. Once an article is published, it needs a retraction before it can go to another journal. Tell your supervisor, and ask your university for legal advice.</p>
+
+          <p><strong>Do not quietly send it somewhere else.</strong> While the first journal holds it, that is duplicate submission, and the good journal will blame you.</p>
+
+          <p><strong>It is on your CV.</strong> Be ready to talk about it honestly. "I did not know then, and this is how I check now" is a respectable answer. My <a href="blog-academic-cv-guide.html">academic CV guide</a> covers how to list publications.</p>
+
+          <h2 id="s8">One page to keep</h2>
+
+          <p>Before you submit:</p>
+
+          <ul class="checklist">
+            <li><span class="ck-box">✓</span><div>I found the journal myself, not through an email link.</div></li>
+            <li><span class="ck-box">✓</span><div>I checked its indexing on the index's own website.</div></li>
+            <li><span class="ck-box">✓</span><div>Title, ISSN, and web address all match.</div></li>
+            <li><span class="ck-box">✓</span><div>It is not on the hijacked journal list.</div></li>
+            <li><span class="ck-box">✓</span><div>I read three recent papers and I would cite them.</div></li>
+            <li><span class="ck-box">✓</span><div>I confirmed at least two editors.</div></li>
+            <li><span class="ck-box">✓</span><div>The fee is stated publicly, and I know when it is due.</div></li>
+            <li><span class="ck-box">✓</span><div>The review time is believable.</div></li>
+            <li><span class="ck-box">✓</span><div>Someone who publishes has looked at it.</div></li>
+          </ul>
+
+          <p>If two of these fail, choose another journal. Your paper took a year or more. It can wait another week.</p>
+
+          <div class="article-ornament">— ❧ —</div>
+
+          <div class="article-tags">
+            <a href="blog.html" class="a-tag">Predatory Journals</a>
+            <a href="blog.html" class="a-tag">Peer Review</a>
+            <a href="blog.html" class="a-tag">Publishing</a>
+            <a href="blog.html" class="a-tag">Research Ethics</a>
+            <a href="blog.html" class="a-tag">Scopus</a>
+            <a href="blog.html" class="a-tag">Bangladesh</a>
+          </div>
+
+          <div class="post-nav">
+            <a href="blog-ai-in-your-thesis.html" class="btn btn-outline">← Using AI in Your Thesis</a>
+            <a href="blog-how-to-read-scientific-paper.html" class="btn btn-gold">Read a Paper in 20 Minutes →</a>
+          </div>
+
+          <!-- Author bio -->
+          <div class="article-bio">
+            <div class="bio-avatar-lg">SR</div>
+            <div class="bio-inner">
+              <h4>Sajjadur Rahman</h4>
+              <span class="bio-role-lbl">Manuscript Editor · MSc Researcher · University of Dhaka</span>
+              <p>NST Fellow and active researcher certified in scientific communication through Stanford Writing in the Sciences and the Wiley Researcher Academy. Edits research papers across the natural and applied sciences for grammar, structure, tone, and journal formatting. Based in Dhaka, Bangladesh.</p>
+              <div class="bio-links">
+                <a href="services.html#manuscript" class="bio-lnk">Manuscript Editing</a>
+                <a href="blog-imrad-explained.html" class="bio-lnk">IMRaD Guide</a>
+                <a href="blog-grammar-mistakes-south-asian.html" class="bio-lnk">Grammar Guide</a>
+                <a href="contact.html" class="bio-lnk">Contact</a>
+              </div>
+            </div>
+          </div>
+
+        </article>
+
+        <!-- SIDEBAR -->
+        <aside class="article-sidebar">
+
+          <div class="sb-card">
+            <div class="sb-head"><span>In This Article</span></div>
+            <div class="sb-body">
+              <ol class="toc-list">
+                <li><a href="#s1" class="toc-link"><span class="toc-n">–</span>How common this is here</a></li>
+                <li><a href="#s2" class="toc-link"><span class="toc-n">–</span>What “predatory” means</a></li>
+                <li><a href="#s3" class="toc-link"><span class="toc-n">–</span>The fifteen-minute check</a></li>
+                <li><a href="#s4" class="toc-link"><span class="toc-n">–</span>Claims that sound real</a></li>
+                <li><a href="#s5" class="toc-link"><span class="toc-n">–</span>When they want a reviewer</a></li>
+                <li><a href="#s6" class="toc-link"><span class="toc-n">–</span>The grey area</a></li>
+                <li><a href="#s7" class="toc-link"><span class="toc-n">–</span>If you already submitted</a></li>
+                <li><a href="#s8" class="toc-link"><span class="toc-n">–</span>One page to keep</a></li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="sb-cta">
+            <h4>Submitting your <em>first paper?</em></h4>
+            <p>I edit manuscripts for structure, tone, and journal formatting before you send them to a journal you have checked.</p>
+            <a href="services.html#manuscript" class="btn btn-gold">Manuscript Editing →</a>
+          </div>
+
+          <!-- Share -->
+          <div class="sb-card">
+            <div class="sb-head"><span>Share This Post</span></div>
+            <div class="sb-body">
+              <div class="share-btns">
+                <a class="share-b" href="https://wa.me/?text=How%20to%20Spot%20a%20Predatory%20Journal%20Before%20It%20Takes%20Your%20Paper%20https%3A%2F%2Fsajjadur-rahman.com%2Fblog-predatory-journals-guide.html" target="_blank" rel="noopener">WhatsApp</a>
+                <a class="share-b" href="https://twitter.com/intent/tweet?text=How%20to%20Spot%20a%20Predatory%20Journal%20Before%20It%20Takes%20Your%20Paper&amp;url=https%3A%2F%2Fsajjadur-rahman.com%2Fblog-predatory-journals-guide.html" target="_blank" rel="noopener">X / Twitter</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Related posts -->
+          <div class="sb-card">
+            <div class="sb-head"><span>Related Posts</span></div>
+            <div class="sb-body">
+              <a href="blog-ai-in-your-thesis.html" class="related-link">
+                <span class="rel-icon">🤖</span>
+                <span class="rel-title">Using AI in your thesis: what helps and what crosses the line</span>
+              </a>
+              <a href="blog-how-to-read-scientific-paper.html" class="related-link">
+                <span class="rel-icon">📖</span>
+                <span class="rel-title">How to read a scientific paper when you have 20 minutes</span>
+              </a>
+              <a href="blog-imrad-explained.html" class="related-link">
+                <span class="rel-icon">📝</span>
+                <span class="rel-title">IMRaD explained: how to structure a research paper</span>
+              </a>
+              <a href="blog-abstract-writing-guide.html" class="related-link">
+                <span class="rel-icon">✍️</span>
+                <span class="rel-title">How to write an abstract, with a template</span>
+              </a>
+            </div>
+          </div>
+
+        </aside>
+
+      </div>
+    </div>
+
+  </main>
+
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="logo">Sajjadur <span>Rahman</span></div>
+          <p data-en>MSc Researcher · Soil, Water &amp; Environment · University of Dhaka. Offering scientific writing, data analysis, IELTS tutoring, and CV development services.</p>
+          <p data-bn class="bn">এমএস গবেষক · মৃত্তিকা, পানি ও পরিবেশ · ঢাকা বিশ্ববিদ্যালয়।</p>
+          <div class="footer-social">
+            <a href="https://wa.me/8801941582285" title="WhatsApp">💬</a>
+            <a href="mailto:info@sajjadur-rahman.com" title="Email">✉️</a>
+            <a href="https://www.researchgate.net/profile/Sajjadur-Rahman-6" title="ResearchGate" target="_blank" rel="noopener">🔬</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4 data-en>Pages</h4>
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="services.html">Services</a>
+          <a href="research.html">Research</a>
+          <a href="blog.html">Blog</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4 data-en>Services</h4>
+          <a href="services.html">Manuscript Editing</a>
+          <a href="services.html">Data Analysis</a>
+          <a href="services.html">Thesis Consultation</a>
+          <a href="services.html">IELTS Tutoring</a>
+          <a href="services.html">CV Development</a>
+          <a href="services.html">Research Proposals</a>
+          <a href="services.html">Soil Consulting</a>
+        </div>
+        <div class="footer-col">
+          <h4 data-en>Contact</h4>
+          <a href="mailto:info@sajjadur-rahman.com">info@sajjadur-rahman.com</a>
+          <a href="mailto:services@sajjadur-rahman.com">services@sajjadur-rahman.com</a>
+          <a href="https://wa.me/8801941582285">WhatsApp: +880 1941-582285</a>
+          <a href="#" data-en>Dhaka, Bangladesh</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span class="js-year">2026</span> Sajjadur Rahman · sajjadur-rahman.com</p>
+        <p data-en>University of Dhaka · BCSIR · DUNTC</p>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/8801941582285" class="wa-float" title="Chat on WhatsApp" target="_blank" rel="noopener">💬</a>
+  <script src="assets/js/main.js?v=20261220"></script>
+
+  <script>
+    const bar  = document.getElementById('readProgress');
+    const body = document.getElementById('articleBody');
+    window.addEventListener('scroll', () => {
+      if (!body) return;
+      const top = body.getBoundingClientRect().top + window.scrollY;
+      const pct = Math.min(100, Math.max(0, ((window.scrollY - top) / body.offsetHeight) * 100));
+      bar.style.width = pct + '%';
+    }, { passive: true });
+
+    const tocLinks = document.querySelectorAll('.toc-link');
+    tocLinks.forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) {
+          window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 96, behavior: 'smooth' });
+          history.pushState(null, '', link.getAttribute('href'));
+        }
+      });
+    });
+
+    const sectionIds = ['s1','s2','s3','s4','s5','s6','s7','s8'];
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          tocLinks.forEach(l => l.classList.remove('active-toc'));
+          const active = document.querySelector('.toc-link[href="#' + entry.target.id + '"]');
+          if (active) active.classList.add('active-toc');
+        }
+      });
+    }, { rootMargin: '-80px 0px -60% 0px' });
+    sectionIds.forEach(id => { const el = document.getElementById(id); if (el) observer.observe(el); });
+  </script>
+
+</body>
+</html>

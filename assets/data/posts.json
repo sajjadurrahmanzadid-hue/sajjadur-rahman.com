@@ -1,5 +1,90 @@
 [
   {
+    "slug": "ai-in-your-thesis",
+    "file": "blog-ai-in-your-thesis.html",
+    "title_en": "Using AI in Your Thesis: What Helps, What Crosses the Line, and How to Disclose It",
+    "title_bn": "থিসিসে AI ব্যবহার: কোনটা সাহায্য, কোনটা সীমা লঙ্ঘন, আর কীভাবে জানাবেন",
+    "date": "2026-12-22",
+    "category_en": "Scientific Writing",
+    "category_bn": "বৈজ্ঞানিক লেখা",
+    "excerpt_en": "A practical guide to AI in your thesis: safe uses, invented data and references, AI detectors, publisher rules, and disclosure statements you can copy.",
+    "excerpt_bn": "থিসিসে AI কোথায় কাজে লাগে, কোথায় থামতে হবে, বানানো তথ্য ও রেফারেন্স কীভাবে ধরবেন, প্রকাশকদের নিয়ম, এবং কপি করার মতো ডিসক্লোজার স্টেটমেন্ট।",
+    "tags_en": [
+      "AI in Research",
+      "Thesis Writing",
+      "Research Ethics",
+      "AI Disclosure",
+      "ChatGPT",
+      "Bangladesh"
+    ],
+    "tags_bn": [
+      "গবেষণায় AI",
+      "থিসিস লেখা",
+      "গবেষণা নৈতিকতা",
+      "বাংলাদেশ"
+    ],
+    "featured": true,
+    "status": "published",
+    "read_time_min": 11
+  },
+  {
+    "slug": "predatory-journals-guide",
+    "file": "blog-predatory-journals-guide.html",
+    "title_en": "How to Spot a Predatory Journal Before It Takes Your Paper",
+    "title_bn": "প্রিডেটরি জার্নাল চিনবেন কীভাবে, পেপার জমা দেওয়ার আগেই",
+    "date": "2026-12-22",
+    "category_en": "Scientific Writing",
+    "category_bn": "বৈজ্ঞানিক লেখা",
+    "excerpt_en": "A fifteen-minute check for predatory journals: indexing, editors, fees, fake claims, reviewer invitations for students, and what to do if you already submitted.",
+    "excerpt_bn": "প্রিডেটরি জার্নাল চেনার পনেরো মিনিটের যাচাই: ইনডেক্সিং, সম্পাদক, ফি, ভুয়া দাবি, শিক্ষার্থীদের রিভিউয়ার বানানো, এবং ইতিমধ্যে জমা দিয়ে ফেললে কী করবেন।",
+    "tags_en": [
+      "Predatory Journals",
+      "Peer Review",
+      "Publishing",
+      "Research Ethics",
+      "Scopus",
+      "Bangladesh"
+    ],
+    "tags_bn": [
+      "প্রিডেটরি জার্নাল",
+      "পিয়ার রিভিউ",
+      "প্রকাশনা",
+      "বাংলাদেশ"
+    ],
+    "featured": true,
+    "status": "published",
+    "read_time_min": 9
+  },
+  {
+    "slug": "beyond-bcs-environmental-science-careers",
+    "file": "blog-beyond-bcs-environmental-science-careers.html",
+    "title_en": "Beyond BCS: Careers for Environmental, Soil, and Water Science Graduates in Bangladesh",
+    "title_bn": "বিসিএসের বাইরে: পরিবেশ, মৃত্তিকা ও পানি বিজ্ঞান স্নাতকদের ক্যারিয়ার",
+    "date": "2026-12-22",
+    "category_en": "Scholarships & Career",
+    "category_bn": "বৃত্তি ও ক্যারিয়ার",
+    "excerpt_en": "Which jobs accept environmental, soil, and water science degrees in Bangladesh: SRDI, BCS Forest, factories, consulting, NGOs, and a final-year plan.",
+    "excerpt_bn": "কোন চাকরিতে পরিবেশ, মৃত্তিকা ও পানি বিজ্ঞানের ডিগ্রি গ্রহণযোগ্য, কোনটায় নয়: SRDI, বিসিএস বন, কারখানা, কনসালটিং, এনজিও, এবং শেষ বর্ষের একটি পরিকল্পনা।",
+    "tags_en": [
+      "Careers",
+      "Environmental Science",
+      "Soil Science",
+      "Water",
+      "BCS",
+      "Bangladesh Jobs"
+    ],
+    "tags_bn": [
+      "ক্যারিয়ার",
+      "পরিবেশ বিজ্ঞান",
+      "মৃত্তিকা বিজ্ঞান",
+      "বিসিএস",
+      "বাংলাদেশ"
+    ],
+    "featured": true,
+    "status": "published",
+    "read_time_min": 11
+  },
+  {
     "slug": "ielts-complete-guide-bangladesh",
     "file": "blog-ielts-complete-guide-bangladesh.html",
     "title_en": "The Complete IELTS Guide for Bangladeshi Candidates (2026)",
