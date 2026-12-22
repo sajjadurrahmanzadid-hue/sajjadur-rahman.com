@@ -1,0 +1,39 @@
+name: Update blog counts
+
+# Once a week, reads the Bengali blog's view and post counts from Blogger
+# and updates the numbers on the home page and the Blog page.
+# To run it by hand: Actions > Update blog counts > Run workflow.
+
+on:
+  schedule:
+    - cron: "17 21 * * 0"   # Mondays, 3:17 am in Dhaka
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: blog-counts
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Read the counts and update the pages
+        run: python3 tools/update_blog_counts.py
+      - name: Save the change and republish the site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet; then
+            echo "The numbers have not changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update blog view and post counts" index.html blog.html
+          git pull --rebase
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"
