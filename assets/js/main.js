@@ -113,6 +113,11 @@ document.addEventListener('DOMContentLoaded', () => {
           headers: { 'Accept': 'application/json' }
         });
         if (res.ok) {
+          // Count only enquiries that were really delivered
+          trackEvent('contact_form_submit', {
+            event_category: 'contact',
+            event_label: 'formspree'
+          });
           btn.textContent = '✅ Sent!';
           form.reset();
           setTimeout(() => { btn.textContent = orig; btn.disabled = false; }, 3000);
@@ -184,18 +189,6 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
   });
-
-  // Contact form success — adds event to existing submit handler output
-  const formEl = document.getElementById('contactForm');
-  if (formEl) {
-    formEl.addEventListener('submit', () => {
-      // Fires alongside the existing handler; gtag queues safely
-      trackEvent('contact_form_submit', {
-        event_category: 'contact',
-        event_label: 'formspree'
-      });
-    });
-  }
 
 });
 

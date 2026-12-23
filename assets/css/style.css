@@ -578,7 +578,8 @@ button, input, textarea, select { font-family: inherit; }
   padding-bottom: 8px;
   margin-bottom: 14px;
 }
-.footer-col a {
+.footer-col a,
+.footer-col .footer-place {
   display: block;
   font-size: 13px;
   color: var(--text-light);
@@ -640,9 +641,10 @@ button, input, textarea, select { font-family: inherit; }
 /* ═══════════════════════════════════════════════════
    BILINGUAL — Bengali language class
    ═══════════════════════════════════════════════════ */
-[data-bn] { display: none; }
+html:not(.lang-bn) [data-bn] { display: none; }
 .lang-bn [data-en] { display: none; }
 .lang-bn [data-bn] { display: revert; }
+.lang-bn .footer-col [data-bn] { display: block; }
 .bn { font-family: var(--font-bn) !important; }
 
 /* ═══════════════════════════════════════════════════

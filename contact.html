@@ -1,20 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!--
-    ╔══════════════════════════════════════════════╗
-    ║  sajjadur-rahman.com — contact.html          ║
-    ║  STATUS TRACKER                              ║
-    ║  style.css     ✅ Done                       ║
-    ║  main.js       ✅ Done                       ║
-    ║  index.html    ✅ Done                       ║
-    ║  about.html    ✅ Done                       ║
-    ║  services.html ✅ Done                       ║
-    ║  research.html ✅ Done                       ║
-    ║  blog.html     ✅ Done                       ║
-    ║  contact.html  ✅ Done  ← ALL PAGES COMPLETE ║
-    ╚══════════════════════════════════════════════╝
-  -->
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <meta name="description" content="Contact Sajjadur Rahman by WhatsApp, email or the contact form about manuscript editing, data analysis, thesis help, IELTS tutoring or CV writing."/>
@@ -59,7 +45,7 @@
     gtag("config", "G-TFCD42G87F");
   </script>
   <!-- End Google Analytics -->
-  <link rel="stylesheet" href="assets/css/style.css?v=20261220"/>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261223"/>
   <style>
 
     /* ══════════════════════════════════
@@ -333,6 +319,7 @@
       transition: transform .22s var(--ease), box-shadow .22s var(--ease);
       display: block;
     }
+    .profile-card { min-width: 0; overflow-wrap: anywhere; }
     .profile-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
     .profile-card .pc-icon { font-size: 28px; margin-bottom: 10px; display: block; }
     .profile-card h4 {
@@ -401,7 +388,9 @@
       .contact-layout { grid-template-columns: 1fr; }
       .profiles-grid { grid-template-columns: repeat(2, 1fr); }
     }
+    .contact-split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
     @media (max-width: 680px) {
+      .contact-split { grid-template-columns: 1fr; gap: 28px; }
       .form-row-2 { grid-template-columns: 1fr; }
       .contact-form { padding: 22px 18px; }
       .profiles-grid { grid-template-columns: repeat(2, 1fr); }
@@ -662,7 +651,7 @@
           <a href="https://www.researchgate.net/profile/Sajjadur-Rahman-6"
              class="profile-card" target="_blank" rel="noopener">
             <span class="pc-icon">🔬</span>
-            <h4>ResearchGate</h4>
+            <h4 aria-level="3">ResearchGate</h4>
             <p>Research profile, publications, and conference papers</p>
             <span class="profile-handle">Sajjadur-Rahman-6</span>
           </a>
@@ -670,7 +659,7 @@
           <a href="https://orcid.org/0009-0004-5985-8105"
              class="profile-card" target="_blank" rel="noopener">
             <span class="pc-icon">🆔</span>
-            <h4>ORCID</h4>
+            <h4 aria-level="3">ORCID</h4>
             <p>Persistent researcher identifier and publication record</p>
             <span class="profile-handle">0009-0004-5985-8105</span>
           </a>
@@ -678,7 +667,7 @@
           <a href="https://linkedin.com/in/sajjadurrahman68"
              class="profile-card" target="_blank" rel="noopener">
             <span class="pc-icon">💼</span>
-            <h4>LinkedIn</h4>
+            <h4 aria-level="3">LinkedIn</h4>
             <p>Professional profile, experience, and recommendations</p>
             <span class="profile-handle">/in/sajjadurrahman68</span>
           </a>
@@ -686,7 +675,7 @@
           <a href="https://bangla.sajjadur-rahman.com"
              class="profile-card" target="_blank" rel="noopener">
             <span class="pc-icon">✍️</span>
-            <h4>Blogger</h4>
+            <h4 aria-level="3">Blogger</h4>
             <p>Bengali blog — চিন্তা, গল্প, ইতিহাস, বিজ্ঞান</p>
             <span class="profile-handle">bangla.sajjadur-rahman.com</span>
           </a>
@@ -737,7 +726,7 @@
          ════════════════════════ -->
     <div style="background:var(--ink-soft);padding:56px 0;" class="reveal on-dark">
       <div class="container">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;">
+        <div class="contact-split">
           <div>
             <span style="font-family:var(--font-ui);font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:10px;">Still Not Sure?</span>
             <h2 style="font-family:var(--font-head);font-size:28px;font-weight:600;color:var(--parchment);line-height:1.2;margin-bottom:10px;">See the full list of<br/><em style="color:var(--gold);">services and pricing.</em></h2>
@@ -790,7 +779,7 @@
           </div>
         </div>
         <div class="footer-col">
-          <h4>Pages</h4>
+          <h4 aria-level="3">Pages</h4>
           <a href="index.html">Home</a>
           <a href="about.html">About</a>
           <a href="services.html">Services</a>
@@ -799,7 +788,7 @@
           <a href="contact.html">Contact</a>
         </div>
         <div class="footer-col">
-          <h4>Services</h4>
+          <h4 aria-level="3">Services</h4>
           <a href="services.html">Manuscript Editing</a>
           <a href="services.html">Data Analysis</a>
           <a href="services.html">Thesis Consultation</a>
@@ -809,11 +798,11 @@
           <a href="services.html">Soil Consulting</a>
         </div>
         <div class="footer-col">
-          <h4>Contact</h4>
+          <h4 aria-level="3">Contact</h4>
           <a href="mailto:info@sajjadur-rahman.com">info@sajjadur-rahman.com</a>
           <a href="mailto:services@sajjadur-rahman.com">services@sajjadur-rahman.com</a>
           <a href="https://wa.me/8801941582285">WhatsApp: +880 1941-582285</a>
-          <a href="#">Dhaka, Bangladesh</a>
+          <span class="footer-place">Dhaka, Bangladesh</span>
         </div>
       </div>
       <div class="footer-bottom">
@@ -824,7 +813,7 @@
   </footer>
 
   <a href="https://wa.me/8801941582285" class="wa-float" title="Chat on WhatsApp" target="_blank" rel="noopener">💬</a>
-  <script src="assets/js/main.js?v=20261220"></script>
+  <script src="assets/js/main.js?v=20261223"></script>
 
 </body>
 </html>

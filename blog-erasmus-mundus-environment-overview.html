@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&amp;family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;family=Noto+Sans+Bengali:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261220"/>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261223"/>
   <style>
     /* HERO */
     .post-hero{background:var(--ink-soft);padding:64px 0 56px;position:relative;overflow:hidden}
@@ -105,6 +105,7 @@
     .sc-links a{display:block;font-size:12.5px;color:var(--ink-soft);text-decoration:none;padding:8px 0;border-bottom:.5px solid var(--parchment3);line-height:1.4;transition:color .2s}
     .sc-links a:last-child{border-bottom:none;padding-bottom:0}
     .sc-links a:hover{color:var(--gold)}
+    .prog-acronym{scroll-margin-top:110px}
     .sc-cat{font-family:var(--font-ui);font-size:8px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-light);display:block;margin-bottom:2px}
     .sc-links a:hover .sc-cat{color:var(--gold)}
     .sc-current{color:var(--gold)!important;font-weight:600}
@@ -279,7 +280,7 @@
             <div class="prog-header">
               <span class="prog-num">01</span>
               <div class="prog-titles">
-                <span class="prog-acronym">IMSOGLO</span>
+                <span class="prog-acronym" id="prog-imsoglo">IMSOGLO</span>
                 <span class="prog-fullname">International Master of Science in Soils and Global Change</span>
               </div>
             </div>
@@ -300,7 +301,7 @@
             <div class="prog-header">
               <span class="prog-num">02</span>
               <div class="prog-titles">
-                <span class="prog-acronym">ECT+</span>
+                <span class="prog-acronym" id="prog-ect">ECT+</span>
                 <span class="prog-fullname">Environmental Contamination and Toxicology</span>
               </div>
             </div>
@@ -321,7 +322,7 @@
             <div class="prog-header">
               <span class="prog-num">03</span>
               <div class="prog-titles">
-                <span class="prog-acronym">MESPOM</span>
+                <span class="prog-acronym" id="prog-mespom">MESPOM</span>
                 <span class="prog-fullname">Environmental Sciences, Policy and Management</span>
               </div>
             </div>
@@ -337,7 +338,7 @@
             <div class="prog-header">
               <span class="prog-num">04</span>
               <div class="prog-titles">
-                <span class="prog-acronym">MERGED</span>
+                <span class="prog-acronym" id="prog-merged">MERGED</span>
                 <span class="prog-fullname">Master of Science in Global Environment and Development</span>
               </div>
             </div>
@@ -358,7 +359,7 @@
             <div class="prog-header">
               <span class="prog-num">05</span>
               <div class="prog-titles">
-                <span class="prog-acronym">FLOODRisk</span>
+                <span class="prog-acronym" id="prog-floodrisk">FLOODRisk</span>
                 <span class="prog-fullname">Erasmus Mundus in Flood Risk Management</span>
               </div>
             </div>
@@ -374,7 +375,7 @@
             <div class="prog-header">
               <span class="prog-num">06</span>
               <div class="prog-titles">
-                <span class="prog-acronym">GroundwatCh</span>
+                <span class="prog-acronym" id="prog-groundwatch">GroundwatCh</span>
                 <span class="prog-fullname">Joint Master in Groundwater and Global Change</span>
               </div>
             </div>
@@ -394,7 +395,7 @@
             <div class="prog-header">
               <span class="prog-num">07</span>
               <div class="prog-titles">
-                <span class="prog-acronym">SUFONAMA</span>
+                <span class="prog-acronym" id="prog-sufonama">SUFONAMA</span>
                 <span class="prog-fullname">Sustainable Forest and Nature Management</span>
               </div>
             </div>
@@ -410,7 +411,7 @@
             <div class="prog-header">
               <span class="prog-num">08</span>
               <div class="prog-titles">
-                <span class="prog-acronym">PlantHealth</span>
+                <span class="prog-acronym" id="prog-planthealth">PlantHealth</span>
                 <span class="prog-fullname">Plant Health in Sustainable Cropping Systems</span>
               </div>
             </div>
@@ -476,14 +477,14 @@
           <div class="sc-head">8 programmes at a glance</div>
           <div class="sc-body">
             <div class="sc-links">
-              <a href="#"><span class="sc-cat">Soil Science</span>IMSOGLO: Soils and Global Change</a>
-              <a href="#"><span class="sc-cat">Ecotoxicology</span>ECT+; Environmental Contamination</a>
-              <a href="#"><span class="sc-cat">Environment &amp; Policy</span>MESPOM; Env. Sciences, Policy</a>
-              <a href="#"><span class="sc-cat">Environment &amp; Development</span>MERGED: Global Environment</a>
-              <a href="#"><span class="sc-cat">Water &amp; Disaster Risk</span>FLOODRisk: Flood Risk Management</a>
-              <a href="#"><span class="sc-cat">Water Science</span>GroundwatCh: Groundwater</a>
-              <a href="#"><span class="sc-cat">Forestry &amp; Land</span>SUFONAMA: Forest Management</a>
-              <a href="#"><span class="sc-cat">Agriculture &amp; Crops</span>PlantHealth: Crop Systems</a>
+              <a href="#prog-imsoglo"><span class="sc-cat">Soil Science</span>IMSOGLO: Soils and Global Change</a>
+              <a href="#prog-ect"><span class="sc-cat">Ecotoxicology</span>ECT+; Environmental Contamination</a>
+              <a href="#prog-mespom"><span class="sc-cat">Environment &amp; Policy</span>MESPOM; Env. Sciences, Policy</a>
+              <a href="#prog-merged"><span class="sc-cat">Environment &amp; Development</span>MERGED: Global Environment</a>
+              <a href="#prog-floodrisk"><span class="sc-cat">Water &amp; Disaster Risk</span>FLOODRisk: Flood Risk Management</a>
+              <a href="#prog-groundwatch"><span class="sc-cat">Water Science</span>GroundwatCh: Groundwater</a>
+              <a href="#prog-sufonama"><span class="sc-cat">Forestry &amp; Land</span>SUFONAMA: Forest Management</a>
+              <a href="#prog-planthealth"><span class="sc-cat">Agriculture &amp; Crops</span>PlantHealth: Crop Systems</a>
             </div>
           </div>
         </div>
@@ -570,7 +571,7 @@
           </div>
         </div>
         <div class="footer-col">
-          <h4 data-en>Pages</h4><h4 data-bn class="bn">পাতাসমূহ</h4>
+          <h4 data-en aria-level="3">Pages</h4><h4 data-bn class="bn" aria-level="3">পাতাসমূহ</h4>
           <a href="index.html" data-en>Home</a><a href="index.html" data-bn class="bn">প্রচ্ছদ</a>
           <a href="about.html" data-en>About</a><a href="about.html" data-bn class="bn">পরিচিতি</a>
           <a href="services.html" data-en>Services</a><a href="services.html" data-bn class="bn">সেবাসমূহ</a>
@@ -579,7 +580,7 @@
           <a href="contact.html" data-en>Contact</a><a href="contact.html" data-bn class="bn">যোগাযোগ</a>
         </div>
         <div class="footer-col">
-          <h4 data-en>Services</h4><h4 data-bn class="bn">সেবাসমূহ</h4>
+          <h4 data-en aria-level="3">Services</h4><h4 data-bn class="bn" aria-level="3">সেবাসমূহ</h4>
           <a href="services.html" data-en>Manuscript Editing</a><a href="services.html" data-bn class="bn">পাণ্ডুলিপি সম্পাদনা</a>
           <a href="services.html" data-en>Data Analysis</a><a href="services.html" data-bn class="bn">ডেটা বিশ্লেষণ</a>
           <a href="services.html" data-en>Thesis Consultation</a><a href="services.html" data-bn class="bn">থিসিস পরামর্শ</a>
@@ -588,12 +589,12 @@
           <a href="services.html" data-en>Research Proposals</a><a href="services.html" data-bn class="bn">গবেষণা প্রস্তাব</a>
         </div>
         <div class="footer-col">
-          <h4 data-en>Contact</h4><h4 data-bn class="bn">যোগাযোগ</h4>
+          <h4 data-en aria-level="3">Contact</h4><h4 data-bn class="bn" aria-level="3">যোগাযোগ</h4>
           <a href="mailto:info@sajjadur-rahman.com">info@sajjadur-rahman.com</a>
           <a href="mailto:services@sajjadur-rahman.com">services@sajjadur-rahman.com</a>
           <a href="https://wa.me/8801941582285">WhatsApp: +880 1941-582285</a>
-          <a href="#" data-en>Dhaka, Bangladesh</a>
-          <a href="#" data-bn class="bn">ঢাকা, বাংলাদেশ</a>
+          <span data-en class="footer-place">Dhaka, Bangladesh</span>
+          <span data-bn class="footer-place bn">ঢাকা, বাংলাদেশ</span>
         </div>
       </div>
       <div class="footer-bottom">
@@ -605,6 +606,6 @@
   </footer>
 
   <a href="https://wa.me/8801941582285" class="wa-float" title="Chat on WhatsApp" target="_blank">💬</a>
-  <script src="assets/js/main.js?v=20261220"></script>
+  <script src="assets/js/main.js?v=20261223"></script>
 </body>
 </html>

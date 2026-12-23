@@ -1,20 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!--
-    ╔══════════════════════════════════════════════╗
-    ║  sajjadur-rahman.com — blog.html             ║
-    ║  STATUS TRACKER                              ║
-    ║  style.css     ✅ Done                       ║
-    ║  main.js       ✅ Done                       ║
-    ║  index.html    ✅ Done                       ║
-    ║  about.html    ✅ Done                       ║
-    ║  services.html ✅ Done                       ║
-    ║  research.html ✅ Done                       ║
-    ║  blog.html     ✅ Done                       ║
-    ║  contact.html  🔲 Queued                     ║
-    ╚══════════════════════════════════════════════╝
-  -->
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <meta name="description" content="Guides on scientific writing, data analysis in R, soil and nitrogen research, IELTS preparation and scholarships, written for researchers in Bangladesh."/>
@@ -55,7 +41,7 @@
     gtag("config", "G-TFCD42G87F");
   </script>
   <!-- End Google Analytics -->
-  <link rel="stylesheet" href="assets/css/style.css?v=20261220"/>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261223"/>
   <style>
 
     /* ══════════════════════════════════
@@ -528,6 +514,8 @@
       gap: 48px;
       align-items: center;
     }
+    .blog-cta-inner > * { min-width: 0; }
+    .bci-link > div { min-width: 0; overflow-wrap: anywhere; }
     .bci-text h2 {
       font-family: var(--font-head);
       font-size: 30px;
@@ -1965,7 +1953,7 @@
           </div>
         </div>
         <div class="footer-col">
-          <h4>Pages</h4>
+          <h4 aria-level="3">Pages</h4>
           <a href="index.html">Home</a>
           <a href="about.html">About</a>
           <a href="services.html">Services</a>
@@ -1974,7 +1962,7 @@
           <a href="contact.html">Contact</a>
         </div>
         <div class="footer-col">
-          <h4>Services</h4>
+          <h4 aria-level="3">Services</h4>
           <a href="services.html">Manuscript Editing</a>
           <a href="services.html">Data Analysis</a>
           <a href="services.html">Thesis Consultation</a>
@@ -1984,11 +1972,11 @@
           <a href="services.html">Soil Consulting</a>
         </div>
         <div class="footer-col">
-          <h4>Contact</h4>
+          <h4 aria-level="3">Contact</h4>
           <a href="mailto:info@sajjadur-rahman.com">info@sajjadur-rahman.com</a>
           <a href="mailto:services@sajjadur-rahman.com">services@sajjadur-rahman.com</a>
           <a href="https://wa.me/8801941582285">WhatsApp: +880 1941-582285</a>
-          <a href="#">Dhaka, Bangladesh</a>
+          <span class="footer-place">Dhaka, Bangladesh</span>
         </div>
       </div>
       <div class="footer-bottom">
@@ -1999,7 +1987,7 @@
   </footer>
 
   <a href="https://wa.me/8801941582285" class="wa-float" title="Chat on WhatsApp" target="_blank" rel="noopener">💬</a>
-  <script src="assets/js/main.js?v=20261220"></script>
+  <script src="assets/js/main.js?v=20261223"></script>
 
   <script>
   /* Topic chooser: filters the post cards. The choice lives in the address (blog.html#ielts), so it can be linked and the Back button works. */
