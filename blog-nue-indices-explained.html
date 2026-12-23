@@ -557,7 +557,7 @@
   "description": "AE, RE, PE, NHI — the four nitrogen use efficiency indices every agricultural researcher needs to know. Formulas, meanings, a worked example, and the relationship between them.",
   "url": "https://sajjadur-rahman.com/blog-nue-indices-explained.html",
   "datePublished": "2026-06-07",
-  "dateModified": "2026-06-07",
+  "dateModified": "2026-12-23",
   "author": {
     "@type": "Person",
     "name": "Sajjadur Rahman",
@@ -694,7 +694,7 @@
         <!-- ─── PROSE ─── -->
         <article class="article-prose" id="articleBody">
 
-          <p>In every fertilizer experiment I run, whether the BBCU slow-release study for my MSc thesis or the nano-urea pot experiment at DUNTC, I compute four efficiency indices on the final dataset. They are abbreviated AE, RE, PE, and NHI. Together, they form a diagnostic framework: not just whether a fertilizer worked, but <em>how</em> it worked, <em>where</em> the nitrogen went, and <em>which part of the plant-soil system</em> was responsible for whatever result you got.</p>
+          <p>In a fertilizer experiment with a crop, such as my nano-urea pot experiment on wheat at DUNTC, I compute four efficiency indices on the final dataset. They are abbreviated AE, RE, PE, and NHI. Together, they form a diagnostic framework: not just whether a fertilizer worked, but <em>how</em> it worked, <em>where</em> the nitrogen went, and <em>which part of the plant-soil system</em> was responsible for whatever result you got.</p>
 
           <p>If you are writing a thesis, preparing a manuscript, or analysing experimental data involving nitrogen fertilizers, you will encounter these indices. This post explains each one from first principles, shows the formulas, works through a complete numerical example, and reveals the mathematical relationship that links all four together, which is what most textbooks skip over.</p>
 
@@ -829,7 +829,7 @@
 
           <p>NHI is the one index that is computed <strong>per treatment independently</strong>, not as a difference from the control. You simply divide the nitrogen in the grain by the total nitrogen in grain plus straw. For rice, typical values are 0.55–0.70 (55–70%), meaning 55 to 70% of the plant's nitrogen ends up in the grain and the rest remains in the straw and stems.</p>
 
-          <p>NHI is useful for detecting whether a fertilizer treatment is altering how the plant distributes nitrogen internally. If two treatments produce similar total N uptake but one has a higher NHI, that treatment is more efficient in the sense that more of the absorbed N is in a form the farmer can sell. In my BBCU research, comparing NHI across slow-release and conventional urea treatments may reveal whether controlled nitrogen supply during grain-filling improves the partitioning of N to the grain.</p>
+          <p>NHI is useful for detecting whether a fertilizer treatment is altering how the plant distributes nitrogen internally. If two treatments produce similar total N uptake but one has a higher NHI, that treatment is more efficient in the sense that more of the absorbed N is in a form the farmer can sell. In a slow-release fertilizer trial, comparing NHI across coated and conventional urea treatments may reveal whether controlled nitrogen supply during grain-filling improves the partitioning of N to the grain.</p>
 
           <div class="article-ornament">— ❧ —</div>
 
@@ -917,7 +917,7 @@
 
           <p>This identity is more than a mathematical curiosity. It turns your results into a <strong>diagnosis</strong>. If two fertilizer treatments produce the same AE but through different combinations of RE and PE, the agronomic intervention required to improve each one is different:</p>
 
-          <p>Low AE from <strong>low RE</strong> → the problem is in the soil. Nitrogen is escaping before the plant can absorb it. The solution is better placement, split application, or slow-release coating to reduce losses. This is precisely the problem my BBCU research targets.</p>
+          <p>Low AE from <strong>low RE</strong> → the problem is in the soil. Nitrogen is escaping before the plant can absorb it. The solution is better placement, split application, or slow-release coating to reduce losses. This is the problem that coated urea, the subject of my MSc thesis, is meant to address.</p>
 
           <p>Low AE from <strong>low PE</strong> → the problem is in the plant. The crop is absorbing nitrogen but failing to convert it into grain, possibly due to water stress during grain-filling, disease pressure, or suboptimal variety. Improving RE will not help if PE is the constraint.</p>
 
@@ -965,11 +965,11 @@
           <!-- ══ Section 9 ══ -->
           <h2 id="s9">How I Use These in My Research</h2>
 
-          <p>Both of my active fertilizer experiments (the BBCU thesis at the University of Dhaka and the nano-urea pot experiment at DUNTC) use all four of these indices as primary outcome measures. The reasoning is the same in both cases: if a new fertilizer formulation improves crop performance, I want to know <em>where in the nitrogen cycle</em> the improvement came from.</p>
+          <p>I used these indices in my nano-urea pot experiment on wheat at DUNTC (24 pots, eight treatments). Hail and <em>Fusarium</em> damaged the grain, so the analysis moved to plant N uptake, nutrient partitioning and NUE indices. The reasoning holds for any new fertilizer: if it improves crop performance, I want to know <em>where in the nitrogen cycle</em> the improvement came from.</p>
 
-          <p>If BBCU raises AE over conventional urea (early data suggest it does), the next question is whether that comes from improved RE (less N lost to the environment, more reaching the plant) or from improved PE (the plant doing something different with the N it absorbs). Given that BBCU is specifically designed to slow nitrogen release and reduce early-season volatilisation and leaching, I expect the primary mechanism to be RE improvement. If PE also changes, it would suggest that a smoother, more sustained nitrogen supply is improving grain-filling, which would be an interesting secondary finding.</p>
+          <p>Suppose a coated urea raises AE over conventional urea. The next question is whether that comes from improved RE (less N lost to the environment, more reaching the plant) or from improved PE (the plant doing something different with the N it absorbs). A coating is designed to slow nitrogen release and reduce early losses, so RE is where the change should appear first.</p>
 
-          <p>NHI gives me a quality check: if BBCU is delivering nitrogen more gradually across the season (including during the reproductive stage), I would expect the partitioning of N to grain to be maintained or improved compared to conventional urea, where a front-loaded burst of N may favour vegetative growth at the expense of grain-filling.</p>
+          <p>My MSc thesis on biochar–bentonite-coated urea could not answer that question, because it was a soil incubation without plants. It measured extractable ammonium and nitrate, and found no measurable effect of the coating. NUE indices need a crop, a zero-N control and plant N data, so plan for them before you start.</p>
 
           <div class="article-ornament">— ❧ —</div>
 

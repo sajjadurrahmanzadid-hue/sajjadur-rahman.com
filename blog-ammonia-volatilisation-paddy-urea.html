@@ -44,7 +44,7 @@
   "description": "The chemistry of urea hydrolysis in flooded soils, why flooding accelerates ammonia loss, Bangladesh-specific loss rates, and measurement methods.",
   "url": "https://sajjadur-rahman.com/blog-ammonia-volatilisation-paddy-urea.html",
   "datePublished": "2026-06-18",
-  "dateModified": "2026-06-18",
+  "dateModified": "2026-12-23",
   "author": {
     "@type": "Person",
     "name": "Sajjadur Rahman",
@@ -392,13 +392,13 @@
 
         <div class="article-ornament">— ❧ —</div>
 
-        <h2 id="s5">The SPADE Connection: Monitoring What You Cannot See</h2>
+        <h2 id="s5">Monitoring What You Cannot See: SPAD Meters and SPADE</h2>
 
         <p>One of the fundamental problems with nitrogen management is that loss is invisible. A field that loses 30% of applied nitrogen to volatilisation looks identical to one that loses 5%. There is no colour change, no physical evidence, no alarm. The crop may show early greenness from the initial dose, then gradually decline, but by the time yield loss is obvious, the loss has already happened.</p>
 
-        <p>This is partly what drives interest in tools like SPAD meters and spectral analysis platforms for crop nitrogen status. The <a href="blog-spade-open-source.html">SPADE open-source tool</a> I have been involved with works by measuring leaf chlorophyll content as a proxy for nitrogen status, allowing researchers and farmers to detect nitrogen deficiency before it translates to yield loss. If floodwater volatilisation has already stripped a portion of the applied dose, SPADE-based monitoring can catch the deficit early enough for a corrective split-dose application.</p>
+        <p>This is partly what drives interest in SPAD meters, which read leaf greenness as a proxy for crop nitrogen status and can show a deficiency before it becomes a yield loss. After the harvest, nitrogen use efficiency indices do a different job: they show how much of the applied nitrogen the crop recovered. My open-source tool, <a href="blog-spade-open-source.html">SPADE</a>, calculates those indices from trial data. Despite the similar name, it is not a SPAD meter and does not measure leaves.</p>
 
-        <p>The monitoring approach does not address the underlying loss mechanism, but it changes the decision point from "how much did I lose?" to "what does the crop need now?" In practical terms that shift can be meaningful for yield and for total nitrogen input across a season.</p>
+        <p>In-season monitoring does not address the underlying loss mechanism, but it changes the decision point from "how much did I lose?" to "what does the crop need now?" In practical terms that shift can be meaningful for yield and for total nitrogen input across a season.</p>
 
         <h2 id="s6">What Can Be Done</h2>
 
@@ -408,7 +408,7 @@
 
         <p><strong>Urease inhibitors.</strong> Compounds like N-(n-butyl) thiophosphoric triamide (NBPT) can be applied as coatings or surface treatments on urea granules. They temporarily block urease activity, delaying hydrolysis by 7 to 14 days. This delays the pH spike and spreads the ammonium release over a longer period when the crop is better positioned to capture it. NBPT is approved in several markets and has shown 20 to 50% reductions in volatilisation in controlled studies. Cost and availability remain constraints in South Asian markets.</p>
 
-        <p><strong>Coated slow-release fertilizers.</strong> The approach at the centre of my BBCU research is physically encapsulating the urea in a matrix material that controls the rate of water ingress and urea dissolution, thereby slowing hydrolysis. A bentonite and biochar coating around each granule delays the release of urea into the floodwater, reducing the initial-burst loss that accounts for most of the seasonal volatilisation. The goal is not to eliminate hydrolysis but to spread it over a period (10 to 14 days rather than 2 to 4) that better matches the crop's nitrogen uptake window. A detailed post on how this works is available on the <a href="blog-slow-release-fertilizer.html">slow-release fertilizer page</a>.</p>
+        <p><strong>Coated slow-release fertilizers.</strong> The approach in my MSc thesis is physically encapsulating the urea in a matrix material that controls the rate of water ingress and urea dissolution, thereby slowing hydrolysis. A bentonite and biochar coating around each granule is meant to delay the release of urea into the floodwater and reduce the initial-burst loss that accounts for most of the seasonal volatilisation. In my own 14-day soil incubation the coating had no measurable effect on mineral nitrogen, so this still needs testing. The goal is not to eliminate hydrolysis but to spread it over a period (10 to 14 days rather than 2 to 4) that better matches the crop's nitrogen uptake window. A detailed post on how this works is available on the <a href="blog-slow-release-fertilizer.html">slow-release fertilizer page</a>.</p>
 
         <div class="pull-quote">
           <p>The most effective intervention is deep placement. The most accessible at scale is coating. The gap between those two options is where most slow-release research is working.</p>
@@ -442,7 +442,7 @@
           <div class="bio-inner">
             <h4 aria-level="3">Sajjadur Rahman</h4>
             <span class="bio-role-lbl">MSc Researcher · University of Dhaka · Soil &amp; Environmental Science</span>
-            <p>NST Fellow researching bentonite-biochar coated urea for improved nitrogen use efficiency in Bangladeshi paddy systems. Affiliated with BCSIR and DUNTC. Available for data analysis, thesis consultation, and manuscript editing.</p>
+            <p>NST Fellow whose MSc thesis covers biochar–bentonite-coated urea. Has worked with BCSIR and DUNTC. Available for data analysis, thesis consultation, and manuscript editing.</p>
             <div class="bio-links">
               <a href="research.html" class="bio-lnk">My Research</a>
               <a href="blog-slow-release-fertilizer.html" class="bio-lnk">BBCU Post</a>
@@ -478,7 +478,7 @@
               <li><a href="#s2" class="toc-link"><span class="toc-n">02</span>Why Flooding Makes It Worse</a></li>
               <li><a href="#s3" class="toc-link"><span class="toc-n">03</span>Literature Loss Rates</a></li>
               <li><a href="#s4" class="toc-link"><span class="toc-n">04</span>Measurement Methods</a></li>
-              <li><a href="#s5" class="toc-link"><span class="toc-n">05</span>SPADE Connection</a></li>
+              <li><a href="#s5" class="toc-link"><span class="toc-n">05</span>SPAD Meters and SPADE</a></li>
               <li><a href="#s6" class="toc-link"><span class="toc-n">06</span>What Can Be Done</a></li>
               <li><a href="#s7" class="toc-link"><span class="toc-n">07</span>Beyond Bangladesh</a></li>
             </ol>
@@ -522,7 +522,7 @@
             </a>
             <a href="blog-spade-open-source.html" class="related-link">
               <span class="rel-icon">📱</span>
-              <span class="rel-title">SPADE: Open-Source Crop Nitrogen Monitoring</span>
+              <span class="rel-title">SPADE: Open-Source NUE Analysis</span>
             </a>
           </div>
         </div>

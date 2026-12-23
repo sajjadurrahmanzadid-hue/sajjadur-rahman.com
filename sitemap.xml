@@ -8,7 +8,7 @@
   <!-- Homepage -->
   <url>
     <loc>https://sajjadur-rahman.com/</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -16,7 +16,7 @@
   <!-- About -->
   <url>
     <loc>https://sajjadur-rahman.com/about.html</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -24,7 +24,7 @@
   <!-- Services -->
   <url>
     <loc>https://sajjadur-rahman.com/services.html</loc>
-    <lastmod>2026-06-03</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -32,7 +32,7 @@
   <!-- Research -->
   <url>
     <loc>https://sajjadur-rahman.com/research.html</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -200,7 +200,7 @@
   <!-- Ammonia Volatilisation from Urea in Paddy Soils -->
   <url>
     <loc>https://sajjadur-rahman.com/blog-ammonia-volatilisation-paddy-urea.html</loc>
-    <lastmod>2026-06-18</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -208,7 +208,7 @@
   <!-- Heavy Metals in Dhaka's Urban Environment — What Active Research Shows -->
   <url>
     <loc>https://sajjadur-rahman.com/blog-heavy-metals-dhaka.html</loc>
-    <lastmod>2026-06-18</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -272,7 +272,7 @@
   </url>
   <url>
     <loc>https://sajjadur-rahman.com/blog-spade-open-source.html</loc>
-    <lastmod>2026-06-10</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -396,7 +396,7 @@
   <!-- Understanding NUE Indices — AE, RE, PE, and NHI Explained -->
   <url>
     <loc>https://sajjadur-rahman.com/blog-nue-indices-explained.html</loc>
-    <lastmod>2026-06-07</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -404,7 +404,7 @@
   <!-- What is Slow-Release Fertilizer and Why Does Bangladesh Need It? -->
   <url>
     <loc>https://sajjadur-rahman.com/blog-slow-release-fertilizer.html</loc>
-    <lastmod>2026-06-01</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
