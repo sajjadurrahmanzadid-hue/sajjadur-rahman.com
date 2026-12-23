@@ -375,7 +375,7 @@
   "description": "Almost everyone who uses p-values misreads them. Here's the correct definition, five specific misconceptions, and what to report instead — with a fertilizer example throughout.",
   "url": "https://sajjadur-rahman.com/blog-p-value-meaning.html",
   "datePublished": "2026-06-20",
-  "dateModified": "2026-06-20",
+  "dateModified": "2026-12-23",
   "author": {
     "@type": "Person",
     "name": "Sajjadur Rahman",
@@ -518,7 +518,7 @@
 
           <p>That sentence is probably wrong, or at least, it claims considerably more than the number in front of you can support.</p>
 
-          <p>Not because the analysis was done badly. Because p-values are among the most routinely misread outputs in all of quantitative research, and the misreading is built into the language most researchers use without noticing: "significant," "proved," "due to chance." A 2016 study published in <em>Psychonomic Bulletin &amp; Review</em> found that the majority of researchers (including psychology professors who teach statistics) described p-values incorrectly when given a list of definitions and asked to select which ones were accurate. The same survey found that even experienced statisticians made errors at rates higher than you'd expect from a group who should know better.</p>
+          <p>Not because the analysis was done badly. Because p-values are among the most routinely misread outputs in all of quantitative research, and the misreading is built into the language most researchers use without noticing: "significant," "proved," "due to chance." A 2002 study by Haller and Krauss, in <em>Methods of Psychological Research Online</em>, gave six false statements about a significant result to people in German psychology departments. Every student, 90% of the psychologists, and 80% of the instructors who teach statistics accepted at least one of them as true. The teachers were making the same mistakes as their students.</p>
 
           <p>This is not a beginner mistake. It runs through the literature of every empirical field.</p>
 
@@ -608,7 +608,7 @@
             <p><strong>Small:</strong> d ≈ 0.2; the groups differ by one-fifth of a standard deviation; the overlap is large and the effect is usually not practically meaningful. <strong>Medium:</strong> d ≈ 0.5. <strong>Large:</strong> d ≈ 0.8 or above; the groups are meaningfully separated and the effect is likely to matter in practice.</p>
           </div>
 
-          <p>In the paddy yield example, the pooled SD is about 0.42 t/ha. Cohen's d = 0.52 / 0.42 = 1.24: a large effect. A p-value of 0.03 tells you that the result is statistically detectable. A d of 1.24 tells you that nitrogen at 80 kg/ha roughly doubled the typical between-plot variation. These are different pieces of information and you need both.</p>
+          <p>In the paddy yield example, the pooled SD is about 0.42 t/ha. Cohen's d = 0.52 / 0.42 = 1.24: a large effect. A p-value of 0.03 tells you that the result is statistically detectable. A d of 1.24 tells you that nitrogen at 80 kg/ha raised yield by about one and a quarter times the typical plot-to-plot variation. These are different pieces of information and you need both.</p>
 
           <div class="temptation">
             <span class="temptation-label">Why the mistake is tempting</span>
@@ -648,7 +648,7 @@
             <p>"p = 0.049 is significant; p = 0.051 is not significant."</p>
           </div>
 
-          <p>The 0.05 threshold was introduced by R.A. Fisher in the 1920s as a rough guideline for when a result would be worth investigating further in agricultural experiments. It was never intended as a binary gate on scientific truth. In Fisher's own words, a single experiment with p &lt; 0.05 is "an indication that something deserves further investigation", not a verdict.</p>
+          <p>The 0.05 threshold was introduced by R.A. Fisher in the 1920s as a rough guideline for when a result would be worth investigating further in agricultural experiments. It was never intended as a binary gate on scientific truth. In 1926 Fisher wrote that "a scientific fact should be regarded as experimentally established only if a properly designed experiment rarely fails to give this level of significance." In other words, one p &lt; 0.05 is a reason to repeat the experiment, not a verdict.</p>
 
           <p>A result at p = 0.049 and a result at p = 0.051 are statistically indistinguishable. The difference in sampling variation required to shift a result from one side of that line to the other is smaller than almost any source of real measurement uncertainty in your experiment. Treating them differently is not science; it's threshold worship.</p>
 
@@ -670,7 +670,7 @@
 
           <p><strong>1. The effect size</strong> in interpretable units. For a t-test: the mean difference (with units), Cohen's d. For <a href="blog-anova-r-tutorial.html">ANOVA</a>: η² or partial η². For <a href="blog-linear-regression-r-tutorial.html">regression</a>: the coefficient with units. The effect size is what tells you whether the finding is biologically, agronomically, or practically meaningful, something the p-value cannot tell you at all.</p>
 
-          <p><strong>2. The 95% confidence interval</strong>. A CI gives you a plausible range for the true population effect, based on your data. If the 95% CI for the yield difference is [0.09, 0.95] t/ha, you can see that the effect is positive, that you're confident it's real, and that the range of plausible effect sizes is relatively wide: useful information even before you look at the p-value. Crucially, the CI is in the same units as the effect, so it's directly interpretable.</p>
+          <p><strong>2. The 95% confidence interval</strong>. A CI gives you a plausible range for the true population effect, based on your data. If the 95% CI for the yield difference is [0.07, 0.97] t/ha, you can see that the effect is positive, that you're confident it's real, and that the range of plausible effect sizes is relatively wide: useful information even before you look at the p-value. Crucially, the CI is in the same units as the effect, so it's directly interpretable.</p>
 
           <p><strong>3. The p-value</strong>, as context, not as a verdict. It tells you how surprising the data are under H₀. Below 0.05 means you'd see results this extreme less than 5% of the time by sampling chance alone. Report the actual value (p = 0.03), not "p &lt; 0.05": the precision matters.</p>
 
@@ -704,16 +704,16 @@ cohens_d  &lt;- <span class="kw">abs</span>(<span class="kw">diff</span>(means))
           <div class="output-wrap">
             <div class="output-header"><span>Output</span></div>
             <pre class="output-pre">Mean difference:  <span class="hi">0.52</span> t/ha
-95% CI:          <span class="hi">0.09  0.95</span> t/ha
+95% CI:          <span class="hi">0.07  0.97</span> t/ha
 Cohen's d:        <span class="hi">1.24</span>
-p-value:          <span class="hi">0.028</span></pre>
+p-value:          <span class="hi">0.027</span></pre>
           </div>
 
           <p>Now you can write a complete result sentence: one that actually communicates what you found:</p>
 
           <div class="callout-box">
             <span class="callout-label">The correct result sentence</span>
-            <p>"Urea application at 80 kg N/ha increased mean paddy grain yield by 0.52 t/ha compared to the unfertilized control (95% CI: 0.09–0.95 t/ha; Cohen's d = 1.24; t(14) = 2.57, p = 0.028)."</p>
+            <p>"Urea application at 80 kg N/ha increased mean paddy grain yield by 0.52 t/ha compared to the unfertilized control (95% CI: 0.07–0.97 t/ha; Cohen's d = 1.24; t(14) = 2.48, p = 0.027)."</p>
           </div>
 
           <p>That sentence tells the reader what happened (a 0.52 t/ha increase), how certain you are (the CI doesn't contain zero), how large the effect is relative to variability (d = 1.24, large), and what the p-value was. The reader can judge significance by their own threshold, and can see that the effect is likely real and agronomically meaningful, regardless of where 0.05 lands.</p>
@@ -867,7 +867,7 @@ p-value:          <span class="hi">0.028</span></pre>
       <div class="footer-top">
         <div class="footer-brand">
           <div class="logo">Sajjadur <span>Rahman</span></div>
-          <p data-en>MSc Researcher · Soil, Water &amp; Environment · University of Dhaka. Offering scientific writing, data analysis, IELTS tutoring, and CV development services.</p>
+          <p data-en>MSc Researcher · Soil, Water &amp; Environment · University of Dhaka. Offering scientific writing, data analysis, IELTS tutoring, and CV writing services.</p>
           <p data-bn class="bn">এমএস গবেষক · মৃত্তিকা, পানি ও পরিবেশ · ঢাকা বিশ্ববিদ্যালয়।</p>
           <div class="footer-social">
             <a href="https://wa.me/8801941582285" title="WhatsApp">💬</a>
@@ -890,7 +890,7 @@ p-value:          <span class="hi">0.028</span></pre>
           <a href="services.html">Data Analysis</a>
           <a href="services.html">Thesis Consultation</a>
           <a href="services.html">IELTS Tutoring</a>
-          <a href="services.html">CV Development</a>
+          <a href="services.html">CV Writing</a>
           <a href="services.html">Research Proposals</a>
           <a href="services.html">Soil Consulting</a>
         </div>

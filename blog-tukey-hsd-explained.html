@@ -395,7 +395,7 @@
   "description": "Tukey HSD explained clearly — the multiple comparisons problem it solves, the HSD formula, when to use it vs Bonferroni/LSD/Duncan/Dunnett, a fully worked example, and how to read the compact letter d",
   "url": "https://sajjadur-rahman.com/blog-tukey-hsd-explained.html",
   "datePublished": "2026-06-01",
-  "dateModified": "2026-06-01",
+  "dateModified": "2026-12-23",
   "author": {
     "@type": "Person",
     "name": "Sajjadur Rahman",
@@ -673,7 +673,7 @@
           <!-- S4 -->
           <h2 id="s4"><span class="sec-badge">4</span>A Worked Example</h2>
 
-          <p>The dataset below comes from a CRD pot experiment testing the effect of five organic amendment treatments on soil organic carbon (%) in Bangladeshi paddy soil, with three replications per treatment.</p>
+          <p>The dataset below is made up for this example. It is laid out as a CRD pot experiment testing the effect of five organic amendment treatments on soil organic carbon (%) in Bangladeshi paddy soil, with three replications per treatment.</p>
 
           <div class="data-table-wrap">
             <table class="data-table" aria-label="Soil organic carbon dataset">
@@ -699,12 +699,12 @@
                 </tr>
                 <tr>
                   <td>T3: Biochar 2 t/ha</td>
-                  <td class="dt-num">1.38</td><td class="dt-num">1.42</td><td class="dt-num">1.35</td>
+                  <td class="dt-num">1.38</td><td class="dt-num">1.40</td><td class="dt-num">1.37</td>
                   <td class="dt-num">1.38</td>
                 </tr>
                 <tr>
                   <td>T4: Compost + Biochar</td>
-                  <td class="dt-num">1.67</td><td class="dt-num">1.71</td><td class="dt-num">1.64</td>
+                  <td class="dt-num">1.69</td><td class="dt-num">1.71</td><td class="dt-num">1.62</td>
                   <td class="dt-num">1.67</td>
                 </tr>
                 <tr>
@@ -716,7 +716,7 @@
             </table>
           </div>
 
-          <p>The one-way ANOVA returns <strong>F(4,10) = 219.5, p &lt; 0.001</strong>. At least one group mean differs significantly. Now computing Tukey HSD:</p>
+          <p>The one-way ANOVA returns <strong>F(4,10) = 219.7, p &lt; 0.001</strong>. At least one group mean differs significantly. Now computing Tukey HSD:</p>
 
           <p>MSE from the ANOVA = 0.0011 · n per group = 3 · k = 5 groups · df_error = 10<br/>
           Critical q at α = 0.05: q(0.05, 5, 10) = 4.65<br/>
@@ -819,8 +819,8 @@
 
 soc &lt;- <span class="kw">c</span>(<span class="nu">0.91</span>, <span class="nu">0.88</span>, <span class="nu">0.94</span>,  <span class="cm"># T1 Control</span>
         <span class="nu">1.24</span>, <span class="nu">1.18</span>, <span class="nu">1.21</span>,  <span class="cm"># T2 Compost</span>
-        <span class="nu">1.38</span>, <span class="nu">1.42</span>, <span class="nu">1.35</span>,  <span class="cm"># T3 Biochar</span>
-        <span class="nu">1.67</span>, <span class="nu">1.71</span>, <span class="nu">1.64</span>,  <span class="cm"># T4 Compost+Biochar</span>
+        <span class="nu">1.38</span>, <span class="nu">1.40</span>, <span class="nu">1.37</span>,  <span class="cm"># T3 Biochar</span>
+        <span class="nu">1.69</span>, <span class="nu">1.71</span>, <span class="nu">1.62</span>,  <span class="cm"># T4 Compost+Biochar</span>
         <span class="nu">1.15</span>, <span class="nu">1.12</span>, <span class="nu">1.19</span>) <span class="cm"># T5 Cow dung</span>
 
 trt &lt;- <span class="kw">factor</span>(<span class="kw">rep</span>(<span class="kw">c</span>(<span class="st">"T1_Control"</span>, <span class="st">"T2_Compost"</span>,
@@ -852,7 +852,7 @@ result &lt;- <span class="kw">HSD.test</span>(model, <span class="st">"trt"</spa
 
           <div class="manuscript-box">
             <span class="manuscript-label">Example manuscript text</span>
-            <p>"Soil organic carbon differed significantly across amendment treatments (F(4,10) = 219.5, p &lt; 0.001). Tukey HSD post-hoc comparison (α = 0.05) showed that the combined Compost + Biochar treatment (T4) had the highest SOC at 1.67%, significantly exceeding all other treatments. Biochar alone (T3, 1.38%) ranked second and differed significantly from all others. Compost alone (T2, 1.21%) and Cow dung (T5, 1.15%) did not differ significantly from each other, but both were significantly higher than the unfertilized control (T1, 0.91%). Mean values followed by different letters in Table 2 are significantly different at p &lt; 0.05 (Tukey HSD)."</p>
+            <p>"Soil organic carbon differed significantly across amendment treatments (F(4,10) = 219.7, p &lt; 0.001). Tukey HSD post-hoc comparison (α = 0.05) showed that the combined Compost + Biochar treatment (T4) had the highest SOC at 1.67%, significantly exceeding all other treatments. Biochar alone (T3, 1.38%) ranked second and differed significantly from all others. Compost alone (T2, 1.21%) and Cow dung (T5, 1.15%) did not differ significantly from each other, but both were significantly higher than the unfertilized control (T1, 0.91%). Mean values followed by different letters in Table 2 are significantly different at p &lt; 0.05 (Tukey HSD)."</p>
           </div>
 
           <p>The sentence "Mean values followed by different letters are significantly different" must appear somewhere in the table note or main text the first time a CLD table is presented. Many manuscripts omit this explanation, and reviewers flag the omission.</p>
@@ -898,7 +898,7 @@ result &lt;- <span class="kw">HSD.test</span>(model, <span class="st">"trt"</spa
             <div class="bio-inner">
               <h4 aria-level="3">Sajjadur Rahman</h4>
               <span class="bio-role-lbl">MSc Researcher · Data Analyst · Developer of SPADE · University of Dhaka</span>
-              <p>NST Fellow and researcher who runs ANOVA and Tukey HSD across multiple active experiments. Developer of SPADE, an open-source Python/Streamlit platform that automates NUE computation, factorial ANOVA with Tukey HSD, compact letter display generation, and publication-ready figure export. Available for data analysis, manuscript editing, and thesis consultation.</p>
+              <p>NST Fellow and researcher who has used ANOVA and Tukey HSD across soil and fertilizer experiments. Developer of SPADE, an open-source Python/Streamlit platform that automates NUE computation, factorial ANOVA with Tukey HSD, compact letter display generation, and publication-ready figure export. Available for data analysis, manuscript editing, and thesis consultation.</p>
               <div class="bio-links">
                 <a href="services.html#data" class="bio-lnk">Data Analysis</a>
                 <a href="research.html#spade" class="bio-lnk">About SPADE</a>
@@ -1036,7 +1036,7 @@ result &lt;- <span class="kw">HSD.test</span>(model, <span class="st">"trt"</spa
       <div class="footer-top">
         <div class="footer-brand">
           <div class="logo">Sajjadur <span>Rahman</span></div>
-          <p data-en>MSc Researcher · Soil, Water &amp; Environment · University of Dhaka. Offering scientific writing, data analysis, IELTS tutoring, and CV development services.</p>
+          <p data-en>MSc Researcher · Soil, Water &amp; Environment · University of Dhaka. Offering scientific writing, data analysis, IELTS tutoring, and CV writing services.</p>
           <p data-bn class="bn">এমএস গবেষক · মৃত্তিকা, পানি ও পরিবেশ · ঢাকা বিশ্ববিদ্যালয়।</p>
           <div class="footer-social">
             <a href="https://wa.me/8801941582285" title="WhatsApp">💬</a>
@@ -1059,7 +1059,7 @@ result &lt;- <span class="kw">HSD.test</span>(model, <span class="st">"trt"</spa
           <a href="services.html">Data Analysis</a>
           <a href="services.html">Thesis Consultation</a>
           <a href="services.html">IELTS Tutoring</a>
-          <a href="services.html">CV Development</a>
+          <a href="services.html">CV Writing</a>
           <a href="services.html">Research Proposals</a>
           <a href="services.html">Soil Consulting</a>
         </div>

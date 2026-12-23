@@ -428,7 +428,7 @@
     "date": "2026-06-19",
     "category_en": "Data Analysis",
     "category_bn": "ডেটা বিশ্লেষণ",
-    "excerpt_en": "Step-by-step PCA in R: data scaling, prcomp(), scree plot, loading interpretation, biplot, and score extraction. Worked example uses Haor basin paddy soil chemistry data from Bangladesh.",
+    "excerpt_en": "Step-by-step PCA in R: data scaling, prcomp(), scree plot, loading interpretation, biplot, and score extraction. Worked example uses a made-up paddy soil dataset for the Haor basin, Bangladesh.",
     "excerpt_bn": "R-এ ধাপে ধাপে PCA: ডেটা স্কেলিং, prcomp(), scree plot, loading ব্যাখ্যা, biplot এবং score extraction। হাওর বেসিন ধান জমির মাটির তথ্য ব্যবহার করে।",
     "tags_en": [
       "PCA",
@@ -824,7 +824,7 @@
     "date": "2026-06-09",
     "category_en": "Data Analysis",
     "category_bn": "ডেটা বিশ্লেষণ",
-    "excerpt_en": "lm(), the coefficients table, all four diagnostic plots, ggplot2 visualisation, and how to report the result. Working example: soil pH vs. maize yield, Barind Tract.",
+    "excerpt_en": "lm(), the coefficients table, all four diagnostic plots, ggplot2 visualisation, and how to report the result. Working example: soil pH vs. maize yield.",
     "excerpt_bn": "lm(), সহগগুলির টেবিল, চারটি ডায়াগনস্টিক প্লট, ggplot2 ভিজুয়ালাইজেশন এবং ফলাফল রিপোর্ট করার পদ্ধতি।",
     "tags_en": [
       "R",

@@ -394,10 +394,10 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Principal Component Analysis (PCA) in R for Environmental Data",
-  "description": "Step-by-step PCA tutorial in R for environmental and soil science data — prcomp(), scree plot, loadings, biplot, and score extraction. Working example uses Haor basin paddy soil chemistry data from Bangladesh.",
+  "description": "Step-by-step PCA tutorial in R for environmental and soil science data — prcomp(), scree plot, loadings, biplot, and score extraction. Working example uses a made-up paddy soil dataset for the Haor basin, Bangladesh.",
   "url": "https://sajjadur-rahman.com/blog-pca-r-environmental-data.html",
   "datePublished": "2026-06-19",
-  "dateModified": "2026-06-19",
+  "dateModified": "2026-12-23",
   "author": {
     "@type": "Person",
     "name": "Sajjadur Rahman",
@@ -504,7 +504,7 @@
         <h1 class="article-h1">
           Principal Component Analysis<br/>in <em>R for Environmental Data</em>
         </h1>
-        <p class="article-deck">PCA in six steps: from raw soil chemistry data to interpreted components and a publication-ready biplot. Working example: paddy soil samples from the Haor basin, Sylhet, with ten variables measured across two seasons.</p>
+        <p class="article-deck">PCA in six steps: from raw soil chemistry data to interpreted components and a publication-ready biplot. Working example: a made-up paddy soil dataset for the Haor basin, Sylhet, with ten variables across two seasons.</p>
         <div class="article-meta-bar">
           <div class="meta-author-block">
             <div class="meta-avatar">SR</div>
@@ -531,7 +531,7 @@
 
           <p>The ANOVA tutorial covered one dependent variable against one categorical factor. The regression tutorial covered one outcome against one or more continuous predictors. Those tools handle most thesis analyses, but once you have ten soil parameters measured across twenty sites and two seasons, you need something different. You do not want ten separate ANOVAs. You want to know which variables move together, what patterns they form, and which sites or seasons drive those patterns. That is what PCA does.</p>
 
-          <p>PCA is the most commonly used multivariate method in soil and environmental science, and one of the most commonly misapplied. This tutorial walks through the complete procedure in R using a realistic paddy soil dataset from the Haor basin in Sylhet: ten chemical variables, twelve observations, two sampling seasons. By the end you will understand what each output means, how to interpret loadings and scores, and how to write the results for a manuscript.</p>
+          <p>PCA is the most commonly used multivariate method in soil and environmental science, and one of the most commonly misapplied. This tutorial walks through the complete procedure in R using an invented but realistic paddy soil dataset, set in the Haor basin in Sylhet: ten chemical variables, twelve observations, two sampling seasons. The numbers are there to show how the code works. They are not field results. By the end you will understand what each output means, how to interpret loadings and scores, and how to write the results for a manuscript.</p>
 
           <!-- S1 -->
           <h2 id="s1">When PCA Is the Right Tool</h2>
@@ -563,7 +563,7 @@
 
           <p>The Haor basin in greater Sylhet is one of Bangladesh's largest freshwater wetland systems. Paddy cultivation in the basin alternates between an aman rice crop during the monsoon season (waterlogged conditions, June–November) and a dry period (December–May) when fields are partially drained. This seasonal alternation between flooded and aerobic conditions drives dramatic changes in soil redox chemistry, particularly iron (Fe) and manganese (Mn), which become highly soluble under waterlogging.</p>
 
-          <p>The dataset below contains twelve soil samples from six sites, sampled once in the pre-monsoon period (January) and once post-monsoon (October). Ten variables were measured: pH, electrical conductivity (EC in dS/m), organic matter (OM in %), total nitrogen (TN in %), available phosphorus (Av-P in mg/kg), exchangeable potassium (Ex-K in cmol/kg), and four micronutrients; iron (Fe), manganese (Mn), zinc (Zn), and copper (Cu), all in mg/kg.</p>
+          <p>The dataset below is made up for this tutorial. It has twelve soil samples from six sites, one from the pre-monsoon period (January) and one post-monsoon (October) at each site. There are ten variables: pH, electrical conductivity (EC in dS/m), organic matter (OM in %), total nitrogen (TN in %), available phosphorus (Av-P in mg/kg), exchangeable potassium (Ex-K in cmol/kg), and four micronutrients; iron (Fe), manganese (Mn), zinc (Zn), and copper (Cu), all in mg/kg.</p>
 
           <div class="data-table-wrap">
             <table class="data-table" aria-label="Haor basin paddy soil chemistry data: 12 samples, 10 variables">
@@ -779,7 +779,7 @@ scree_df$PC &lt;- <span class="kw">factor</span>(scree_df$PC, levels = scree_df$
 <span class="kw">ggsave</span>(<span class="st">"haor_scree_plot.png"</span>, dpi = <span class="nu">300</span>, width = <span class="nu">7</span>, height = <span class="nu">4.5</span>)</pre>
           </div>
 
-          <p>In this dataset, the scree plot shows a sharp drop after PC1 (which explains ~86%) and a much smaller contribution from PC2 (~16%). Components PC3 and beyond contribute less than 6% each and fall below the eigenvalue = 1.0 criterion. Retain PC1 and PC2: they together explain over 97% of the total variance, which is exceptional for environmental data (60–80% cumulative across 2–3 PCs is more typical).</p>
+          <p>In this dataset, the scree plot shows a sharp drop after PC1 (which explains about 92%) and a much smaller contribution from PC2 (about 6%). PC3 adds under 2%, and the rest are close to zero. By the Kaiser criterion alone you would keep only PC1: its eigenvalue is 9.19, while PC2 has 0.59. PC2 is kept here because it sits at the elbow and has a clear meaning. Retain PC1 and PC2: they together explain over 97% of the total variance, which is exceptional for environmental data (60–80% cumulative across 2–3 PCs is more typical).</p>
 
           <!-- S7 -->
           <h2 id="s7"><span class="step-badge">04</span> Loadings: What Does Each Component Measure?</h2>
@@ -818,9 +818,9 @@ Zn        Zn <span class="hi">-0.328</span>  <span class="sig">-0.080</span>
 Cu        Cu <span class="hi">-0.329</span>  <span class="sig"> 0.036</span></pre>
           </div>
 
-          <p>The loading table reveals a clear story. <strong>PC1: the waterlogging / redox axis:</strong> almost all variables load highly and negatively on PC1, except pH which loads positively (+0.300). This reflects the seasonal waterlogging effect: under post-monsoon flooding, Fe, Mn, EC, OM, TN, Av-P, and Ex-K all increase while pH drops, so post-monsoon samples score negatively on PC1, and pre-monsoon samples score positively. The sign of a PC is arbitrary in PCA; what matters is that PC1 cleanly separates the two seasons along a single redox-driven gradient.</p>
+          <p>The loading table reveals a clear story. <strong>PC1: the waterlogging / redox axis:</strong> almost all variables load highly and negatively on PC1, except pH which loads positively (+0.300). This reflects the seasonal waterlogging effect: under post-monsoon flooding, Fe, Mn, EC, OM, TN, Av-P, and Ex-K all increase while pH drops, so most post-monsoon samples score negatively on PC1, and most pre-monsoon samples score positively. The sign of a PC is arbitrary in PCA; what matters is that PC1 shifts the same way at every site: the post-monsoon sample always scores lower than the pre-monsoon sample from the same place.</p>
 
-          <p><strong>PC2: the site fertility axis:</strong> Av-P (+0.439), Ex-K (+0.321), OM (+0.211), and TN (+0.199) load positively on PC2, while Fe (−0.586) and Mn (−0.509) load strongly negatively. This separates high-nutrient sites (S4 pre-monsoon: high organic matter accumulation, elevated P and K) from sites where Fe and Mn dominate the chemistry (lower-nutrient, higher-reduction sites). PC2 is a site-level fertility signal independent of season.</p>
+          <p><strong>PC2: the site fertility axis:</strong> Av-P (+0.439), Ex-K (+0.321), OM (+0.211), and TN (+0.199) load positively on PC2, while Fe (−0.586) and Mn (−0.509) load strongly negatively. This separates high-nutrient sites (S4 pre-monsoon: high organic matter accumulation, elevated P and K) from sites where Fe and Mn dominate the chemistry (lower-nutrient, higher-reduction sites). PC2 is best read as a fertility contrast: P and K against Fe and Mn. It still carries some season in it, because Fe and Mn rise after the monsoon.</p>
 
           <div class="data-table-wrap">
             <table class="data-table" aria-label="PCA loadings summary for Haor basin soil data">
@@ -950,7 +950,7 @@ loadings_plot$var &lt;- <span class="kw">rownames</span>(loadings_plot)
 <span class="kw">ggsave</span>(<span class="st">"haor_pca_biplot.png"</span>, dpi = <span class="nu">300</span>, width = <span class="nu">7</span>, height = <span class="nu">6</span>)</pre>
           </div>
 
-          <p>The biplot from this dataset shows a clear separation between pre-monsoon samples (positive PC1, right side) and post-monsoon samples (negative PC1, left side) along the horizontal axis. Because pH is the only variable with a positive loading on PC1, its arrow points right (pre-monsoon = higher pH), while Fe, Mn, EC, and all nutrient arrows point left (post-monsoon = more waterlogging, higher Fe/Mn/EC). Along the vertical axis (PC2), S4 pre-monsoon sits at the top (high Av-P, Ex-K, OM relative to Fe/Mn): the fertility signal. S1 post-monsoon sits at the bottom of PC2 (Fe and Mn elevated relative to nutrients). This visual structure confirms what the loadings table told us arithmetically.</p>
+          <p>The biplot from this dataset shows most pre-monsoon samples on the right (positive PC1) and most post-monsoon samples on the left (negative PC1). The split is not perfect: S4 pre-monsoon falls on the left, and S3 and S6 post-monsoon fall just right of zero. Because pH is the only variable with a positive loading on PC1, its arrow points right (pre-monsoon = higher pH), while Fe, Mn, EC, and all nutrient arrows point left (post-monsoon = more waterlogging, higher Fe/Mn/EC). Along the vertical axis (PC2), S4 pre-monsoon sits at the top (high Av-P, Ex-K, OM relative to Fe/Mn): the fertility signal. S1 post-monsoon sits at the bottom of PC2 (Fe and Mn elevated relative to nutrients). This visual structure confirms what the loadings table told us arithmetically.</p>
 
           <!-- S9 -->
           <h2 id="s9"><span class="step-badge">06</span> Extract Scores for Downstream Analysis</h2>
@@ -971,7 +971,7 @@ scores$season &lt;- soil$season
 <span class="kw">print</span>(scores[, <span class="kw">c</span>(<span class="st">"site","season","PC1","PC2"</span>)])
 
 <span class="cm"># Identify the most extreme samples on each axis</span>
-<span class="kw">cat</span>(<span class="st">"Highest PC1 (most 'post-monsoon' character):\n"</span>)
+<span class="kw">cat</span>(<span class="st">"Highest PC1 (most 'pre-monsoon' character):\n"</span>)
 scores[<span class="kw">which.max</span>(scores$PC1), ]
 
 <span class="kw">cat</span>(<span class="st">"Highest PC2 (highest fertility):\n"</span>)
@@ -1003,7 +1003,7 @@ scores$cluster &lt;- <span class="kw">as.factor</span>(km$cluster)
 
           <p>S4 post-monsoon (row 8) has the most negative PC1 score (−6.94), making it the most waterlogging-affected sample in the dataset. S6 pre-monsoon has the highest PC1 score (+3.91), representing the most aerobic, pre-flood state. On PC2, S4 pre-monsoon scores highest (+1.57): this site has high OM and nutrients accumulated from organic matter inputs, but measured before the onset of waterlogging so Fe and Mn are still low. S1 post-monsoon scores most negatively on PC2 (−1.06), reflecting Fe and Mn elevated relative to its nutrient status.</p>
 
-          <p>The k-means clustering on PC scores mostly separates seasons (5 Pre in one cluster, 4 Post in another), though S4 Pre clusters with the post-monsoon group because its negative PC1 score reflects its characteristically higher OM and nutrients even before flooding. This imperfect separation confirms that site-level differences (PC2) add meaningful variation beyond the dominant seasonal signal.</p>
+          <p>The k-means clustering on PC scores only partly separates the seasons. One cluster holds five Pre samples plus S3 Post and S6 Post. The other holds four Post samples plus S4 Pre. S4 Pre sits with the post-monsoon group because its OM and nutrients are high even before flooding; S3 and S6 Post sit with the pre-monsoon group because those soils are poorer to begin with. So differences between sites matter here as well as the season.</p>
 
           <!-- S10 -->
           <h2 id="s10">Writing Up PCA Results</h2>
@@ -1013,7 +1013,7 @@ scores$cluster &lt;- <span class="kw">as.factor</span>(km$cluster)
           <div class="callout-box">
             <span class="callout-label">Results template</span>
             <p>PCA of ten soil chemical variables across twelve Haor basin paddy soil samples (6 sites × 2 seasons) reduced data dimensionality to two principal components (PCs) that together explained 97.83% of total variance (PC1: 91.95%; PC2: 5.88%). The scree plot indicated a sharp break after PC1, and the first component substantially exceeded the Kaiser eigenvalue criterion (&gt;1.0) while PC2 was retained based on the scree plot elbow.</p>
-            <p style="margin-top:12px;">PC1 (91.95% variance) represented a seasonal waterlogging–redox gradient, characterised by strong negative loadings for EC (−0.328), Zn (−0.328), Cu (−0.329), OM (−0.325), TN (−0.325), and positive loading for pH (+0.300). Post-monsoon samples consistently scored negatively on PC1, reflecting reduction-driven release of Fe²⁺ and Mn²⁺ and associated pH decline, while pre-monsoon samples scored positively. PC2 (5.88% variance) represented a site fertility gradient, with the highest positive loadings for Av-P (+0.439), Ex-K (+0.321), and OM (+0.211), and the strongest negative loadings for Fe (−0.586) and Mn (−0.509). Site S4 pre-monsoon scored highest on PC2, reflecting its history of organic matter inputs and elevated plant-available nutrients independent of seasonal flooding.</p>
+            <p style="margin-top:12px;">PC1 (91.95% variance) represented a seasonal waterlogging–redox gradient, characterised by strong negative loadings for EC (−0.328), Zn (−0.328), Cu (−0.329), OM (−0.325), TN (−0.325), and positive loading for pH (+0.300). At every site, the post-monsoon sample scored lower on PC1 than the pre-monsoon sample (by 2.9 to 4.6 units), consistent with reduction-driven release of Fe²⁺ and Mn²⁺ and the associated pH decline. PC2 (5.88% variance) represented a site fertility gradient, with the highest positive loadings for Av-P (+0.439), Ex-K (+0.321), and OM (+0.211), and the strongest negative loadings for Fe (−0.586) and Mn (−0.509). Site S4 pre-monsoon scored highest on PC2, reflecting its history of organic matter inputs and elevated plant-available nutrients independent of seasonal flooding.</p>
           </div>
 
           <!-- S11 -->
@@ -1036,7 +1036,7 @@ scores$cluster &lt;- <span class="kw">as.factor</span>(km$cluster)
 
           <div class="mistake-box">
             <span class="mistake-box-label">Mistake 4, Reporting PCA without the variance table</span>
-            <p>A biplot without a variance explanation table is incomplete. Always report the proportion of variance explained by each retained component, and the cumulative proportion. Readers need to know whether your PC1 explains 86% or 32% of total variance: the interpretation is very different.</p>
+            <p>A biplot without a variance explanation table is incomplete. Always report the proportion of variance explained by each retained component, and the cumulative proportion. Readers need to know whether your PC1 explains 92% or 32% of total variance: the interpretation is very different.</p>
           </div>
 
           <div class="mistake-box">
@@ -1195,7 +1195,7 @@ scores$cluster &lt;- <span class="kw">as.factor</span>(km$cluster)
       <div class="footer-top">
         <div class="footer-brand">
           <div class="logo">Sajjadur <span>Rahman</span></div>
-          <p data-en>MSc Researcher · Soil, Water &amp; Environment · University of Dhaka. Offering scientific writing, data analysis, IELTS tutoring, and CV development services.</p>
+          <p data-en>MSc Researcher · Soil, Water &amp; Environment · University of Dhaka. Offering scientific writing, data analysis, IELTS tutoring, and CV writing services.</p>
           <p data-bn class="bn">এমএস গবেষক · মৃত্তিকা, পানি ও পরিবেশ · ঢাকা বিশ্ববিদ্যালয়।</p>
           <div class="footer-social">
             <a href="https://wa.me/8801941582285" title="WhatsApp">💬</a>
@@ -1218,7 +1218,7 @@ scores$cluster &lt;- <span class="kw">as.factor</span>(km$cluster)
           <a href="services.html">Data Analysis</a>
           <a href="services.html">Thesis Consultation</a>
           <a href="services.html">IELTS Tutoring</a>
-          <a href="services.html">CV Development</a>
+          <a href="services.html">CV Writing</a>
           <a href="services.html">Research Proposals</a>
           <a href="services.html">Soil Consulting</a>
         </div>

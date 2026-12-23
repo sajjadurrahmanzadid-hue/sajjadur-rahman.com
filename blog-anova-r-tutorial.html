@@ -458,7 +458,7 @@
   "description": "A complete one-way ANOVA tutorial in R for agricultural researchers — data entry, assumption checks, Tukey HSD, compact letter display, and a publication-ready figure. Realistic dataset included.",
   "url": "https://sajjadur-rahman.com/blog-anova-r-tutorial.html",
   "datePublished": "2026-06-02",
-  "dateModified": "2026-06-02",
+  "dateModified": "2026-12-23",
   "author": {
     "@type": "Person",
     "name": "Sajjadur Rahman",
@@ -632,33 +632,33 @@
                 <tr>
                   <td><span class="treatment-tag">T2</span> Urea 120 kg N/ha</td>
                   <td class="num">5.94</td>
-                  <td class="num">6.18</td>
+                  <td class="num">6.38</td>
                   <td class="num">6.08</td>
-                  <td class="num">6.07</td>
+                  <td class="num">6.13</td>
                 </tr>
                 <tr>
                   <td><span class="treatment-tag">T3</span> BBCU 80 kg N/ha</td>
                   <td class="num">5.62</td>
-                  <td class="num">5.48</td>
+                  <td class="num">5.31</td>
                   <td class="num">5.73</td>
-                  <td class="num">5.61</td>
+                  <td class="num">5.55</td>
                 </tr>
                 <tr>
                   <td><span class="treatment-tag">T4</span> BBCU 120 kg N/ha</td>
                   <td class="num">6.41</td>
-                  <td class="num">6.28</td>
+                  <td class="num">6.18</td>
                   <td class="num">6.52</td>
-                  <td class="num">6.40</td>
+                  <td class="num">6.37</td>
                 </tr>
                 <tr>
                   <td colspan="4">Grand mean</td>
-                  <td class="num">5.48</td>
+                  <td class="num">5.47</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <p>Four treatments, twelve observations total. Small but typical for a pot study. The group means range from 3.83 to 6.40: a spread that should produce a clear ANOVA result.</p>
+          <p>Four treatments, twelve observations total. Small but typical for a pot study. The group means range from 3.83 to 6.37: a spread that should produce a clear ANOVA result.</p>
 
           <!-- S3 -->
           <h2 id="s3"><span class="step-badge">01</span> Enter the Data</h2>
@@ -674,9 +674,9 @@
 # Yield in t/ha, 4 treatments, 3 reps each</span>
 
 y &lt;- c(3.82, 3.95, 3.71,   <span class="cm"># T1 Control</span>
-       5.94, 6.18, 6.08,   <span class="cm"># T2 Urea 120 kg N/ha</span>
-       5.62, 5.48, 5.73,   <span class="cm"># T3 BBCU 80 kg N/ha</span>
-       6.41, 6.28, 6.52)   <span class="cm"># T4 BBCU 120 kg N/ha</span>
+       5.94, 6.38, 6.08,   <span class="cm"># T2 Urea 120 kg N/ha</span>
+       5.62, 5.31, 5.73,   <span class="cm"># T3 BBCU 80 kg N/ha</span>
+       6.41, 6.18, 6.52)   <span class="cm"># T4 BBCU 120 kg N/ha</span>
 
 treatment &lt;- <span class="kw">factor</span>(<span class="kw">rep</span>(<span class="kw">c</span>(<span class="st">"T1_Control"</span>, <span class="st">"T2_Urea120"</span>,
                           <span class="st">"T3_BBCU80"</span>,  <span class="st">"T4_BBCU120"</span>), each = <span class="nu">3</span>))
@@ -714,13 +714,13 @@ df$treatment &lt;- <span class="kw">factor</span>(df$treatment)</pre>
           <div class="output-wrap">
             <div class="output-header"><span>Output</span></div>
             <pre class="output-pre">T1_Control  T2_Urea120  T3_BBCU80  T4_BBCU120
-    <span class="hi">3.827</span>       <span class="hi">6.067</span>      <span class="hi">5.610</span>       <span class="hi">6.403</span>
+    <span class="hi">3.827</span>       <span class="hi">6.133</span>      <span class="hi">5.553</span>       <span class="hi">6.370</span>
 
 T1_Control  T2_Urea120  T3_BBCU80  T4_BBCU120
-    0.1201      0.1206     0.1253      0.1201</pre>
+    0.1201      0.2248     0.2178      0.1735</pre>
           </div>
 
-          <p>Standard deviations all below 0.13, which means the spread is consistent across groups. A good early sign for the homogeneity assumption. A quick boxplot confirms the pattern visually:</p>
+          <p>The standard deviations run from 0.12 to 0.22, so the spread is similar across groups. A good early sign for the homogeneity assumption. A quick boxplot confirms the pattern visually:</p>
 
           <div class="code-wrap" id="code4">
             <div class="code-header">
@@ -750,7 +750,7 @@ T1_Control  T2_Urea120  T3_BBCU80  T4_BBCU120
 <span class="kw">shapiro.test</span>(<span class="kw">residuals</span>(model))</pre>
           </div>
 
-          <p>You want p &gt; 0.05. A non-significant result means no evidence against normality. If p &lt; 0.05, switch to the non-parametric Kruskal-Wallis test: <code style="font-family:'Courier New',monospace;background:var(--parchment2);padding:1px 5px;border-radius:3px;font-size:13px;">kruskal.test(yield ~ treatment, data = df)</code>. The guide to <a href="blog-statistical-test-decision-guide.html">choosing a statistical test</a> shows where each one fits.</p>
+          <p>You want p &gt; 0.05. A non-significant result means no evidence against normality. Here W = 0.955 and p = 0.71, so the check passes. If p &lt; 0.05, switch to the non-parametric Kruskal-Wallis test: <code style="font-family:'Courier New',monospace;background:var(--parchment2);padding:1px 5px;border-radius:3px;font-size:13px;">kruskal.test(yield ~ treatment, data = df)</code>. The guide to <a href="blog-statistical-test-decision-guide.html">choosing a statistical test</a> shows where each one fits.</p>
 
           <h3>Homogeneity of variance</h3>
 
@@ -765,7 +765,7 @@ T1_Control  T2_Urea120  T3_BBCU80  T4_BBCU120
 <span class="kw">leveneTest</span>(yield ~ treatment, data = df)</pre>
           </div>
 
-          <p>Again, p &gt; 0.05 means the assumption holds. If variance is significantly unequal, use Welch's ANOVA: <code style="font-family:'Courier New',monospace;background:var(--parchment2);padding:1px 5px;border-radius:3px;font-size:13px;">oneway.test(yield ~ treatment, data = df, var.equal = FALSE)</code>.</p>
+          <p>Again, p &gt; 0.05 means the assumption holds. Here F = 0.17 and p = 0.91. If variance is significantly unequal, use Welch's ANOVA: <code style="font-family:'Courier New',monospace;background:var(--parchment2);padding:1px 5px;border-radius:3px;font-size:13px;">oneway.test(yield ~ treatment, data = df, var.equal = FALSE)</code>.</p>
 
           <!-- S6 -->
           <h2 id="s6"><span class="step-badge">04</span> Run the ANOVA</h2>
@@ -782,8 +782,8 @@ T1_Control  T2_Urea120  T3_BBCU80  T4_BBCU120
           <div class="output-wrap">
             <div class="output-header"><span>Output</span></div>
             <pre class="output-pre">             Df Sum Sq Mean Sq F value   Pr(&gt;F)
-treatment     <span class="hi">3</span>  <span class="hi">11.84</span>   <span class="hi">3.947</span>   <span class="hi">267.1</span>  <span class="hi">9.6e-09</span> <span class="sig">***</span>
-Residuals     <span class="hi">8</span>   <span class="hi">0.118</span>   <span class="hi">0.015</span>
+treatment     <span class="hi">3</span>  <span class="hi">11.872</span>  <span class="hi">3.957</span>   <span class="hi">111.1</span>  <span class="hi">7.36e-07</span> <span class="sig">***</span>
+Residuals     <span class="hi">8</span>   <span class="hi">0.285</span>   <span class="hi">0.036</span>
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</pre>
           </div>
@@ -794,9 +794,9 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</pre>
 
           <p><strong>Sum Sq / Mean Sq:</strong> These partition total variance into between-group variance (treatment) and within-group variance (residuals). Mean Sq = Sum Sq / Df. The ratio of the two Mean Sq values is the F statistic.</p>
 
-          <p><strong>F value of 267.1:</strong> The variance between group means is 267 times the variance within groups. That ratio is far too large to attribute to chance.</p>
+          <p><strong>F value of 111.1:</strong> The variance between group means is 111 times the variance within groups. That ratio is far too large to attribute to chance.</p>
 
-          <p><strong>Pr(&gt;F) of 9.6e-09:</strong> In full, 0.0000000096. With p &lt; 0.001, you reject the null hypothesis. At least one treatment mean differs from the rest.</p>
+          <p><strong>Pr(&gt;F) of 7.36e-07:</strong> In full, 0.000000736. With p &lt; 0.001, you reject the null hypothesis. At least one treatment mean differs from the rest.</p>
 
           <p>The ANOVA result alone does not tell you which treatments differ. For that, you need a post-hoc test.</p>
 
@@ -822,9 +822,9 @@ tukey_out &lt;- <span class="kw">HSD.test</span>(model, <span class="st">"treatm
           <div class="output-wrap">
             <div class="output-header"><span>Output</span></div>
             <pre class="output-pre">             yield groups
-T4_BBCU120   <span class="hi">6.403</span>      <span class="hi">a</span>
-T2_Urea120   <span class="hi">6.067</span>      <span class="hi">a</span>
-T3_BBCU80    <span class="hi">5.610</span>      <span class="hi">b</span>
+T4_BBCU120   <span class="hi">6.370</span>      <span class="hi">a</span>
+T2_Urea120   <span class="hi">6.133</span>      <span class="hi">a</span>
+T3_BBCU80    <span class="hi">5.553</span>      <span class="hi">b</span>
 T1_Control   <span class="hi">3.827</span>      <span class="hi">c</span></pre>
           </div>
 
@@ -880,7 +880,7 @@ sum_df$cld &lt;- <span class="kw">c</span>(<span class="st">"c"</span>, <span cl
           <p>This is how the ANOVA result reads in a Results section:</p>
 
           <div class="pull-quote">
-            <p>"Grain yield differed significantly across fertilizer treatments (F(3,8) = 267.1, p &lt; 0.001). Tukey HSD post-hoc comparison showed that T4 (BBCU at 120 kg N/ha, 6.40 t/ha) and T2 (conventional urea at 120 kg N/ha, 6.07 t/ha) did not differ significantly from each other, but both were significantly higher than T3 (BBCU at 80 kg N/ha, 5.61 t/ha, p &lt; 0.05). The unfertilized control (T1, 3.83 t/ha) was significantly lower than all fertilized treatments (p &lt; 0.001)."</p>
+            <p>"Grain yield differed significantly across fertilizer treatments (F(3,8) = 111.1, p &lt; 0.001). Tukey HSD post-hoc comparison showed that T4 (BBCU at 120 kg N/ha, 6.37 t/ha) and T2 (conventional urea at 120 kg N/ha, 6.13 t/ha) did not differ significantly from each other, but both were significantly higher than T3 (BBCU at 80 kg N/ha, 5.55 t/ha, p &lt; 0.05). The unfertilized control (T1, 3.83 t/ha) was significantly lower than all fertilized treatments (p &lt; 0.001)."</p>
           </div>
 
           <p>The reporting format is always F(df_treatment, df_residual) = F-value, p-value. Write this in the text and include the full ANOVA table as a numbered table in the paper.</p>
@@ -917,9 +917,9 @@ sum_df$cld &lt;- <span class="kw">c</span>(<span class="st">"c"</span>, <span cl
 
 <span class="cm"># 1. Data entry</span>
 y &lt;- <span class="kw">c</span>(<span class="nu">3.82</span>, <span class="nu">3.95</span>, <span class="nu">3.71</span>,
-       <span class="nu">5.94</span>, <span class="nu">6.18</span>, <span class="nu">6.08</span>,
-       <span class="nu">5.62</span>, <span class="nu">5.48</span>, <span class="nu">5.73</span>,
-       <span class="nu">6.41</span>, <span class="nu">6.28</span>, <span class="nu">6.52</span>)
+       <span class="nu">5.94</span>, <span class="nu">6.38</span>, <span class="nu">6.08</span>,
+       <span class="nu">5.62</span>, <span class="nu">5.31</span>, <span class="nu">5.73</span>,
+       <span class="nu">6.41</span>, <span class="nu">6.18</span>, <span class="nu">6.52</span>)
 
 treatment &lt;- <span class="kw">factor</span>(<span class="kw">rep</span>(<span class="kw">c</span>(<span class="st">"T1_Control"</span>, <span class="st">"T2_Urea120"</span>,
                           <span class="st">"T3_BBCU80"</span>, <span class="st">"T4_BBCU120"</span>), each = <span class="nu">3</span>))
@@ -1117,7 +1117,7 @@ sum_df$cld &lt;- <span class="kw">c</span>(<span class="st">"c"</span>, <span cl
       <div class="footer-top">
         <div class="footer-brand">
           <div class="logo">Sajjadur <span>Rahman</span></div>
-          <p data-en>MSc Researcher · Soil, Water &amp; Environment · University of Dhaka. Offering scientific writing, data analysis, IELTS tutoring, and CV development services.</p>
+          <p data-en>MSc Researcher · Soil, Water &amp; Environment · University of Dhaka. Offering scientific writing, data analysis, IELTS tutoring, and CV writing services.</p>
           <p data-bn class="bn">এমএস গবেষক · মৃত্তিকা, পানি ও পরিবেশ · ঢাকা বিশ্ববিদ্যালয়।</p>
           <div class="footer-social">
             <a href="https://wa.me/8801941582285" title="WhatsApp">💬</a>
@@ -1140,7 +1140,7 @@ sum_df$cld &lt;- <span class="kw">c</span>(<span class="st">"c"</span>, <span cl
           <a href="services.html">Data Analysis</a>
           <a href="services.html">Thesis Consultation</a>
           <a href="services.html">IELTS Tutoring</a>
-          <a href="services.html">CV Development</a>
+          <a href="services.html">CV Writing</a>
           <a href="services.html">Research Proposals</a>
           <a href="services.html">Soil Consulting</a>
         </div>

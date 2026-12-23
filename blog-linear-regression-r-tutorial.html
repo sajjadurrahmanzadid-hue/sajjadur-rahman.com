@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://sajjadur-rahman.com/blog-linear-regression-r-tutorial.html"/>
   <meta name="description" content="Linear regression in R step by step: run lm(), read the coefficients table, check the four diagnostic plots and plot with ggplot2, using soil pH and yield data."/>
   <meta property="og:title" content="Linear Regression in R for Environmental Data: A Step-by-Step Tutorial"/>
-  <meta property="og:description" content="lm(), diagnostics, ggplot2 visualisation, and how to report the result in a manuscript. Working through soil pH vs. maize yield data from the Barind Tract."/>
+  <meta property="og:description" content="lm(), diagnostics, ggplot2 visualisation, and how to report the result in a manuscript. Worked through with a small example dataset: soil pH vs. maize yield."/>
   <meta property="og:type" content="article"/>
   <meta property="og:url" content="https://sajjadur-rahman.com/blog-linear-regression-r-tutorial.html"/>
   <meta property="og:image" content="https://sajjadur-rahman.com/assets/img/og-cover.jpg"/>
@@ -24,7 +24,7 @@
   <meta property="og:site_name" content="Sajjadur Rahman"/>
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:title" content="Linear Regression in R for Environmental Data: A Step-by-Step Tutorial"/>
-  <meta name="twitter:description" content="lm(), diagnostics, ggplot2 visualisation, and how to report the result in a manuscript. Working through soil pH vs. maize yield data from the Barind Tract."/>
+  <meta name="twitter:description" content="lm(), diagnostics, ggplot2 visualisation, and how to report the result in a manuscript. Worked through with a small example dataset: soil pH vs. maize yield."/>
   <meta name="twitter:image" content="https://sajjadur-rahman.com/assets/img/og-cover.jpg"/>
   <meta name="author" content="Sajjadur Rahman"/>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-TFCD42G87F"></script>
@@ -386,10 +386,10 @@
     "@context":  "https://schema.org",
     "@type":  "BlogPosting",
     "headline":  "Linear Regression in R for Environmental Data: A Step-by-Step Tutorial",
-    "description":  "lm(), the coefficients table, all four diagnostic plots, ggplot2 visualisation, and how to report the result. Working example: soil pH vs. maize yield, Barind Tract.",
+    "description":  "lm(), the coefficients table, all four diagnostic plots, ggplot2 visualisation, and how to report the result. Working example: soil pH vs. maize yield.",
     "url":  "https://sajjadur-rahman.com/blog-linear-regression-r-tutorial.html",
     "datePublished":  "2026-06-09",
-    "dateModified":  "2026-06-09",
+    "dateModified":  "2026-12-23",
     "image":  "https://sajjadur-rahman.com/assets/img/og-cover.jpg",
     "author":  {
                    "@type":  "Person",
@@ -511,7 +511,7 @@
 
         <p>Does soil pH predict crop yield? Does increasing distance from a brick kiln predict lower PM&#8322;.&#8325;? Does rainfall volume predict sediment load in a river channel? These questions come up repeatedly in environmental datasets, and linear regression is usually the first tool that should answer them.</p>
 
-        <p>This tutorial runs a complete regression analysis from data entry to reporting, using soil pH and maize yield data from the Barind Tract as the working example. The approach and code apply to any two continuous variables.</p>
+        <p>This tutorial runs a complete regression analysis from data entry to reporting, using soil pH and maize yield as the working example. The numbers are made up to show how the code works; they are not field results. The approach and code apply to any two continuous variables.</p>
 
         <div class="companion-callout">
           <span class="companion-icon">📊</span>
@@ -538,7 +538,7 @@
 
 <span class="fn">library</span>(tidyverse)
 
-<span class="cm"># Soil pH and maize yield (t/ha) across 15 plots — Barind Tract</span>
+<span class="cm"># Made-up example data: soil pH and maize yield (t/ha), 15 plots</span>
 soil_data &lt;- <span class="fn">data.frame</span>(
   pH        = <span class="fn">c</span>(<span class="nb">4.8</span>, <span class="nb">5.0</span>, <span class="nb">5.2</span>, <span class="nb">5.4</span>, <span class="nb">5.5</span>, <span class="nb">5.7</span>, <span class="nb">5.9</span>, <span class="nb">6.0</span>,
                <span class="nb">6.1</span>, <span class="nb">6.3</span>, <span class="nb">6.5</span>, <span class="nb">6.6</span>, <span class="nb">6.8</span>, <span class="nb">7.0</span>, <span class="nb">7.1</span>),
@@ -547,7 +547,7 @@ soil_data &lt;- <span class="fn">data.frame</span>(
 )</code></pre>
         </div>
 
-        <p>Note that yield drops slightly at the highest pH values. Above pH 6.5, zinc and iron availability begins to fall in these soils, which pulls yields back down. This is why visualising the data before modelling matters.</p>
+        <p>Note that yield drops at the highest pH values. The example is built that way on purpose: above about pH 6.5, zinc and iron availability begins to fall in many soils, which can pull yields back down. This is why visualising the data before modelling matters.</p>
 
         <!-- STEP 2 -->
         <div class="step-header">
@@ -564,12 +564,12 @@ soil_data &lt;- <span class="fn">data.frame</span>(
   <span class="fn">labs</span>(
     x     = <span class="st">"Soil pH"</span>,
     y     = <span class="st">"Maize yield (t/ha)"</span>,
-    title = <span class="st">"Soil pH vs. Maize Yield — Barind Tract"</span>
+    title = <span class="st">"Soil pH vs. Maize Yield (example data)"</span>
   ) +
   <span class="fn">theme_minimal</span>()</code></pre>
         </div>
 
-        <p>The scatter shows a positive relationship from pH 4.8 to about 6.5, with a slight levelling at higher values. A straight line is a reasonable approximation over most of this range. If you needed to model the full curve, a polynomial fit would be more suitable, but for the pH 5.0 to 6.5 range most farmers are working in, linear is defensible.</p>
+        <p>The scatter shows a positive relationship from pH 4.8 to about 6.5, then a drop at higher values. A straight line is a reasonable approximation up to that point. If you needed to model the full curve, a polynomial fit would be more suitable, but for the pH 5.0 to 6.5 range most farmers are working in, linear is defensible.</p>
 
         <!-- STEP 3 -->
         <div class="step-header">
@@ -588,14 +588,18 @@ soil_data &lt;- <span class="fn">data.frame</span>(
           <pre><code>Call:
 lm(formula = yield_tha ~ pH, data = soil_data)
 
+Residuals:
+     Min       1Q   Median       3Q      Max
+-1.01009 -0.32348  0.02257  0.42703  0.59782
+
 Coefficients:
             Estimate Std. Error t value Pr(&gt;|t|)
-(Intercept)  -1.2485     0.5321  -2.347   0.0351 <span class="sig">*</span>
-pH            <span class="val">0.9012</span>     0.0879  10.253  1.8e-07 <span class="sig">***</span>
+(Intercept)   -3.266      1.123  -2.910   0.0122 <span class="sig">*</span>
+pH             <span class="val">1.208</span>      0.186   6.493 2.02e-05 <span class="sig">***</span>
 
-Residual standard error: 0.190 on 13 degrees of freedom
-Multiple R-squared:  <span class="val">0.8899</span>    Adjusted R-squared: <span class="val">0.8814</span>
-F-statistic: 105.1 on 1 and 13 DF,  p-value: 1.8e-07</code></pre>
+Residual standard error: 0.5043 on 13 degrees of freedom
+Multiple R-squared:  <span class="val">0.7643</span>,   Adjusted R-squared:  <span class="val">0.7462</span>
+F-statistic: 42.16 on 1 and 13 DF,  p-value: 2.025e-05</code></pre>
         </div>
 
         <!-- STEP 4 -->
@@ -608,11 +612,11 @@ F-statistic: 105.1 on 1 and 13 DF,  p-value: 1.8e-07</code></pre>
 
         <div class="stats-row">
           <div class="stat-box">
-            <span class="stat-val">0.90</span>
+            <span class="stat-val">1.21</span>
             <span class="stat-lbl">Slope (β)<br/>t/ha per pH unit</span>
           </div>
           <div class="stat-box">
-            <span class="stat-val">0.88</span>
+            <span class="stat-val">0.75</span>
             <span class="stat-lbl">Adjusted R²<br/>variance explained</span>
           </div>
           <div class="stat-box">
@@ -624,23 +628,23 @@ F-statistic: 105.1 on 1 and 13 DF,  p-value: 1.8e-07</code></pre>
         <div class="coeff-explain">
 
           <div class="ce-item">
-            <div class="ce-name">Intercept: −1.2485</div>
+            <div class="ce-name">Intercept: −3.266</div>
             <p>The predicted yield when pH equals zero. This is mathematically required but has no practical meaning: no soil has a pH of zero. Do not over-interpret the intercept in environmental models where the predictor never approaches zero in reality.</p>
           </div>
 
           <div class="ce-item">
-            <div class="ce-name">pH slope: 0.9012</div>
-            <p>For every one unit increase in pH, maize yield increases by approximately 0.90 t/ha, all else being equal. This is the ecologically meaningful number. The standard error of 0.09 tells you how precisely it is estimated.</p>
+            <div class="ce-name">pH slope: 1.208</div>
+            <p>For every one unit increase in pH, maize yield increases by approximately 1.21 t/ha, all else being equal. This is the ecologically meaningful number. The standard error of 0.19 tells you how precisely it is estimated.</p>
           </div>
 
           <div class="ce-item">
-            <div class="ce-name">p-value for pH: 1.8e-07</div>
+            <div class="ce-name">p-value for pH: 2.02e-05</div>
             <p>The probability of observing a slope this large if no relationship actually existed between pH and yield. At p &lt; 0.001, the result is statistically significant.</p>
           </div>
 
           <div class="ce-item">
-            <div class="ce-name">R-squared: 0.89 (adjusted: 0.88)</div>
-            <p>The model explains 89% of the variation in yield. For field environmental data, this is a strong fit. In noisier datasets (atmospheric chemistry, urban runoff) an R² of 0.40 to 0.60 is often reasonable. Always report the adjusted value, not the multiple R².</p>
+            <div class="ce-name">R-squared: 0.76 (adjusted: 0.75)</div>
+            <p>The model explains 76% of the variation in yield. For field environmental data, this is a strong fit. In noisier datasets (atmospheric chemistry, urban runoff) an R² of 0.40 to 0.60 is often reasonable. Always report the adjusted value, not the multiple R².</p>
           </div>
 
         </div>
@@ -687,6 +691,8 @@ F-statistic: 105.1 on 1 and 13 DF,  p-value: 1.8e-07</code></pre>
 
         </div>
 
+        <p>This example shows why the step matters. Its Residuals vs Fitted plot does curve: the line sits too high at both ends of the pH range and too low in the middle, because yield falls again above pH 6.5. Adding a squared term, <code style="font-family:'Courier New',monospace;font-size:14px;background:var(--parchment2);padding:1px 6px;border-radius:3px;">lm(yield_tha ~ pH + I(pH^2), data = soil_data)</code>, raises the adjusted R² from 0.75 to 0.94. With real data, that curved model is the one to report. The straight line is kept below only to show the reporting format.</p>
+
         <div class="callout-box">
           <span class="callout-label">Rule of thumb</span>
           If the diagnostic plots look clean, the regression output is reliable. If they show a curve in Residuals vs Fitted or a severe funnel in Scale-Location, address those problems before publishing the result. Reporting a statistically significant regression built on violated assumptions is a common peer review failure mode.
@@ -705,7 +711,7 @@ F-statistic: 105.1 on 1 and 13 DF,  p-value: 1.8e-07</code></pre>
   <span class="fn">geom_smooth</span>(method = <span class="st">"lm"</span>, colour = <span class="st">"#13251a"</span>,
               fill = <span class="st">"#d5dfd1"</span>, alpha = <span class="nb">0.3</span>) +
   <span class="fn">labs</span>(
-    title    = <span class="st">"Soil pH and Maize Yield — Barind Tract"</span>,
+    title    = <span class="st">"Soil pH and Maize Yield (example data)"</span>,
     subtitle = <span class="st">"Linear regression with 95% confidence interval"</span>,
     x        = <span class="st">"Soil pH"</span>,
     y        = <span class="st">"Maize yield (t/ha)"</span>
@@ -723,7 +729,7 @@ F-statistic: 105.1 on 1 and 13 DF,  p-value: 1.8e-07</code></pre>
 
         <div class="report-example">
           <span class="report-label">How to write it in a manuscript or thesis</span>
-          <p>"Soil pH was a significant positive predictor of maize yield (&beta; = 0.90, SE = 0.09, t(13) = 10.25, p &lt; 0.001). The model explained 88% of variance in yield (adjusted R² = 0.88)."</p>
+          <p>"Soil pH was a significant positive predictor of maize yield (&beta; = 1.21, SE = 0.19, t(13) = 6.49, p &lt; 0.001). The model explained 75% of variance in yield (adjusted R² = 0.75)."</p>
           <div class="report-note">Report adjusted R², not multiple R². The adjusted value accounts for the number of predictors and is the correct figure for simple and multiple regression results.</div>
         </div>
 
@@ -847,7 +853,7 @@ F-statistic: 105.1 on 1 and 13 DF,  p-value: 1.8e-07</code></pre>
       <div class="footer-top">
         <div class="footer-brand">
           <div class="logo">Sajjadur <span>Rahman</span></div>
-          <p data-en>MSc Researcher · Soil, Water &amp; Environment · University of Dhaka. Offering scientific writing, data analysis, IELTS tutoring, and CV development services.</p>
+          <p data-en>MSc Researcher · Soil, Water &amp; Environment · University of Dhaka. Offering scientific writing, data analysis, IELTS tutoring, and CV writing services.</p>
           <p data-bn class="bn">এমএস গবেষক · মৃত্তিকা, পানি ও পরিবেশ · ঢাকা বিশ্ববিদ্যালয়। বৈজ্ঞানিক লেখা, ডেটা বিশ্লেষণ, আইইএলটিএস এবং সিভি উন্নয়ন সেবা প্রদান।</p>
           <div class="footer-social">
             <a href="https://wa.me/8801941582285" title="WhatsApp">💬</a>
@@ -870,8 +876,9 @@ F-statistic: 105.1 on 1 and 13 DF,  p-value: 1.8e-07</code></pre>
           <a href="services.html" data-en>Data Analysis</a><a href="services.html" data-bn class="bn">ডেটা বিশ্লেষণ</a>
           <a href="services.html" data-en>Thesis Consultation</a><a href="services.html" data-bn class="bn">থিসিস পরামর্শ</a>
           <a href="services.html" data-en>IELTS Tutoring</a><a href="services.html" data-bn class="bn">আইইএলটিএস টিউটরিং</a>
-          <a href="services.html" data-en>CV Development</a><a href="services.html" data-bn class="bn">সিভি উন্নয়ন</a>
+          <a href="services.html" data-en>CV Writing</a><a href="services.html" data-bn class="bn">সিভি লেখা</a>
           <a href="services.html" data-en>Research Proposals</a><a href="services.html" data-bn class="bn">গবেষণা প্রস্তাব</a>
+          <a href="services.html" data-en>Soil Consulting</a><a href="services.html" data-bn class="bn">মৃত্তিকা পরামর্শ</a>
         </div>
         <div class="footer-col">
           <h4 data-en aria-level="3">Contact</h4><h4 data-bn class="bn" aria-level="3">যোগাযোগ</h4>

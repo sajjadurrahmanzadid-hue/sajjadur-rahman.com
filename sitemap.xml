@@ -40,7 +40,7 @@
   <!-- Blog index — update lastmod every time a new post is published -->
   <url>
     <loc>https://sajjadur-rahman.com/blog.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -80,7 +80,7 @@
   <!-- Beyond BCS: Careers for Environmental, Soil, and Water Science Graduates in Bangladesh -->
   <url>
     <loc>https://sajjadur-rahman.com/blog-beyond-bcs-environmental-science-careers.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -168,7 +168,7 @@
   <!-- What a P-Value Actually Means (and Five Things It Doesn't) -->
   <url>
     <loc>https://sajjadur-rahman.com/blog-p-value-meaning.html</loc>
-    <lastmod>2026-06-20</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -176,7 +176,7 @@
   <!-- How to Choose the Right Statistical Test for Your Thesis — A Decision Guide -->
   <url>
     <loc>https://sajjadur-rahman.com/blog-statistical-test-decision-guide.html</loc>
-    <lastmod>2026-06-19</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -184,7 +184,7 @@
   <!-- Principal Component Analysis (PCA) in R for Environmental Data -->
   <url>
     <loc>https://sajjadur-rahman.com/blog-pca-r-environmental-data.html</loc>
-    <lastmod>2026-06-19</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -278,13 +278,13 @@
   </url>
   <url>
     <loc>https://sajjadur-rahman.com/blog-biochar-rice-husk-soil-chemistry.html</loc>
-    <lastmod>2026-06-10</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://sajjadur-rahman.com/blog-linear-regression-r-tutorial.html</loc>
-    <lastmod>2026-06-09</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -297,13 +297,13 @@
   <!-- How to Write the Discussion Section -->
   <url>
     <loc>https://sajjadur-rahman.com/blog-discussion-section-guide.html</loc>
-    <lastmod>2026-06-01</lastmod>
+    <lastmod>2026-06-09</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://sajjadur-rahman.com/blog-literature-review-guide.html</loc>
-    <lastmod>2026-06-07</lastmod>
+    <lastmod>2026-06-08</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -315,13 +315,13 @@
   </url>
   <url>
     <loc>https://sajjadur-rahman.com/blog-nitrogen-n2o-climate.html</loc>
-    <lastmod>2026-06-05</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://sajjadur-rahman.com/blog-bangladesh-climate-crisis.html</loc>
-    <lastmod>2026-06-05</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -334,7 +334,7 @@
   <!-- Air Quality in Bangladesh — PM2.5, Brick Kilns, and a Pollution That Crosses Borders -->
   <url>
     <loc>https://sajjadur-rahman.com/blog-air-quality-bangladesh-pm25.html</loc>
-    <lastmod>2026-06-04</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -364,7 +364,7 @@
   <!-- One-Way ANOVA in R for Agricultural Research -->
   <url>
     <loc>https://sajjadur-rahman.com/blog-anova-r-tutorial.html</loc>
-    <lastmod>2026-06-02</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -372,7 +372,7 @@
   <!-- How to Write an Academic CV for Graduate School Applications -->
   <url>
     <loc>https://sajjadur-rahman.com/blog-academic-cv-guide.html</loc>
-    <lastmod>2026-06-02</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -388,7 +388,7 @@
   <!-- Tukey HSD Test Explained — When to Use It and How to Interpret the Results -->
   <url>
     <loc>https://sajjadur-rahman.com/blog-tukey-hsd-explained.html</loc>
-    <lastmod>2026-06-01</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
