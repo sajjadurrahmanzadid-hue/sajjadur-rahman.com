@@ -596,6 +596,7 @@ button, input, textarea, select { font-family: inherit; }
   flex-wrap: wrap;
   gap: 10px;
 }
+.footer-bottom a { color: inherit; text-decoration: underline; }
 .footer-bottom p {
   font-family: var(--font-ui);
   font-size: 10px;
